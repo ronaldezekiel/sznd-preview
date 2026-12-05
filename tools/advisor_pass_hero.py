@@ -35,10 +35,10 @@ rep("sw=RM?0:(Math.sin(tm*.7)*.005+Math.sin(tm*1.9+1)*.002+", "sw=RM?0:(Math.sin
 rep("const dt=Math.min(.05,(now-last)/1000);last=now;", "const dt=Math.min(.05,(now-last)/1000);last=now;if(!RM)sunT=Math.sin(now/1000*.11)*.1+Math.sin(now/1000*.047+1)*.06;")
 
 # garments come from files, each one links to its piece
-rep("const PIECES=__PIECES__;", "const PIECES={lamb:'img/wall/lamb.webp','second-wind':'img/wall/second-wind.webp',table:'img/wall/table.webp','rest-day':'img/wall/rest-day.webp'};")
+rep("const PIECES=__PIECES__;", "const PIECES={lamb:'img/wall/lamb.webp','second-wind':'img/wall/second-wind.webp',table:'img/wall/table.webp','rest-day':'img/wall/rest-day.webp','faith-tee':'img/wall/faith-tee.webp'};")
 rep("const FLOW=__FLOW__;", "")
 rep("const shopCards=[['lamb','Left the ninety-nine','₹1,099'],['second-wind','Second wind','₹1,199'],['table','A table, even here','₹1,499'],['rest-day','Rest day','₹1,399']].map(([k,n,pr])=>[PIECES[k],n,pr,'']);",
-    "const shopCards=[['lamb','Left the ninety-nine','₹1,099','left-the-ninety-nine'],['table','A table, even here','₹1,499','a-table-even-here'],['second-wind','Second wind','₹1,199','second-wind'],['rest-day','Rest day','₹1,399','rest-day']].map(([k,n,pr,id])=>[PIECES[k],n,pr,id]);")
+    "const shopCards=[['lamb','Left the ninety-nine','₹1,099','left-the-ninety-nine'],['table','A table, even here','₹1,499','a-table-even-here'],['second-wind','Second wind','₹1,199','second-wind'],['faith-tee','FAITH tee','₹1,099','faith-tee']].map(([k,n,pr,id])=>[PIECES[k],n,pr,id]);")
 rep("pk.innerHTML=list.map(([src,n,pr,se])=>`<figure><figcaption><span>${n}</span><span>${pr}</span></figcaption><img src=\"${src}\" alt=\"\"></figure>`).join('')",
     "pk.innerHTML=list.map(([src,n,pr,id])=>`<a class=\"lw-piece\" href=\"#product/${id}\"><img src=\"${src}\" alt=\"\" width=\"340\" height=\"270\"><span>${n}</span><span>${pr}</span></a>`).join('')")
 rep("setIdea(i){IDEA=i;", "setIdea(i){return;IDEA=i;")
@@ -64,6 +64,10 @@ rep("x.strokeStyle='#9b7653';x.lineWidth=gw*.03*D;x.beginPath();x.moveTo((cx-gw*
 rep("x.strokeStyle='rgba(255,240,220,.35)';x.lineWidth=gw*.006*D;x.beginPath();x.moveTo((cx-gw*.29)*D,(hy+gw*.05)*D);x.quadraticCurveTo(cx*D,(hy-gw*.04)*D,(cx+gw*.29)*D,(hy+gw*.05)*D);x.stroke();", "")
 rep("x.strokeStyle='#7d756c';x.lineWidth=Math.max(1.4,gw*.008)*D;", "x.strokeStyle='#6f675f';x.lineWidth=Math.max(1.6,gw*.01)*D;")
 rep("const nx=cx,ny=top-gw*.16,hy=top+gw*.03;", "const nx=cx,ny=top-gw*.13,hy=top+gw*.035;")
+# ---- entrance: the light comes up on the wall (about 2 s, never blocks the page, off for reduced motion) ----
+rep("function draw(now){if(!W||!H||!plaster)return;\n", "let intro0=0;const introT=n=>{if(RM)return 1;if(!intro0)intro0=n;const t=Math.min(1,Math.max(0,(n-intro0-150)/1900));return t*t*(3-2*t)};\nfunction draw(now){if(!W||!H||!plaster)return;\n")
+rep("const d=+p.d.toFixed(2);", "const introK=introT(now);p.ls*=introK;const d=+p.d.toFixed(2);")
+rep("sc.globalAlpha=Math.min(.62,.34+p.ls*.33)", "sc.globalAlpha=introK*Math.min(.62,.34+p.ls*.33)")
 body = body.replace("{\nconst RM=", "{\nconst LW_SEASON=__SEASON__;\nconst RM=", 1)
 JS = body
 
@@ -103,13 +107,15 @@ CSS = '''
 html:has(.view[data-view="home"]:not([hidden])) .site-header--overlay:not(.is-solid) { color: #6E4535; }
 html:has(.view[data-view="home"]:not([hidden])) .site-header--overlay:not(.is-solid) .cart-count { background: #6E4535; color: #F7F4EE; }
 @media (prefers-reduced-motion: no-preference) {
-  .lw__copy > * { animation: lwRise 1.1s cubic-bezier(.2,.7,.2,1) both; }
-  .lw__copy > :nth-child(2) { animation-delay: .12s; } .lw__copy > :nth-child(3) { animation-delay: .24s; }
+  #lw-wall { animation: lwDawn 2.1s ease-out both; }
+  .lw__copy > * { animation: lwRise 1.1s cubic-bezier(.2,.7,.2,1) .55s both; }
+  .lw__copy > :nth-child(2) { animation-delay: .67s; } .lw__copy > :nth-child(3) { animation-delay: .79s; }
   .lw-piece { animation: lwRise 1s cubic-bezier(.2,.7,.2,1) both; }
-  .lw-piece:nth-child(1) { animation-delay: .35s; } .lw-piece:nth-child(2) { animation-delay: .45s; } .lw-piece:nth-child(3) { animation-delay: .55s; } .lw-piece:nth-child(4) { animation-delay: .65s; }
+  .lw-piece:nth-child(1) { animation-delay: .95s; } .lw-piece:nth-child(2) { animation-delay: 1.05s; } .lw-piece:nth-child(3) { animation-delay: 1.15s; } .lw-piece:nth-child(4) { animation-delay: 1.25s; }
   .lw-piece img { transition: transform .6s cubic-bezier(.2,.7,.2,1); } .lw-piece:hover img { transform: rotate(-1.2deg); }
   .card__media img { transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .5s; } .card:hover .card__media img { transform: translateY(-4px) scale(1.015); }
 }
+@keyframes lwDawn { from { filter: brightness(.78) saturate(.8); } to { filter: none; } }
 @keyframes lwRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (max-width: 749px) {
   .lw__stage { --pk: clamp(92px, 13svh, 124px); min-height: 520px; }
