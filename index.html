@@ -431,11 +431,13 @@ body.has-overlay { overflow: hidden; }
 /* Hero: chair slides (Odd Ritual-style: still photos, grotesk stack, 01 02 03) */
 .hero--slides .hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s var(--ease); }
 .hero--slides .hero__slide.is-on { opacity: 1; }
-.hero__stack { font-family: var(--font-grotesk); font-weight: 700; font-size: clamp(2.3rem, 5.6vw, 5.6rem); line-height: 0.98; letter-spacing: -0.035em; margin: 0; }
+.hero__stack { font-family: var(--font-grotesk); font-weight: 700; font-size: clamp(2.3rem, 4.2vw, 4.6rem); line-height: 0.98; letter-spacing: -0.035em; margin: 0; }
 .hero__stack a, .hero__stack span { display: block; }
 .hero__stack a { color: inherit; text-decoration: none; }
 .hero__stack a:hover { opacity: 0.85; }
-.hero__stack span { opacity: 0.6; }
+.hero__stack span { opacity: 0.72; }
+.hero__stack { text-shadow: 0 1px 28px rgba(0,0,0,.18); }
+.hero--slides .hero__media-el--desktop { object-position: 65% 50%; }
 .hero--slides .hero__content { padding-bottom: calc(clamp(28px, 5vw, 56px) + 36px); }
 .hero__nums { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); top: 50%; display: flex; justify-content: space-between; align-items: baseline; pointer-events: none; }
 .hero__nums button { pointer-events: auto; background: none; border: 0; color: inherit; font-family: var(--font-serif); font-style: italic; font-size: clamp(1.3rem, 2.2vw, 2rem); opacity: 0.55; cursor: pointer; padding: 6px 4px; transition: opacity 0.4s; }
@@ -443,7 +445,8 @@ body.has-overlay { overflow: hidden; }
 .hero__nums em { font-family: var(--font-serif); font-size: 15px; opacity: 0.8; }
 .hero__live { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--header-h) + 6px); text-align: center; font-size: 11px; letter-spacing: 0.06em; opacity: 0.85; font-variant-numeric: tabular-nums; }
 @media (max-width: 749px) {
-  .hero--slides .hero__content { padding-bottom: 104px; }
+  .hero--slides .hero__content { align-self: flex-start; padding-top: calc(var(--header-h) + 72px); padding-bottom: 0; }
+  .hero--slides .hero__shade { background: linear-gradient(to bottom, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 45%); }
   .hero__nums { top: auto; bottom: calc(104px + 3 * 0.98 * clamp(2rem, 9.6vw, 2.8rem) + 14px); justify-content: flex-start; gap: 18px; }
   .hero__nums em { display: none; }
   .hero__stack { font-size: clamp(2rem, 9.6vw, 2.8rem); }
@@ -1485,10 +1488,10 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 <!-- HOME -->
 <div class="view" data-view="home">
   <section class="hero hero--full hero--light hero--bottom-left hero--first hero--slides" data-slides>
-    <div class="hero__media"><div class="hero__wall" aria-hidden="true"><span class="brand-mark"></span></div><div class="hero__slide is-on"><img class="hero__media-el hero__media-el--mobile" src="img/hero/chair-01-mobile.webp" alt="A table, even here waffle knit, back, hung over a wooden chair" fetchpriority="high"><img class="hero__media-el hero__media-el--desktop" src="img/hero/chair-01-desktop.webp" alt="A table, even here waffle knit, back, hung over a wooden chair" fetchpriority="high"></div><div class="hero__slide"><img class="hero__media-el hero__media-el--mobile" src="img/hero/chair-02-mobile.webp" alt="A table, even here waffle knit, front" loading="lazy"><img class="hero__media-el hero__media-el--desktop" src="img/hero/chair-02-desktop.webp" alt="A table, even here waffle knit, front" loading="lazy"></div><div class="hero__slide"><img class="hero__media-el hero__media-el--mobile" src="img/hero/chair-03-mobile.webp" alt="A table, even here waffle knit, folded on the chair seat" loading="lazy"><img class="hero__media-el hero__media-el--desktop" src="img/hero/chair-03-desktop.webp" alt="A table, even here waffle knit, folded on the chair seat" loading="lazy"></div><span class="hero__shade" style="--shade: .32"></span></div>
+    <div class="hero__media"><div class="hero__wall" aria-hidden="true"><span class="brand-mark"></span></div><div class="hero__slide is-on"><img class="hero__media-el hero__media-el--mobile" src="img/hero/chair-01-mobile.webp" alt="A table, even here waffle knit, hung over a wooden chair" fetchpriority="high"><img class="hero__media-el hero__media-el--desktop" src="img/hero/chair-01-desktop.webp" alt="A table, even here waffle knit, hung over a wooden chair" fetchpriority="high"></div><span class="hero__shade" style="--shade: .5"></span></div>
     <a class="hero__cover-link" href="#shop" tabindex="-1" aria-hidden="true"></a>
     <p class="hero__live" data-live aria-hidden="true">Bengaluru</p>
-    <div class="hero__nums"><button type="button" aria-current="true" aria-label="Photo 1 of 3">01</button><button type="button" aria-label="Photo 2 of 3">02</button><button type="button" aria-label="Photo 3 of 3">03</button><em>Scroll</em></div>
+    <div class="hero__nums" hidden><button type="button" aria-current="true" aria-label="Photo 1">01</button><em>Scroll</em></div>
     <div class="hero__content">
       <h1 class="hero__stack"><a href="#shop">Shop season 01</a><span>Some seasons are long.</span></h1>
     </div>
@@ -3065,6 +3068,7 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
   document.querySelectorAll('[data-slides]').forEach(function (hero) {
     var slides = hero.querySelectorAll('.hero__slide');
     var nums = hero.querySelectorAll('.hero__nums button');
+    var numsWrap = hero.querySelector('.hero__nums'); if (numsWrap && slides.length > 1) numsWrap.hidden = false;
     var cur = 0, timer = null;
     var show = function (n) {
       cur = (n + slides.length) % slides.length;
