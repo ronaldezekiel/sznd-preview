@@ -46,8 +46,8 @@ CSS = '''
 JS = '''
 /* Subscribe offer. Change the offer here: amount e.g. "10%" or "\\u20b9100", code e.g. "SEASONED". Empty amount = no number shown. */
 (function () {
-  var OFFER = { amount: '', code: '', delay: 8 };
-  var what = (OFFER.amount ? OFFER.amount : 'a little') + ' off your first piece';
+  var OFFER = { amount: '10%', code: 'SEASONED10', delay: 8 };
+  var what = (OFFER.amount ? OFFER.amount : 'a little') + ' off your first order';
   var line = document.querySelector('[data-offer-line]'), head = document.querySelector('[data-offer-head]');
   var box = document.querySelector('[data-offer]'), open = document.querySelector('[data-offer-open]');
   if (!box || !open) return;
