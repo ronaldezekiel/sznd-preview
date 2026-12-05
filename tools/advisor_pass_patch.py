@@ -98,6 +98,18 @@ a = s.index('<!-- JOURNAL -->'); b = s.index('<!-- POLICY -->'); s = s[:a] + s[b
 rep("<h2>Rates and partner</h2><p>[TBD]</p><h2>Returns and exchanges</h2><p>[TBD]</p>", "")
 cut('<li><a href="#policy/privacy">', '</li>'); cut('<li><a href="#policy/terms">', '</li>')
 
+# ---- size chart per product (garment measurements in inches, sizes the shop sells) ----
+rep('<details class="accordion"><summary>Fabric</summary>', '<details class="accordion"><summary>Size chart</summary><div class="rte" data-size-chart></div></details>\n        <details class="accordion"><summary>Fabric</summary>')
+rep("var acc = v.querySelectorAll('.accordion .rte');", """var acc = v.querySelectorAll('.accordion .rte:not([data-size-chart])');
+    var SIZES = {
+      tees: { cols: ['Chest', 'Length'], rows: { S: [46, 24], M: [48, 25], L: [50, 26], XL: [52, 27] }, tol: 1 },
+      'baby-tees': { cols: ['Bust', 'Waist', 'Length'], rows: { S: [29, 28, 19], M: [31, 30, 19], L: [33, 32, 20], XL: [35, 34, 20] }, tol: 0.5 },
+      raglans: { cols: ['Chest', 'Length', 'Shoulder'], rows: { S: [45, 24, 23], M: [47, 25, 24], L: [49, 26, 25], XL: [51, 27, 26] }, tol: 1 },
+      hoodies: { cols: ['Chest', 'Length', 'Shoulder'], rows: { S: [53, 25.5, 25.5], M: [55, 26.5, 27], L: [56, 27.5, 27], XL: [58, 28, 28] }, tol: 1 },
+      'waffle-knits': { cols: ['Chest', 'Length', 'Shoulder'], rows: { S: [45, 24, 23], M: [47, 25, 24], L: [49, 26, 25], XL: [51, 27, 26] }, tol: p.id === 'a-table-even-here' ? 2 : 1 }
+    }[p.type];
+    var sc = v.querySelector('[data-size-chart]');
+    if (sc) { var det = sc.closest('details'); det.hidden = !SIZES; if (SIZES) sc.innerHTML = '<table><thead><tr><th>Size</th>' + SIZES.cols.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' + Object.keys(SIZES.rows).map(function (k) { return '<tr><td>' + k + '</td>' + SIZES.rows[k].map(function (n) { return '<td>' + n + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table><p class="size-note">Garment measurements in inches. Each piece is made to order, so allow about ' + (SIZES.tol === 0.5 ? 'half an inch' : SIZES.tol + (SIZES.tol === 1 ? ' inch' : ' inches')) + ' either way.</p>'; }""")
 # ---- features off: evening tint ----
 rep("    dayScroll: { from: '#F7F4EE', to: '#EADFCD' },\n", "")
 
@@ -149,6 +161,9 @@ cut('  <div class="pv-look__row">\n    <span class="pv-look__label">photos</span
 
 # ---- styles and hero script ----
 CSS = hero.CSS + offer.CSS + intro.CSS + '''
+.size-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.rte[data-size-chart] td, .rte[data-size-chart] th { font-variant-numeric: tabular-nums; }
+
 /* Honest-shop pass */
 .more-row { text-align: center; margin: 8px 0 0; padding: 0 var(--gutter) 8px; }
 .price__compare, s.price__compare { display: none !important; }

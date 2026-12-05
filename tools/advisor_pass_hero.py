@@ -47,7 +47,7 @@ rep("history.replaceState(null,'','?idea='+i);", "")
 rep("return{gw,gh,cx:ph?W*.56:W*.665,top:ph?H*.17:H*.27}}", "return{gw:ph?Math.min(W*.56,H*.3/ar):gw,gh,cx:ph?W*.56:W*.665,top:ph?H*.165:H*.2}}")
 rep("resize();onScroll();kick();", "resize();onScroll();kick();\nwindow.SZNDWall={fit(){if(stage.clientWidth&&(stage.clientWidth!==W||stage.clientHeight!==H)){resize();onScroll()}else kick()}};")
 rep("function resize(){\n", "function resize(){if(!stage.clientWidth||!stage.clientHeight)return;\n")
-rep("function draw(now){\n", "function draw(now){if(!W||!H||!plaster)return;\n")
+rep("function draw(now){\n", "function draw(now){if(!W||!H||!plaster||!stage.offsetParent)return;if(!(prog>=0&&prog<=1))prog=0;\n")
 # ---- no drawn folds on the tee (they read as a pale V and a tab), hanger hook rests on the nail ----
 rep("const mkL=(col,lw,off,al)=>{const c=mk(w,h)", "const mkL=(col,lw,off,al)=>{al=0;const c=mk(w,h)")
 HOOK = "const hr=gw*.03,hcy=ny+hr-(3.2+Math.max(1.4,gw*.008)/2);"
@@ -65,7 +65,7 @@ rep("x.strokeStyle='rgba(255,240,220,.35)';x.lineWidth=gw*.006*D;x.beginPath();x
 rep("x.strokeStyle='#7d756c';x.lineWidth=Math.max(1.4,gw*.008)*D;", "x.strokeStyle='#6f675f';x.lineWidth=Math.max(1.6,gw*.01)*D;")
 rep("const nx=cx,ny=top-gw*.16,hy=top+gw*.03;", "const nx=cx,ny=top-gw*.13,hy=top+gw*.035;")
 # ---- entrance: the light comes up on the wall (about 2 s, never blocks the page, off for reduced motion) ----
-rep("function draw(now){if(!W||!H||!plaster)return;\n", "let intro0=0;const introT=n=>{if(RM)return 1;if(!intro0)intro0=n;const t=Math.min(1,Math.max(0,(n-intro0-150-(LW_PRE?1250:0))/1900));return t*t*(3-2*t)};\nfunction draw(now){if(!W||!H||!plaster)return;\n")
+rep("function draw(now){if(!W||!H||!plaster||!stage.offsetParent)return;if(!(prog>=0&&prog<=1))prog=0;\n", "let intro0=0;const introT=n=>{if(RM)return 1;if(!intro0)intro0=n;const t=Math.min(1,Math.max(0,(n-intro0-150-(LW_PRE?1250:0))/1900));return t*t*(3-2*t)};\nfunction draw(now){if(!W||!H||!plaster||!stage.offsetParent)return;if(!(prog>=0&&prog<=1))prog=0;\n")
 rep("const d=+p.d.toFixed(2);", "const introK=introT(now);p.ls*=introK;const d=+p.d.toFixed(2);")
 rep("sc.globalAlpha=Math.min(.62,.34+p.ls*.33)", "sc.globalAlpha=introK*Math.min(.62,.34+p.ls*.33)")
 body = body.replace("{\nconst RM=", "{\nconst LW_SEASON=__SEASON__;\nconst LW_PRE=document.documentElement.classList.contains('pre-on');\nconst RM=", 1)
