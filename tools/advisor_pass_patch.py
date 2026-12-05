@@ -181,6 +181,8 @@ s = s.replace('<p class="trust-line">Returns and exchanges: [TBD]</p>', '')
 s = re.sub(r'\[(?:name |GSM |fit |Story )?TBD\]\s?', '', s)
 s = s.replace(' From the custom.fabric metafield.', '').replace(' From the custom.fit metafield.', '').replace(' From the custom.care metafield.', '')
 
+s = re.sub(r'img/card-0\d(?:-alt)?\.webp', 'img/s01c/01_lamb_offwhite-tee_back.webp', s)
+
 for bad in ['[TBD', 'TBD]', 'opens in November', 'Example post', 'awaiting your OK', 'scene3', 'href="#journal', 'Journal<']:
     if bad in s: print('STILL PRESENT:', bad, s.count(bad), [s[m.start()-60:m.start()+40].replace('\n', ' ') for m in re.finditer(re.escape(bad), s)][:4])
 open(REPO + '/index.html', 'w').write(s)
