@@ -120,6 +120,14 @@ order = ['left-the-ninety-nine', 'a-table-even-here', 'second-wind', 'rest-day',
          'faith-tee', 'faith-hoodie', 'dropped-the-ball-off-white', 'made-for-more-off-white', 'made-for-more-black']
 by = {p['id']: p for p in P}
 assert set(order) == set(by), set(by) ^ set(order)
+# Underdog: approved design (5 Dec): hand with five stones on the back, ONLY NEEDED ONE on the chest
+by['underdog'].update({
+    'line': 'five stones. only needed one.',
+    'story': 'A shepherd kid picked five smooth stones out of a stream and walked out to meet a giant. Everyone had already picked the winner. UNDERDOG across the back, over an open hand holding the five stones. ONLY NEEDED ONE on the chest.',
+    'notes': ['the back. five stones in an open hand.', 'the front: only needed one.'],
+    'back': 'UNDERDOG over a hand holding five stones, 1 SAM 17 : 40',
+    'front': 'ONLY NEEDED ONE',
+})
 newP = []
 for pid in order:
     p = by[pid]
