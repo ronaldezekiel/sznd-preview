@@ -25,8 +25,8 @@ rep("if(p.fall>.3&&falling.length<5&&Math.random()<p.fall*dt*1.1)spawn(1);", "if
 rep("x.globalAlpha=.34*ga;x.drawImage(shc,(cx-gw/2-shc.pad-14-sunX*22)*D,(top-shc.pad+22)*D);\n", "")
 rep("x.translate(nx*D,ny*D);x.rotate(sw);x.translate(-nx*D,-ny*D);\n",
     "x.translate(nx*D,ny*D);x.rotate(sw);x.translate(-nx*D,-ny*D);\n"
-    " {const k2=sk+'|c';let sh2=shCacheG.get(k2);if(!sh2){const pad=30;sh2=mk((gw+pad*2)*D,(gh+pad*2)*D);const c3=sh2.getContext('2d');c3.filter=`blur(${4*D}px)`;c3.drawImage(im,pad*D,pad*D,gw*D,gh*D);c3.filter='none';c3.globalCompositeOperation='source-in';c3.fillStyle='rgb(52,34,22)';c3.fillRect(0,0,sh2.width,sh2.height);sh2.pad=pad;shCacheG.set(k2,sh2)}\n"
-    "  const lx2=-(5+sunX*6),ly2=7;x.globalAlpha=.17*ga;x.drawImage(shc,(cx-gw/2-shc.pad+lx2*1.9)*D,(top-shc.pad+ly2*1.9)*D);x.globalAlpha=.4*ga;x.drawImage(sh2,(cx-gw/2-sh2.pad+lx2)*D,(top-sh2.pad+ly2)*D);\n"
+    " {const k2=sk+'|c';let sh2=shCacheG.get(k2);if(!sh2){const pad=30;sh2=mk((gw+pad*2)*D,(gh+pad*2)*D);const c3=sh2.getContext('2d');c3.filter=`blur(${8*D}px)`;c3.drawImage(im,pad*D,pad*D,gw*D,gh*D);c3.filter='none';c3.globalCompositeOperation='source-in';c3.fillStyle='rgb(52,34,22)';c3.fillRect(0,0,sh2.width,sh2.height);sh2.pad=pad;shCacheG.set(k2,sh2)}\n"
+    "  const lx2=-(2.5+sunX*3),ly2=4;x.globalAlpha=.2*ga;x.drawImage(shc,(cx-gw/2-shc.pad+lx2*1.9)*D,(top-shc.pad+ly2*1.9)*D);x.globalAlpha=.26*ga;x.drawImage(sh2,(cx-gw/2-sh2.pad+lx2)*D,(top-sh2.pad+ly2)*D);\n"
     "  x.globalAlpha=.18*ga;x.strokeStyle='rgb(52,34,22)';x.lineCap='round';x.lineWidth=Math.max(1.4,gw*.008)*D;x.beginPath();x.moveTo((nx-4)*D,(hy+5)*D);x.lineTo((nx-4)*D,(ny+gw*.05+5)*D);x.arc((nx-4+gw*.022)*D,(ny+gw*.05+5)*D,gw*.022*D,Math.PI,Math.PI*1.9);x.stroke();x.globalAlpha=ga}\n")
 # ---- quiet motion: leaves stir a little more, the tee sways, the light drifts, a leaf falls now and then ----
 rep("const a1=sway*1.6*(", "const a1=sway*3*(")
@@ -59,6 +59,11 @@ def hookpath(dx, dy):
 rep("x.beginPath();x.moveTo((nx-4)*D,(hy+5)*D);x.lineTo((nx-4)*D,(ny+gw*.05+5)*D);x.arc((nx-4+gw*.022)*D,(ny+gw*.05+5)*D,gw*.022*D,Math.PI,Math.PI*1.9);x.stroke();", hookpath(-4, 5))
 rep("const nx=cx,ny=top-gw*.16,hy=top+gw*.03;", "const nx=cx,ny=top-gw*.16,hy=top+gw*.03;" + HOOK)
 rep("x.beginPath();x.moveTo(nx*D,(hy)*D);x.lineTo(nx*D,(ny+gw*.05)*D);x.arc((nx+gw*.022)*D,(ny+gw*.05)*D,gw*.022*D,Math.PI,Math.PI*1.9);x.stroke();", hookpath(0, 0))
+# ---- the tee hangs ON the hanger: wooden arms stay hidden inside the shirt, only the hook comes out of the collar ----
+rep("x.strokeStyle='#9b7653';x.lineWidth=gw*.03*D;x.beginPath();x.moveTo((cx-gw*.31)*D,(hy+gw*.06)*D);x.quadraticCurveTo(cx*D,(hy-gw*.03)*D,(cx+gw*.31)*D,(hy+gw*.06)*D);x.stroke();", "")
+rep("x.strokeStyle='rgba(255,240,220,.35)';x.lineWidth=gw*.006*D;x.beginPath();x.moveTo((cx-gw*.29)*D,(hy+gw*.05)*D);x.quadraticCurveTo(cx*D,(hy-gw*.04)*D,(cx+gw*.29)*D,(hy+gw*.05)*D);x.stroke();", "")
+rep("x.strokeStyle='#7d756c';x.lineWidth=Math.max(1.4,gw*.008)*D;", "x.strokeStyle='#6f675f';x.lineWidth=Math.max(1.6,gw*.01)*D;")
+rep("const nx=cx,ny=top-gw*.16,hy=top+gw*.03;", "const nx=cx,ny=top-gw*.13,hy=top+gw*.035;")
 body = body.replace("{\nconst RM=", "{\nconst LW_SEASON=__SEASON__;\nconst RM=", 1)
 JS = body
 
