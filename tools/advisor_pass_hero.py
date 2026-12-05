@@ -1,0 +1,86 @@
+"""Build the trimmed Light on the wall hero (markup, css, js) for the preview."""
+import re
+src = open('/tmp/rev/hero_script.txt').read()
+# script body is between the first "{" line and the closing "}" before </script>
+body = src.split('</script>')[0]
+def rep(a, b, n=1):
+    global body
+    assert body.count(a) >= 1, a[:60]
+    body = body.replace(a, b) if n == 0 else body.replace(a, b, n)
+for i in ['wall','shade','stage','year','secret','pin','vfile','peek','live','say','ideas']:
+    rep("getElementById('%s')" % i, "getElementById('lw-%s')" % i)
+rep("'#seasons b'", "'#lw-seasons b'"); rep("'#tod button'", "'#lw-tod button'"); rep("'#verse span'", "'#lw-verse span'")
+rep("'.holdhint'", "'#lw-holdhint'")
+rep("'.shop .grid > a'", "'.lw-none > a'", 0)
+rep("let IDEA=1;document.body.dataset.idea=IDEA;", "let IDEA=1;")
+# one fixed season, no scroll-through-the-year
+rep("function onScroll(){const r=year.getBoundingClientRect(),span=year.offsetHeight-innerHeight;progRaw=Math.max(0,Math.min(1,-r.top/span));progT=Math.min(1,progRaw/.86);\n kick();paintSay()}\naddEventListener('scroll',onScroll,{passive:true});",
+    "function onScroll(){prog=progT=LW_SEASON/4;kick()}")
+# no drag, tap or hold
+a = body.index("// drag moves the sun, tap is a gust"); b = body.index("new IntersectionObserver")
+body = body[:a] + "let px0=null,moved=false;\n" + body[b:]
+# no falling leaves
+rep("if(p.fall>.3&&falling.length<5&&Math.random()<p.fall*dt*1.1)spawn(1);", "")
+# garments come from files, each one links to its piece
+rep("const PIECES=__PIECES__;", "const PIECES={lamb:'img/wall/lamb.webp','second-wind':'img/wall/second-wind.webp',table:'img/wall/table.webp','rest-day':'img/wall/rest-day.webp'};")
+rep("const FLOW=__FLOW__;", "")
+rep("const shopCards=[['lamb','Left the ninety-nine','₹1,099'],['second-wind','Second wind','₹1,199'],['table','A table, even here','₹1,499'],['rest-day','Rest day','₹1,399']].map(([k,n,pr])=>[PIECES[k],n,pr,'']);",
+    "const shopCards=[['lamb','Left the ninety-nine','₹1,099','left-the-ninety-nine'],['table','A table, even here','₹1,499','a-table-even-here'],['second-wind','Second wind','₹1,199','second-wind'],['rest-day','Rest day','₹1,399','rest-day']].map(([k,n,pr,id])=>[PIECES[k],n,pr,id]);")
+rep("pk.innerHTML=list.map(([src,n,pr,se])=>`<figure><figcaption><span>${n}</span><span>${pr}</span></figcaption><img src=\"${src}\" alt=\"\"></figure>`).join('')",
+    "pk.innerHTML=list.map(([src,n,pr,id])=>`<a class=\"lw-piece\" href=\"#product/${id}\"><img src=\"${src}\" alt=\"\" width=\"340\" height=\"270\"><span>${n}</span><span>${pr}</span></a>`).join('')")
+rep("setIdea(i){IDEA=i;", "setIdea(i){return;IDEA=i;")
+rep("history.replaceState(null,'','?idea='+i);", "")
+# phone: tee sits above the headline, never under it
+rep("return{gw,gh,cx:ph?W*.56:W*.665,top:ph?H*.17:H*.27}}", "return{gw:ph?Math.min(W*.6,H*.3/ar):gw,gh,cx:ph?W*.56:W*.665,top:ph?H*.115:H*.2}}")
+rep("resize();onScroll();kick();", "resize();onScroll();kick();\nwindow.SZNDWall={fit(){if(stage.clientWidth&&(stage.clientWidth!==W||stage.clientHeight!==H)){resize();onScroll()}else kick()}};")
+rep("function resize(){\n", "function resize(){if(!stage.clientWidth||!stage.clientHeight)return;\n")
+rep("function draw(now){\n", "function draw(now){if(!W||!H||!plaster)return;\n")
+body = body.replace("{\nconst RM=", "{\nconst LW_SEASON=__SEASON__;\nconst RM=", 1)
+JS = body
+
+HTML = '''  <section class="lw hero--first" id="lw-year" aria-label="season 01">
+    <div class="lw__stage" id="lw-stage">
+      <canvas id="lw-wall"></canvas>
+      <div class="lw__copy">
+        <h1 class="lw__h">Some seasons are long.</h1>
+        <p class="lw__what">clothes for people with stories. season 01 is out now.</p>
+        <a class="lw__cta" href="#shop">Shop season 01 <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <nav class="lw__peek" id="lw-peek" aria-label="Four pieces from season 01"></nav>
+      <canvas id="lw-shade" class="lw__shade" aria-hidden="true"></canvas>
+      <div class="lw__grain" aria-hidden="true"></div><div class="lw__vig" aria-hidden="true"></div>
+    </div>
+    <div hidden><div id="lw-secret"></div><button id="lw-pin" type="button"></button><div id="lw-tod"></div><input id="lw-vfile" type="file"><p id="lw-verse"><span></span><span></span><span></span><span></span><span></span></p><span id="lw-seasons"><b></b><b></b><b></b><b></b></span><span id="lw-live"></span><p id="lw-say"></p><div id="lw-ideas"></div><span id="lw-holdhint"></span></div>
+  </section>'''
+
+CSS = '''
+/* Home hero: light on the wall, trimmed (one headline, one line, one link, four pieces) */
+.lw { position: relative; margin-top: calc(var(--header-h, 72px) * -1); }
+.lw__stage { position: relative; height: calc(100vh - 35px); height: calc(100svh - 35px); min-height: 560px; overflow: hidden; --pk: clamp(112px, 18svh, 190px); background: #EEE7DB; }
+.lw__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lw__shade { mix-blend-mode: multiply; pointer-events: none; z-index: 3; }
+.lw__grain { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: .06; background-image: url(img/wall/noise.png); background-size: 80px 80px; }
+.lw__vig { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(120% 90% at 60% 40%, transparent 55%, rgba(60,40,25,.10) 100%); }
+.lw__copy { position: absolute; z-index: 5; left: var(--gutter, 32px); bottom: calc(var(--pk) + 70px + clamp(20px, 4vh, 44px)); color: #6E4535; max-width: min(46vw, 640px); }
+.lw__h { font: 700 clamp(2.5rem, 5.2vw, 5rem)/.96 'SZND Grotesk', 'Inter', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.035em; max-width: 11ch; text-wrap: balance; margin: 0; color: inherit; }
+.lw__what { margin: 14px 0 0; font: 500 clamp(.95rem, 1.1vw, 1.05rem)/1.4 var(--font-sans, 'Instrument Sans', sans-serif); color: inherit; }
+.lw__cta { display: inline-block; margin-top: 22px; font: 500 12px/1 var(--font-sans, 'Instrument Sans', sans-serif); letter-spacing: .12em; text-transform: uppercase; color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 5px; }
+.lw__cta:hover { opacity: .7; }
+.lw__peek { position: absolute; z-index: 5; right: var(--gutter, 32px); bottom: clamp(16px, 3vh, 30px); display: flex; justify-content: flex-end; align-items: flex-end; gap: clamp(18px, 2.6vw, 40px); }
+.lw-piece { display: flex; flex-direction: column; align-items: center; width: calc(var(--pk) * 1.12); color: #6E4535; text-decoration: none; font: 11px/1.3 var(--font-sans, 'Instrument Sans', sans-serif); letter-spacing: .03em; white-space: nowrap; text-align: center; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.lw-piece:hover { transform: translateY(-4px); }
+.lw-piece img { display: block; width: 100%; height: var(--pk); object-fit: contain; object-position: 50% 100%; margin-bottom: 10px; filter: drop-shadow(0 12px 10px rgba(50,30,15,.22)) drop-shadow(0 2px 2px rgba(50,30,15,.14)); }
+.lw-piece span:last-child { opacity: .65; font-variant-numeric: tabular-nums; margin-top: 2px; }
+html:has(.view[data-view="home"]:not([hidden])) .site-header--overlay:not(.is-solid) { color: #6E4535; }
+html:has(.view[data-view="home"]:not([hidden])) .site-header--overlay:not(.is-solid) .cart-count { background: #6E4535; color: #F7F4EE; }
+@media (max-width: 749px) {
+  .lw__stage { --pk: clamp(92px, 13svh, 124px); min-height: 520px; }
+  .lw__copy { left: 16px; right: 16px; max-width: none; bottom: calc(var(--pk) + 58px + 22px); }
+  .lw__h { font-size: clamp(2.3rem, 11vw, 3.3rem); }
+  .lw__what { font-size: 14px; margin-top: 10px; max-width: 30ch; }
+  .lw__cta { margin-top: 16px; }
+  .lw__peek { left: 0; right: 0; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 0 16px; gap: 14px; bottom: 14px; }
+  .lw__peek::-webkit-scrollbar { display: none; }
+  .lw-piece { flex: 0 0 calc(var(--pk) * 1.1); font-size: 10px; }
+}
+'''

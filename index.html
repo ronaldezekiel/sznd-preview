@@ -1470,14 +1470,67 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 /* v5s: top bar in the brown look is warm near-black so it stands apart from the brown wall in the hero */
 .look-brown .announcement { background: #1E1A17; color: var(--on-brown); }
+
+/* Home hero: light on the wall, trimmed (one headline, one line, one link, four pieces) */
+.lw { position: relative; margin-top: calc(var(--header-h, 72px) * -1); }
+.lw__stage { position: relative; height: calc(100vh - 35px); height: calc(100svh - 35px); min-height: 560px; overflow: hidden; --pk: clamp(112px, 18svh, 190px); background: #EEE7DB; }
+.lw__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lw__shade { mix-blend-mode: multiply; pointer-events: none; z-index: 3; }
+.lw__grain { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: .06; background-image: url(img/wall/noise.png); background-size: 80px 80px; }
+.lw__vig { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(120% 90% at 60% 40%, transparent 55%, rgba(60,40,25,.10) 100%); }
+.lw__copy { position: absolute; z-index: 5; left: var(--gutter, 32px); bottom: calc(var(--pk) + 70px + clamp(20px, 4vh, 44px)); color: #6E4535; max-width: min(46vw, 640px); }
+.lw__h { font: 700 clamp(2.5rem, 5.2vw, 5rem)/.96 'SZND Grotesk', 'Inter', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.035em; max-width: 11ch; text-wrap: balance; margin: 0; color: inherit; }
+.lw__what { margin: 14px 0 0; font: 500 clamp(.95rem, 1.1vw, 1.05rem)/1.4 var(--font-sans, 'Instrument Sans', sans-serif); color: inherit; }
+.lw__cta { display: inline-block; margin-top: 22px; font: 500 12px/1 var(--font-sans, 'Instrument Sans', sans-serif); letter-spacing: .12em; text-transform: uppercase; color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 5px; }
+.lw__cta:hover { opacity: .7; }
+.lw__peek { position: absolute; z-index: 5; right: var(--gutter, 32px); bottom: clamp(16px, 3vh, 30px); display: flex; justify-content: flex-end; align-items: flex-end; gap: clamp(18px, 2.6vw, 40px); }
+.lw-piece { display: flex; flex-direction: column; align-items: center; width: calc(var(--pk) * 1.12); color: #6E4535; text-decoration: none; font: 11px/1.3 var(--font-sans, 'Instrument Sans', sans-serif); letter-spacing: .03em; white-space: nowrap; text-align: center; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.lw-piece:hover { transform: translateY(-4px); }
+.lw-piece img { display: block; width: 100%; height: var(--pk); object-fit: contain; object-position: 50% 100%; margin-bottom: 10px; filter: drop-shadow(0 12px 10px rgba(50,30,15,.22)) drop-shadow(0 2px 2px rgba(50,30,15,.14)); }
+.lw-piece span:last-child { opacity: .65; font-variant-numeric: tabular-nums; margin-top: 2px; }
+html:has(.view[data-view="home"]:not([hidden])) .site-header--overlay:not(.is-solid) { color: #6E4535; }
+html:has(.view[data-view="home"]:not([hidden])) .site-header--overlay:not(.is-solid) .cart-count { background: #6E4535; color: #F7F4EE; }
+@media (max-width: 749px) {
+  .lw__stage { --pk: clamp(92px, 13svh, 124px); min-height: 520px; }
+  .lw__copy { left: 16px; right: 16px; max-width: none; bottom: calc(var(--pk) + 58px + 22px); }
+  .lw__h { font-size: clamp(2.3rem, 11vw, 3.3rem); }
+  .lw__what { font-size: 14px; margin-top: 10px; max-width: 30ch; }
+  .lw__cta { margin-top: 16px; }
+  .lw__peek { left: 0; right: 0; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 0 16px; gap: 14px; bottom: 14px; }
+  .lw__peek::-webkit-scrollbar { display: none; }
+  .lw-piece { flex: 0 0 calc(var(--pk) * 1.1); font-size: 10px; }
+}
+
+/* Honest-shop pass */
+.more-row { text-align: center; margin: 8px 0 0; padding: 0 var(--gutter) 8px; }
+.price__compare, s.price__compare { display: none !important; }
+.toolbar { justify-content: space-between; }
+.about-hero--plain { background: var(--about-bg); }
+.about-hero.about-hero--plain:not(:has(.about-hero__img))::before { content: ""; position: absolute; z-index: 0; pointer-events: none; height: min(130vh, 130vw); aspect-ratio: var(--mark-ar, 1); right: -14vw; bottom: -38%; background: var(--about-logo, #F7F4EE); opacity: 0.08; -webkit-mask: var(--brand-mark) center / contain no-repeat; mask: var(--brand-mark) center / contain no-repeat; }
+.spread--text { display: block; }
+.spread--text .spread__text { max-width: 720px; margin-inline: auto; text-align: center; padding-block: clamp(56px, 9vw, 120px); }
+.product__info .preorder-note { margin: 16px 0 18px; }
+.product__info .colors[hidden] { display: none; }
+@media (min-width: 990px) {
+  .header__menu-toggle--index { display: none !important; }
+  .view[data-launch] .gallery:not([data-n="1"]) { grid-template-columns: 1fr 1fr; }
+  .view[data-launch] .gallery[data-n="1"] { max-width: 640px; margin-inline: auto; }
+  .view[data-launch] .product { grid-template-columns: 1.5fr 1fr; }
+}
+@media (max-width: 989px) {
+  .view[data-launch] .gallery:not([data-n="1"]) { grid-auto-columns: 76%; }
+  .view[data-launch] .gallery[data-n="1"] .gallery__item { aspect-ratio: 1 / 1; }
+  .view[data-launch] .product__info { padding-top: 18px; }
+  .view[data-launch] .product__title { margin-bottom: 8px; }
+  .view[data-launch] .product__price { margin-bottom: 12px; }
+}
 </style>
 <link rel="stylesheet" href="assets/sznd-polish.css">
-<div class="intro" data-intro aria-hidden="true"><div class="intro__mark"><span class="intro__sym"><span class="brand-mark"></span></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 688" fill="currentColor" class="logo-svg" aria-hidden="true" focusable="false"><g class="logo-letters"><path d="M0 0 C3.73 0.86 7.5 1.04 11.32 1.23 C12.15 1.27 12.98 1.31 13.83 1.36 C20.87 1.63 28.63 1.7 35.07 -1.52 C39.16 -1.78 43.24 -1.79 47.34 -1.82 C49.37 -1.83 51.39 -1.88 53.42 -1.92 C54.7 -1.93 55.99 -1.94 57.31 -1.95 C57.9 -1.95 57.9 -1.95 60.87 -1.99 C64.73 -1.42 66.28 -0.17 69.07 2.48 C69.96 3.3 70.85 4.13 71.76 4.98 C80 13.89 78.37 30.8 78.33 42.19 C78.33 43.59 78.34 45 78.34 46.4 C78.35 50.22 78.35 54.04 78.34 57.85 C78.34 61.99 78.35 66.13 78.36 70.27 C78.37 77.46 78.38 84.65 78.38 91.84 C78.38 102.37 78.39 112.91 78.41 123.44 C78.44 140.73 78.47 158.01 78.49 175.3 C78.49 176.33 78.49 177.36 78.49 178.43 C78.5 189.8 78.51 201.17 78.52 212.53 C78.54 239.53 78.57 266.53 78.62 293.53 C78.63 295.51 78.63 297.49 78.64 299.47 C78.75 358.24 79.35 416.97 81.03 475.72 C81.75 500.78 82.21 525.83 82.22 550.91 C82.22 552.98 82.22 555.05 82.22 557.12 C82.26 644.84 82.26 644.84 70.07 658.48 C64.87 663.68 58.32 664.71 51.19 664.81 C50.51 664.8 49.83 664.8 49.13 664.79 C48.41 664.79 47.69 664.79 46.95 664.78 C37.21 664.6 27.08 663.26 18.07 659.48 C16.37 659.01 14.66 658.57 12.95 658.17 C9.31 657.3 5.72 656.39 2.15 655.28 C-8.12 652.18 -18.34 650.67 -28.99 649.67 C-29.66 649.6 -30.32 649.54 -31.01 649.47 C-63.58 646.46 -94.14 651.84 -124.77 662.67 C-148.16 670.86 -171.07 676.26 -195.93 675.48 C-197.49 675.46 -199.05 675.44 -200.62 675.42 C-214.46 675.14 -227.49 672.72 -240.93 669.48 C-241.71 669.29 -242.48 669.11 -243.28 668.92 C-251.11 667.03 -258.56 664.72 -265.93 661.48 C-266.27 661.34 -266.27 661.34 -267.98 660.62 C-283.82 653.83 -298.97 645.59 -312.93 635.48 C-313.82 634.85 -314.72 634.22 -315.64 633.58 C-321.43 629.48 -326.75 625.1 -331.93 620.26 C-333.93 618.48 -333.93 618.48 -335.93 617.48 C-335.93 616.82 -335.93 616.16 -335.93 615.48 C-336.51 615.22 -337.09 614.97 -337.69 614.71 C-344.6 610.92 -349.86 603.4 -354.93 597.48 C-355.4 596.95 -355.86 596.42 -356.35 595.88 C-364.98 586.06 -372.25 575.7 -378.93 564.48 C-379.12 564.18 -379.12 564.18 -380.09 562.68 C-383.53 557.36 -386.27 551.84 -388.93 546.1 C-389.76 544.32 -390.59 542.55 -391.43 540.77 C-391.84 539.89 -392.25 539.01 -392.67 538.11 C-393.91 535.51 -395.21 532.96 -396.53 530.4 C-398.85 525.76 -400.7 521.07 -402.37 516.17 C-402.51 515.74 -402.51 515.74 -403.26 513.57 C-417.89 470.28 -425.58 418.13 -413.64 373.26 C-412.91 370.4 -412.47 367.59 -412.05 364.67 C-410.95 357.68 -408.76 351.12 -406.55 344.42 C-405.62 341.54 -404.78 338.63 -403.93 335.73 C-402.01 329.46 -399.55 323.48 -396.93 317.48 C-396.47 316.37 -396 315.27 -395.53 314.13 C-393.79 310.15 -391.89 306.29 -389.93 302.42 C-389.76 302.08 -389.76 302.08 -388.89 300.35 C-388.22 299.02 -387.54 297.68 -386.87 296.34 C-386.02 294.65 -385.19 292.95 -384.36 291.25 C-383.06 288.74 -381.67 286.48 -380.05 284.17 C-378.03 281.2 -376.22 278.23 -374.55 275.04 C-371.64 269.67 -367.81 265.17 -363.93 260.48 C-363.35 259.72 -362.76 258.97 -362.16 258.19 C-357.87 252.62 -353.22 247.43 -348.43 242.29 C-347.81 241.63 -347.19 240.96 -346.56 240.28 C-338.47 231.68 -329.35 224.54 -319.93 217.48 C-319.49 217.15 -319.49 217.15 -317.29 215.49 C-312.19 211.78 -306.96 208.81 -301.26 206.08 C-298.83 204.91 -296.43 203.71 -294.03 202.47 C-286.15 198.39 -278.45 195.02 -269.93 192.48 C-268.36 191.96 -266.8 191.44 -265.24 190.92 C-264.52 190.68 -263.79 190.44 -263.05 190.19 C-261.67 189.73 -260.3 189.24 -258.94 188.73 C-252.6 186.43 -246.12 185.29 -239.5 184.13 C-237.66 183.79 -235.82 183.45 -234.02 182.96 C-231.64 182.41 -229.4 182.27 -226.96 182.16 C-226 182.12 -225.05 182.08 -224.06 182.03 C-223.05 182 -222.03 181.96 -220.99 181.92 C-220.47 181.9 -220.47 181.9 -217.84 181.79 C-214.87 181.68 -211.9 181.58 -208.93 181.48 C-207.65 181.43 -206.37 181.39 -205.05 181.35 C-195.32 181.18 -184.97 181.67 -175.93 185.48 C-174.48 185.81 -173.02 186.1 -171.55 186.35 C-163.08 187.97 -154.78 190.37 -146.49 192.74 C-138.12 195.13 -129.82 197.24 -121.26 198.8 C-117.93 199.48 -117.93 199.48 -114.42 200.52 C-99.2 204.69 -78.02 204.56 -64.01 196.83 C-61.22 195.02 -59.08 193.01 -56.93 190.48 C-56.25 189.72 -55.57 188.95 -54.87 188.17 C-45.23 174.81 -44.78 157.73 -44.73 141.81 C-44.72 140.47 -44.71 139.13 -44.7 137.79 C-44.69 134.21 -44.68 130.64 -44.68 127.07 C-44.68 125.59 -44.68 124.11 -44.67 122.63 C-44.65 104.9 -44.74 87.27 -46.43 69.6 C-47.51 58.22 -48.3 46.93 -48.41 35.49 C-48.42 33.97 -48.44 32.45 -48.48 30.93 C-48.68 20.59 -47.47 13.6 -40.49 5.73 C-28.84 -2.76 -13.5 -3.65 0 0 Z M-228.93 302.48 C-229.27 302.74 -229.27 302.74 -231.02 304.05 C-244.85 314.54 -256.58 327.03 -265.79 341.72 C-266.96 343.52 -268.2 345.24 -269.47 346.96 C-272.01 350.48 -274.01 354.15 -275.93 358.04 C-276.1 358.39 -276.1 358.39 -276.97 360.13 C-279.67 365.7 -281.85 371.33 -283.82 377.2 C-284.64 379.62 -285.5 381.99 -286.43 384.38 C-295.96 409.81 -295.06 442.84 -286.93 468.48 C-286.59 469.65 -286.26 470.83 -285.92 472.04 C-283.73 479.26 -280.46 485.83 -276.93 492.48 C-276.47 493.4 -276 494.31 -275.53 495.26 C-272.31 501.46 -268.52 506.94 -264.24 512.46 C-261.23 516.39 -258.39 520.44 -255.56 524.49 C-255.02 525.15 -254.48 525.8 -253.93 526.48 C-253.27 526.48 -252.61 526.48 -251.93 526.48 C-251.67 527.07 -251.41 527.67 -251.15 528.28 C-249.82 530.67 -248.52 531.93 -246.43 533.67 C-243.26 536.34 -240.2 539.08 -237.18 541.92 C-228.11 550.11 -217.35 557.05 -205.93 561.48 C-204.93 561.87 -203.93 562.27 -202.9 562.67 C-180.61 571.07 -156.79 572.63 -133.93 565.48 C-132.81 565.16 -131.7 564.83 -130.55 564.5 C-125.09 562.82 -120.14 560.79 -115.24 557.85 C-112.93 556.48 -112.93 556.48 -110.3 555.17 C-95.9 547.65 -81.86 533.95 -73.37 520.1 C-72.79 519.17 -72.22 518.24 -71.63 517.28 C-71.07 516.36 -70.51 515.43 -69.93 514.48 C-69.38 513.59 -68.83 512.71 -68.26 511.8 C-65.39 507.14 -62.92 502.59 -60.93 497.48 C-60.55 496.55 -60.17 495.61 -59.78 494.65 C-56.62 486.73 -53.88 478.79 -51.93 470.48 C-51.84 470.09 -51.84 470.09 -51.37 468.15 C-44.79 439.43 -44.25 403.45 -54.26 375.46 C-54.93 373.48 -55.42 371.52 -55.87 369.48 C-56.77 365.7 -58.22 362.35 -59.86 358.83 C-60.97 356.39 -61.92 353.92 -62.87 351.42 C-64.74 346.71 -67.13 342.69 -69.93 338.48 C-70.47 337.61 -71 336.75 -71.56 335.85 C-86.75 311.38 -107.26 294.13 -134.93 285.48 C-135.33 285.34 -135.33 285.34 -137.37 284.66 C-138.19 284.4 -139.02 284.13 -139.87 283.85 C-140.6 283.61 -141.33 283.37 -142.08 283.13 C-172.11 276.29 -204.67 283.86 -228.93 302.48 Z "  transform="translate(1723.92822265625,1.521240234375)"/><path d="M0 0 C0.73 0 1.47 0 2.22 0.01 C25.97 0.1 52.66 1.19 74.88 10.31 C76.22 10.64 77.58 10.93 78.94 11.19 C87.39 12.98 95.49 16.05 103.46 19.32 C105.03 19.97 106.61 20.6 108.19 21.21 C119.79 25.7 131.12 31.06 141.88 37.31 C142.81 37.86 143.75 38.4 144.71 38.96 C152.39 43.62 162.29 50.17 164.88 59.31 C166.61 73.32 162.08 84.58 154.88 96.31 C154.61 96.74 154.61 96.74 153.29 98.92 C135.74 127.1 135.74 127.1 120.06 130.92 C100.46 134.41 83.5 129.28 65.88 121.31 C64.4 120.66 62.92 120.02 61.44 119.38 C57.36 117.57 53.39 115.59 49.43 113.56 C46.29 112.03 43.09 110.67 39.88 109.31 C32.3 106.07 24.77 102.83 17.44 99.06 C12.67 96.64 8.03 94.72 2.88 93.31 C1.9 93.05 0.93 92.78 -0.08 92.5 C-13.42 89.14 -27.17 87.22 -39.88 93.72 C-50.69 100.7 -57.45 111.55 -62.12 123.31 C-64.24 134.55 -63.96 144.82 -57.45 154.45 C-57.01 155.06 -56.58 155.68 -56.12 156.31 C-55.44 157.28 -54.76 158.25 -54.06 159.25 C-44 170.82 -29.08 177.95 -14.89 182.95 C-12.42 183.84 -9.98 184.8 -7.57 185.84 C-4.19 187.29 -0.81 188.48 2.69 189.62 C4 190.06 5.32 190.49 6.63 190.92 C7.32 191.14 8 191.37 8.71 191.6 C10.97 192.34 13.22 193.1 15.46 193.86 C23.55 196.6 31.61 199.19 39.88 201.31 C41.77 201.81 43.67 202.31 45.56 202.81 C46.39 203.03 47.22 203.25 48.07 203.47 C54.38 205.37 60.38 207.92 66.38 210.62 C71.11 212.74 75.85 214.71 80.74 216.44 C90.99 220.06 100.39 225.03 109.88 230.31 C111.01 230.95 112.15 231.58 113.32 232.23 C124.6 238.67 134.97 245.92 144.88 254.31 C145.53 254.85 146.19 255.38 146.87 255.93 C162.68 268.93 172.62 286.98 180.88 305.31 C181.09 305.8 181.09 305.8 182.21 308.25 C184.35 313.26 185.57 318.09 186.38 323.48 C186.88 326.31 186.88 326.31 187.9 329.76 C189.47 335.92 189.3 342.24 189.31 348.56 C189.31 348.89 189.31 348.89 189.32 350.57 C189.3 366.01 186.4 379.37 179.88 393.31 C179.47 394.2 179.06 395.08 178.64 395.99 C168.34 417.03 153.34 433.92 135.25 448.5 C134.93 448.76 134.93 448.76 133.33 450.05 C128.18 454.16 123.16 458.1 116.88 460.31 C116.88 460.97 116.88 461.63 116.88 462.31 C115.99 462.79 115.1 463.26 114.19 463.75 C113.6 464.06 113.01 464.38 112.41 464.7 C111.07 465.41 109.74 466.12 108.4 466.83 C104.8 468.74 101.22 470.67 97.66 472.64 C86.1 478.97 74.36 483.62 61.81 487.66 C59.8 488.34 57.85 489.1 55.88 489.88 C52.31 491.24 48.74 492.08 45.01 492.85 C42.87 493.31 42.87 493.31 39.69 494.31 C35.05 495.53 30.45 496.18 25.7 496.8 C23.26 497.13 20.82 497.48 18.39 497.88 C-0.53 500.76 -19.71 499.97 -38.62 497.5 C-39.26 497.42 -39.26 497.42 -42.47 497 C-49.27 496.04 -55.87 494.76 -62.5 492.98 C-65.1 492.32 -67.67 491.85 -70.31 491.44 C-78.1 490.09 -85.59 487.63 -93.12 485.31 C-94.3 484.96 -95.47 484.6 -96.68 484.24 C-117 478.07 -138.18 471.48 -156.96 461.42 C-159.34 460.2 -161.78 459.18 -164.24 458.14 C-199.46 442.79 -199.46 442.79 -206.12 427.31 C-206.46 426.98 -206.78 426.65 -207.12 426.31 C-207.2 424.79 -207.21 423.27 -207.19 421.75 C-207.18 420.92 -207.17 420.1 -207.16 419.25 C-207.15 418.61 -207.14 417.97 -207.12 417.31 C-206.47 417.31 -205.81 417.31 -205.12 417.31 C-204.99 416.73 -204.85 416.15 -204.71 415.55 C-202.01 405.24 -196.31 396.72 -190.14 388.15 C-188.55 385.91 -187.01 383.66 -185.48 381.38 C-172.08 361.38 -172.08 361.38 -162.81 358.62 C-144.37 356.48 -130.27 365.9 -115.21 375.3 C-111.3 377.72 -107.37 379.58 -103.12 381.31 C-100.37 382.49 -97.62 383.68 -94.88 384.88 C-94.17 385.18 -93.46 385.48 -92.73 385.79 C-89.67 387.13 -86.91 388.46 -84.12 390.31 C-82.29 390.95 -82.29 390.95 -80.25 391.5 C-79.49 391.7 -78.73 391.91 -77.95 392.12 C-77.16 392.33 -76.37 392.54 -75.56 392.75 C-74.02 393.16 -72.48 393.58 -70.93 394 C-70.15 394.21 -69.36 394.42 -68.55 394.64 C-66.09 395.32 -63.65 396.08 -61.21 396.84 C-55.95 398.43 -50.66 399.5 -45.25 400.44 C-44.75 400.52 -44.75 400.52 -42.24 400.96 C-32.54 402.54 -22.93 403.14 -13.12 403.31 C-11.82 403.34 -10.52 403.37 -9.18 403.4 C-5.49 403.44 -1.81 403.39 1.88 403.31 C2.21 403.31 2.21 403.31 3.93 403.29 C20.95 403.06 38.12 400.2 52.88 391.31 C53.71 390.83 54.54 390.36 55.4 389.86 C61.55 386.01 67.45 381.51 69.51 374.31 C70.75 367.48 69.92 361.53 66.88 355.31 C65.12 352.82 63.28 350.48 61.3 348.16 C59.88 346.31 59.88 346.31 59.88 344.31 C59.58 344.18 59.58 344.18 58.08 343.5 C55.87 342.31 54.38 341.08 52.56 339.38 C38.36 326.74 21.63 315.72 4.48 307.59 C1.93 306.34 -0.42 304.94 -2.81 303.44 C-14.71 296.11 -28.07 290.84 -41.06 285.81 C-41.82 285.52 -42.58 285.22 -43.37 284.92 C-47.06 283.49 -50.76 282.07 -54.48 280.69 C-56.86 279.79 -59.23 278.83 -61.56 277.81 C-67.23 275.43 -73.03 273.62 -78.94 271.94 C-83.67 270.53 -88.14 268.71 -92.66 266.75 C-95.23 265.68 -97.78 264.69 -100.4 263.75 C-110.63 260.02 -119.2 255.57 -128.12 249.31 C-129.14 248.65 -130.16 248 -131.21 247.32 C-134.05 245.36 -136.53 243.28 -139.06 240.94 C-141.85 238.37 -144.64 235.89 -147.62 233.56 C-153 229.02 -156.95 222.93 -161.12 217.31 C-161.73 216.54 -162.33 215.77 -162.96 214.97 C-167.93 208.61 -171.05 201.75 -174.12 194.31 C-174.44 193.57 -174.76 192.84 -175.09 192.07 C-177.81 185.62 -179.59 179.13 -181.12 172.31 C-181.47 171.06 -181.82 169.82 -182.18 168.53 C-183.81 161.12 -183.57 153.43 -183.56 145.88 C-183.56 145.07 -183.56 144.26 -183.56 143.43 C-183.53 131.35 -182.83 120.57 -178.12 109.31 C-177.85 108.6 -177.58 107.89 -177.3 107.16 C-170.67 89.95 -161.02 74.48 -148.12 61.31 C-147.05 60.05 -145.99 58.78 -144.94 57.5 C-135.06 46.24 -123.84 37.13 -111.12 29.31 C-110.27 28.76 -109.41 28.21 -108.52 27.65 C-95.7 19.63 -82.61 14.1 -68.12 9.91 C-66.38 9.39 -64.65 8.8 -62.93 8.21 C-60.04 7.29 -57.32 6.79 -54.31 6.38 C-47.76 5.43 -41.26 4.28 -34.75 3.09 C-33.21 2.83 -31.67 2.57 -30.12 2.31 C-29.11 2.14 -28.09 1.96 -27.04 1.78 C-18.01 0.35 -9.12 -0.05 0 0 Z "  transform="translate(207.125,176.6875)"/><path d="M0 0 C2.36 0.7 4.68 1.16 7.1 1.56 C13.48 2.77 19.3 5.25 25.29 7.68 C26.63 8.2 27.97 8.72 29.31 9.24 C30.66 9.76 32.01 10.28 33.35 10.81 C34.58 11.28 35.81 11.76 37.08 12.25 C39.89 13.5 41.92 14.77 44.29 16.68 C45.14 17.09 45.98 17.51 46.85 17.93 C55.77 22.47 64.63 28.24 72.29 34.68 C72.29 35.34 72.29 36 72.29 36.68 C72.88 36.95 73.47 37.22 74.08 37.49 C77.81 39.5 80.52 42.57 83.48 45.56 C84.15 46.23 84.82 46.91 85.51 47.6 C99.51 61.93 110.96 80.03 118.29 98.68 C118.48 99.15 118.48 99.15 119.44 101.53 C126.16 118.55 130.68 136.02 133.68 154.04 C134.02 156.05 134.37 158.06 134.81 160.05 C135.73 165.09 136.02 170.22 136.45 175.32 C136.89 180.2 137.48 184.99 138.29 189.82 C139.54 197.67 139.91 205.51 140.29 213.43 C140.41 215.84 140.54 218.25 140.66 220.65 C140.75 222.29 140.83 223.92 140.92 225.55 C141.31 233.29 141.8 241.02 142.29 248.74 C143.2 263.32 143.89 277.9 144.54 292.49 C144.91 300.95 145.31 309.4 145.86 317.85 C148.11 353.01 148.78 388.58 145.56 423.69 C145.3 426.56 145.07 429.43 144.85 432.3 C143.29 451.41 140.7 474.08 125.28 487.26 C120.85 490.36 116.95 490.39 111.67 490.33 C111.2 490.33 111.2 490.33 108.83 490.36 C105.74 490.38 102.65 490.36 99.56 490.35 C97.41 490.35 95.26 490.35 93.11 490.36 C88.6 490.37 84.1 490.36 79.59 490.33 C73.82 490.31 68.05 490.32 62.28 490.35 C57.84 490.37 53.4 490.36 48.95 490.35 C46.83 490.35 44.7 490.35 42.57 490.36 C39.6 490.38 36.62 490.36 33.65 490.33 C32.77 490.34 31.9 490.35 30.99 490.36 C26.63 490.28 24.83 490.1 21.29 487.35 C14.34 478.06 14.43 462.81 13.6 451.56 C13.49 450.13 13.37 448.7 13.25 447.28 C11.6 426.97 11.13 406.67 11.12 386.3 C11.12 383.88 11.11 381.47 11.11 379.06 C11.1 372.69 11.1 366.31 11.1 359.93 C11.1 355.98 11.1 352.02 11.1 348.07 C11.1 313.4 11.38 278.79 12.72 244.15 C14.18 206.24 14.18 206.24 12.1 187.81 C11.97 186.6 11.84 185.39 11.7 184.14 C9.99 169.6 6.55 155.96 0.29 142.68 C-0.14 141.71 -0.57 140.74 -1.01 139.74 C-10.62 119 -26.27 106.74 -47.14 98.3 C-70.67 89.99 -102.3 92.35 -124.76 102.74 C-128.51 104.55 -132.1 106.6 -135.71 108.68 C-136.49 109.1 -137.27 109.52 -138.08 109.95 C-145.62 114.14 -151.56 119.7 -157.71 125.68 C-158.57 126.52 -159.44 127.36 -160.33 128.23 C-171.18 139.43 -179.22 154.82 -183.71 169.68 C-183.98 170.56 -184.26 171.44 -184.54 172.34 C-186.25 178.2 -187.37 184.05 -188.21 190.09 C-188.53 192.37 -188.86 194.65 -189.22 196.93 C-190.8 207.43 -191.06 217.77 -191.12 228.37 C-191.14 230.27 -191.16 232.16 -191.18 234.06 C-191.23 239.08 -191.27 244.11 -191.31 249.14 C-191.34 253.31 -191.38 257.48 -191.42 261.64 C-191.5 271.9 -191.58 282.16 -191.65 292.42 C-191.69 298.19 -191.74 303.96 -191.8 309.73 C-192.03 332.46 -192.14 354.96 -189.8 377.59 C-181.2 460.8 -181.2 460.8 -193.71 481.68 C-198.99 487.32 -202.6 489.73 -210.34 490.15 C-211.72 490.23 -213.1 490.3 -214.48 490.38 C-216.63 490.5 -218.79 490.62 -220.94 490.73 C-228.57 491.14 -236.11 491.68 -243.68 492.72 C-252.15 493.86 -260.55 494.12 -269.08 494.12 C-269.85 494.12 -270.61 494.12 -271.39 494.12 C-285.13 494.1 -300.35 493.88 -311.24 484.22 C-317.26 477.91 -320.97 472.34 -322.46 463.62 C-322.6 462.93 -322.74 462.24 -322.88 461.54 C-324.01 455.12 -323.38 449.13 -322.71 442.68 C-322.48 439.95 -322.25 437.21 -322.03 434.48 C-321.9 432.99 -321.78 431.49 -321.65 430 C-321.59 429.25 -321.53 428.49 -321.46 427.71 C-320.9 421 -320.9 421 -320.72 418.76 C-320.59 417.22 -320.46 415.68 -320.33 414.14 C-319.97 409.8 -319.6 405.46 -319.22 401.12 C-315.45 357.68 -314.41 314.27 -314.4 270.69 C-314.4 267.48 -314.39 264.27 -314.39 261.06 C-314.36 236.41 -314.84 211.91 -316.48 187.31 C-316.79 182.41 -317.04 177.5 -317.27 172.59 C-317.35 171.09 -317.42 169.58 -317.49 168.07 C-317.53 167.36 -317.56 166.66 -317.6 165.93 C-318.13 155.34 -318.67 144.79 -319.77 134.24 C-322.6 106.97 -324.48 76.82 -319.71 49.68 C-319.59 48.97 -319.46 48.27 -319.33 47.54 C-316.39 31.36 -310.35 18.83 -298.27 7.37 C-282.13 -3.26 -263.43 -0.47 -245.48 3.13 C-234.78 5.36 -224.26 8.4 -213.72 11.31 C-204.34 13.89 -194.88 16.13 -185.4 18.31 C-184.45 18.53 -183.51 18.74 -182.54 18.97 C-163.12 23.39 -144.5 22.2 -125.71 15.68 C-124.85 15.41 -124 15.14 -123.12 14.86 C-119.92 13.85 -117 12.83 -114.01 11.28 C-110.05 9.36 -106.02 8.02 -101.83 6.68 C-95.38 4.59 -89.01 2.37 -82.69 -0.11 C-58.06 -9.52 -24.76 -8.05 0 0 Z "  transform="translate(1156.70947265625,182.317626953125)"/><path d="M0 0 C5.69 5.35 8.02 10.6 8.42 18.36 C8.52 38.02 4.5 56.91 -1.59 75.54 C-2.84 79.4 -3.98 83.29 -5.07 87.2 C-5.75 89.12 -5.75 89.12 -7.75 92.12 C-8.42 94.45 -9.08 96.78 -9.75 99.12 C-15.68 113.29 -22.79 127.62 -31.75 140.12 C-32.29 140.9 -32.83 141.68 -33.39 142.49 C-35.16 145.04 -36.95 147.58 -38.75 150.12 C-39.33 150.96 -39.92 151.8 -40.52 152.67 C-48.56 164.07 -58.01 174.38 -67.53 184.55 C-70.12 187.33 -72.65 190.14 -75.14 193.01 C-78.69 197.08 -82.36 201.01 -86.06 204.93 C-93.79 213.14 -101.43 221.42 -108.83 229.95 C-111.78 233.28 -114.81 236.55 -117.84 239.82 C-119.99 242.14 -122.02 244.47 -123.96 246.98 C-124.55 247.69 -125.14 248.39 -125.75 249.12 C-126.41 249.12 -127.07 249.12 -127.75 249.12 C-128.02 249.71 -128.28 250.3 -128.56 250.91 C-129.77 253.15 -131.03 254.68 -132.8 256.51 C-133.39 257.14 -133.99 257.76 -134.61 258.41 C-135.23 259.06 -135.86 259.7 -136.5 260.37 C-140.8 264.82 -144.71 269.31 -148.37 274.31 C-150.28 276.81 -152.48 278.93 -154.75 281.12 C-164.58 291.36 -174.4 301.69 -183.31 312.74 C-186.61 316.82 -190.07 320.55 -193.83 324.21 C-197.62 327.98 -201.24 331.98 -204.32 336.35 C-204.79 336.93 -205.27 337.52 -205.75 338.12 C-206.41 338.12 -207.07 338.12 -207.75 338.12 C-208.02 338.84 -208.29 339.56 -208.56 340.3 C-209.74 343.1 -211.19 345.52 -212.75 348.12 C-215.14 352.65 -215.55 357.1 -214.75 362.12 C-212.25 368.5 -207.64 372.83 -201.75 376.12 C-189.75 381.14 -177.64 380.61 -164.88 380.43 C-162.86 380.42 -160.84 380.41 -158.82 380.4 C-150.77 380.35 -142.78 380.2 -134.75 379.61 C-122.72 378.78 -110.66 378.95 -98.61 378.95 C-96 378.95 -93.39 378.94 -90.77 378.94 C-85.32 378.93 -79.87 378.93 -74.41 378.93 C-68.15 378.93 -61.88 378.92 -55.61 378.91 C-49.53 378.89 -43.45 378.89 -37.37 378.89 C-34.8 378.89 -32.24 378.88 -29.67 378.88 C-26.08 378.87 -22.49 378.87 -18.9 378.87 C-17.85 378.87 -16.81 378.86 -15.74 378.86 C6.59 378.95 6.59 378.95 14.25 386.12 C18.72 391.58 20.07 396.55 20.43 403.49 C20.46 403.93 20.46 403.93 20.62 406.16 C20.74 408.01 20.86 409.87 20.96 411.73 C21.12 414.52 21.32 417.3 21.52 420.08 C24.33 462.09 24.33 462.09 13.25 476.12 C7.7 482.12 1.4 485.31 -6.81 485.77 C-7.56 485.79 -8.31 485.81 -9.08 485.84 C-9.9 485.87 -10.72 485.91 -11.56 485.94 C-21.64 486.29 -31.72 485.97 -41.79 485.67 C-47.69 485.49 -53.59 485.34 -59.49 485.19 C-61.65 485.14 -63.8 485.08 -65.95 485.03 C-118.59 483.65 -171.21 482.98 -223.86 483.02 C-225.13 483.02 -226.4 483.02 -227.7 483.02 C-253.27 483.04 -278.83 483.09 -304.4 483.19 C-314.14 483.22 -323.89 483.25 -333.63 483.28 C-340.43 483.29 -347.24 483.32 -354.04 483.36 C-358.21 483.39 -362.38 483.4 -366.55 483.4 C-368.46 483.41 -370.38 483.42 -372.3 483.43 C-374.91 483.46 -377.53 483.46 -380.14 483.46 C-380.51 483.46 -380.51 483.46 -382.4 483.49 C-388.68 483.45 -394.73 482.12 -400.02 478.61 C-410.1 468.05 -410.06 456.04 -409.8 442.22 C-409.59 433.31 -409.05 424.88 -406.57 416.29 C-405.86 413.53 -405.36 410.85 -404.89 408.04 C-403.77 401.72 -401.92 395.72 -399.94 389.62 C-399.77 389.09 -399.77 389.09 -398.94 386.43 C-396.67 379.41 -393.94 372.77 -390.75 366.12 C-390.49 365.56 -390.49 365.56 -389.2 362.77 C-386.37 356.96 -383.26 351.68 -379.45 346.47 C-377.88 344.29 -376.44 342.07 -375 339.8 C-370.8 333.48 -365.72 327.84 -360.75 322.12 C-359.6 320.79 -358.44 319.46 -357.29 318.12 C-355.58 316.16 -353.88 314.19 -352.17 312.23 C-349.95 309.69 -347.77 307.14 -345.68 304.49 C-343.52 301.84 -341.2 299.51 -338.75 297.12 C-335.95 294.35 -333.16 291.58 -330.38 288.8 C-329.65 288.08 -328.92 287.36 -328.16 286.62 C-324.07 282.54 -320.15 278.38 -316.38 274 C-314.37 271.68 -312.28 269.44 -310.17 267.2 C-306.01 262.77 -301.98 258.37 -298.44 253.41 C-295.48 249.39 -292.3 245.54 -289.15 241.66 C-286.65 238.56 -284.26 235.44 -282 232.15 C-281.26 231.15 -280.52 230.15 -279.75 229.12 C-279.09 229.12 -278.43 229.12 -277.75 229.12 C-277.51 228.58 -277.27 228.03 -277.02 227.48 C-275.42 224.51 -273.46 222.02 -271.38 219.37 C-270.47 218.21 -269.57 217.04 -268.66 215.88 C-268.19 215.27 -267.71 214.66 -267.22 214.02 C-257.26 201.13 -247.78 187.91 -238.46 174.54 C-236.58 171.88 -234.67 169.25 -232.75 166.62 C-207.26 131.62 -207.26 131.62 -208.75 113.12 C-210.41 108.13 -213.28 104.84 -217.75 102.12 C-225.47 98.73 -233.36 97.96 -241.73 97.98 C-242.51 97.98 -243.29 97.98 -244.1 97.98 C-246.71 97.98 -249.32 97.98 -251.94 97.99 C-252.85 97.99 -253.75 97.99 -254.69 98 C-272.04 98.02 -289.39 98.25 -306.75 98.52 C-308.74 98.55 -310.73 98.58 -312.73 98.61 C-316.51 98.67 -320.28 98.74 -324.06 98.8 C-325.18 98.82 -326.3 98.83 -327.45 98.85 C-333.45 98.96 -339.37 99.28 -345.34 99.89 C-358.93 101.16 -375.04 101.6 -386.44 93.12 C-399.27 76.47 -395.25 46.55 -394.23 26.71 C-394.16 25.29 -394.1 23.87 -394.04 22.45 C-393.6 12.09 -392.12 3.12 -385.12 -4.88 C-375.11 -10.82 -364.01 -10.31 -352.75 -10.2 C-350.82 -10.19 -348.89 -10.18 -346.96 -10.17 C-335.11 -10.09 -323.27 -9.8 -311.43 -9.43 C-272.4 -8.19 -233.4 -7.63 -194.36 -7.58 C-189.65 -7.57 -184.93 -7.56 -180.22 -7.54 C-173.77 -7.52 -167.32 -7.51 -160.87 -7.52 C-158.49 -7.52 -156.11 -7.51 -153.73 -7.5 C-137.81 -7.44 -122.32 -8.56 -106.53 -10.55 C-100.5 -11.27 -94.44 -11.7 -88.38 -12.07 C-87.1 -12.15 -85.83 -12.23 -84.51 -12.31 C-20.25 -15.97 -20.25 -15.97 0 0 Z "  transform="translate(808.75,190.8828125)"/></g><g class="logo-dot-group"><path class="logo-dot-shape" d="M0 0 C0.87 0.72 1.73 1.44 2.62 2.19 C2.62 2.85 2.62 3.51 2.62 4.19 C3.22 4.47 3.81 4.75 4.43 5.04 C16.93 11.57 25.09 26.33 29.62 39.19 C30.02 40.7 30.4 42.22 30.75 43.75 C30.89 44.32 30.89 44.32 31.62 47.19 C32.29 47.52 32.94 47.85 33.62 48.19 C33.7 53.08 33.75 57.97 33.79 62.87 C33.8 64.53 33.83 66.19 33.85 67.86 C33.89 70.25 33.9 72.65 33.92 75.04 C33.93 75.78 33.95 76.52 33.96 77.28 C33.97 81.84 33.25 84.49 30.62 88.19 C29.97 90.21 29.37 92.26 28.81 94.31 C25.65 104.89 20.31 114.2 12.62 122.19 C11.96 122.19 11.31 122.19 10.62 122.19 C10.3 123.18 9.96 124.17 9.62 125.19 C4.16 130.33 -1.72 134.73 -8.38 138.19 C-9.15 138.67 -9.93 139.16 -10.73 139.66 C-20.01 145.03 -29.85 145.95 -40.38 146.19 C-41.53 146.22 -42.69 146.24 -43.88 146.27 C-47.38 146.31 -50.87 146.27 -54.38 146.19 C-55.69 146.17 -57 146.15 -58.35 146.14 C-67.46 145.9 -75.12 144.2 -83.38 140.19 C-84.37 139.7 -85.37 139.22 -86.39 138.72 C-100.49 131.17 -111.83 119.2 -119.38 105.19 C-119.86 104.4 -120.35 103.61 -120.85 102.8 C-128.64 89.45 -127.67 74.12 -127.38 59.19 C-127.36 57.88 -127.34 56.57 -127.32 55.23 C-127 46.33 -125.07 39.26 -121.38 31.19 C-121.03 30.33 -120.68 29.47 -120.32 28.58 C-114.63 15.54 -102.2 5.07 -90.45 -2.45 C-88.38 -3.81 -88.38 -3.81 -86.55 -5.33 C-82.03 -8.42 -76.46 -9.63 -71.26 -11.23 C-69.64 -11.73 -68.03 -12.26 -66.43 -12.8 C-43.8 -19.61 -19.1 -12.9 0 0 Z "  transform="translate(1966.375,538.8125)"/></g></svg></div></div><script>(function(){var r=document.documentElement;if(r.getAttribute('data-brand')==='none')return;var i=document.querySelector('[data-intro]'),m=i&&i.querySelector('.intro__sym .brand-mark');if(!m)return;var cs=getComputedStyle(r),b=m.getBoundingClientRect();i.style.setProperty('--dx',(b.left+b.width*parseFloat(cs.getPropertyValue('--ox'))/100)+'px');i.style.setProperty('--dy',(b.top+b.height*parseFloat(cs.getPropertyValue('--oy'))/100)+'px');})();</script>
+
 
 <div class="announcement" role="region" aria-label="Announcement">
   <div class="announcement__track" data-rotator data-interval="4">
-    <div class="announcement__item is-active"><a href="#preorder">season 01 opens in November. Join the waitlist.</a></div>
-    <div class="announcement__item"><p>Made to order. Shipping across India.</p></div>
+    <div class="announcement__item is-active"><a href="#preorder">Made to order. Ships across India in 1–2 weeks.</a></div>
   </div>
 </div>
 
@@ -1485,7 +1538,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 <header class="site-header site-header--overlay" data-header data-overlay>
   <div class="header__inner">
     <div class="header__left">
-      <button type="button" class="header__link header__menu-toggle header__menu-toggle--index" aria-expanded="false" aria-controls="MenuDrawer" data-drawer-open="MenuDrawer"><svg class="icon icon--menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg><span class="header__label">Index</span></button>
+      <button type="button" class="header__link header__menu-toggle header__menu-toggle--index" aria-expanded="false" aria-controls="MenuDrawer" data-drawer-open="MenuDrawer"><svg class="icon icon--menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18"/></svg><span class="header__label">Menu</span></button>
       <nav class="header__nav" aria-label="Primary">
         <ul class="nav">
           <li class="nav__item nav__item--parent">
@@ -1493,12 +1546,11 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
             <div class="mega"><div class="mega__inner">
               <div class="mega__col"><a class="mega__heading" href="#shop">Tees</a><ul><li><a href="#shop/tees">Boxy tees</a></li><li><a href="#shop/baby-tees">Baby tees</a></li><li><a href="#shop/raglans">Raglans</a></li></ul></div>
               <div class="mega__col"><a class="mega__heading" href="#shop">Layers</a><ul><li><a href="#shop/hoodies">Hoodies</a></li><li><a href="#shop/waffle-knits">Waffle knits</a></li></ul></div>
-              <div class="mega__col"><a class="mega__heading" href="#shop">season 01</a><ul><li><a href="#shop">All pieces</a></li><li><a href="#preorder">Made to order</a></li></ul></div>
-              <a class="mega__promo" href="#shop"><span style="position:relative;display:block;aspect-ratio:4/3"><img class="pv-img" src="img/hero-desktop.webp" alt="" loading="lazy" decoding="async"></span><span>season 01</span></a>
+              <div class="mega__col"><a class="mega__heading" href="#shop">season 01</a><ul><li><a href="#shop">All pieces</a></li><li><a href="#preorder">How it works</a></li></ul></div>
+              
             </div></div>
           </li>
           <li class="nav__item"><a class="nav__link" href="#about"><span class="roll"><span class="roll__a">About</span><span class="roll__b" aria-hidden="true">About</span></span></a></li>
-          <li class="nav__item"><a class="nav__link" href="#journal"><span class="roll"><span class="roll__a">Journal</span><span class="roll__b" aria-hidden="true">Journal</span></span></a></li>
         </ul>
       </nav>
     </div>
@@ -1514,20 +1566,26 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 <main id="MainContent">
 <!-- HOME -->
 <div class="view" data-view="home">
-  <section class="hero hero--full hero--light hero--bottom-left hero--first hero--slides hero--fields is-ink-light" data-slides>
-    <div class="hero__media"><div class="hero__wall" aria-hidden="true"><span class="brand-mark"></span></div><div class="hero__slide hero__field is-on" data-ink="light" style="--field:#F7F4EE"><span class="hero__rings"><span class="brand-mark"></span></span></div><div class="hero__slide hero__field" data-ink="dark" style="--field:#6F86A3"><span class="hero__rings"><span class="brand-mark"></span></span></div><div class="hero__slide hero__field" data-ink="dark" style="--field:#7F9466"><span class="hero__rings"><span class="brand-mark"></span></span></div><div class="hero__slide hero__field" data-ink="dark" style="--field:#A4502F"><span class="hero__rings"><span class="brand-mark"></span></span></div><span class="hero__grain"></span></div>
-    <p class="hero__live" data-live aria-hidden="true">Bengaluru</p>
-    <div class="hero__nums" hidden><button type="button" aria-current="true" aria-label="Season colour 1 of 4">01</button><button type="button" aria-current="false" aria-label="Season colour 2 of 4">02</button><button type="button" aria-current="false" aria-label="Season colour 3 of 4">03</button><button type="button" aria-current="false" aria-label="Season colour 4 of 4">04</button><em>Scroll</em></div>
-    <div class="hero__content">
-      <h1 class="hero__stack"><a href="#shop">Shop season 01</a><span>Some seasons are long.</span></h1>
-      <small class="hero__hint" data-hint>tap or swipe through the seasons</small>
+  <section class="lw hero--first" id="lw-year" aria-label="season 01">
+    <div class="lw__stage" id="lw-stage">
+      <canvas id="lw-wall"></canvas>
+      <div class="lw__copy">
+        <h1 class="lw__h">Some seasons are long.</h1>
+        <p class="lw__what">clothes for people with stories. season 01 is out now.</p>
+        <a class="lw__cta" href="#shop">Shop season 01 <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <nav class="lw__peek" id="lw-peek" aria-label="Four pieces from season 01"></nav>
+      <canvas id="lw-shade" class="lw__shade" aria-hidden="true"></canvas>
+      <div class="lw__grain" aria-hidden="true"></div><div class="lw__vig" aria-hidden="true"></div>
     </div>
+    <div hidden><div id="lw-secret"></div><button id="lw-pin" type="button"></button><div id="lw-tod"></div><input id="lw-vfile" type="file"><p id="lw-verse"><span></span><span></span><span></span><span></span><span></span></p><span id="lw-seasons"><b></b><b></b><b></b><b></b></span><span id="lw-live"></span><p id="lw-say"></p><div id="lw-ideas"></div><span id="lw-holdhint"></span></div>
   </section>
 
   <section class="block block--tight">
-    <div class="bar"><h2 class="bar__title">season 01<sup class="bar__count">8</sup></h2><p class="note note--bar">everything here is made after you order.</p><a class="link-arrow" href="#shop">View all <svg class="icon icon--arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="bar"><h2 class="bar__title">season 01<sup class="bar__count">13</sup></h2><p class="note note--bar">everything here is made after you order.</p><a class="link-arrow" href="#shop">View all 13 <svg class="icon icon--arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     <p class="section-intro">Clothes for people who have been through seasons and carry them with grace. Every piece has a story behind it.</p>
-    <div class="grid" style="--cols-d: 4" data-cards="drop"></div>
+    <div class="grid" style="--cols-d: 4" data-cards="drop" data-limit="8"></div>
+    <p class="more-row"><a class="btn btn--line" href="#shop">See all 13 pieces</a></p>
   </section>
 
   <section class="word" data-word>
@@ -1557,13 +1615,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
       <div class="toolbar">
         <button type="button" class="toolbar__btn" data-drawer-open="FilterDrawer" aria-controls="FilterDrawer"><svg class="icon icon--filter" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg> Filter and sort</button>
         <p class="toolbar__count">14 pieces</p>
-        <div class="view-toggle" role="group" aria-label="Photo style"><button type="button" class="view-toggle__btn" data-photo-view="studio" aria-pressed="true">Studio</button><span class="view-toggle__sep" aria-hidden="true">/</span><button type="button" class="view-toggle__btn" data-photo-view="worn" aria-pressed="false">Worn</button><span class="view-toggle__sep" aria-hidden="true">/</span><button type="button" class="view-toggle__btn" data-photo-view="board" aria-pressed="false">Board</button></div>
-        <div class="toolbar__density" role="group" aria-label="Grid size">
-          <button type="button" class="icon-btn" data-density="large" aria-pressed="false"><span class="visually-hidden">Bigger cards</span><svg class="icon icon--grid2" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="16"/><rect x="13" y="4" width="7" height="16"/></svg></button>
-          <button type="button" class="icon-btn" data-density="small" aria-pressed="true"><span class="visually-hidden">Smaller cards</span><svg class="icon icon--grid4" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg></button>
-        </div>
       </div>
-      <div class="board" data-board hidden><div class="board__canvas" data-board-canvas></div><p class="board__hint">drag to look around</p></div>
       <div class="grid grid--collection" data-density-grid style="--cols-d: 4" data-cards="all"></div>
     </div>
     <div id="FilterDrawer" class="drawer drawer--right" role="dialog" aria-modal="true" aria-label="Filter and sort" tabindex="-1" hidden>
@@ -1576,11 +1628,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
             <li><label class="check"><input type="radio" name="sort" value="high"><span>Price, high to low</span></label></li></ul></details>
           <details class="accordion" open><summary>Color</summary><ul class="filter-list">
             <li><label class="check"><input type="checkbox" name="color" value="black"><span class="swatch" style="background:#1d1c1a"></span><span>Black</span></label></li>
-            <li><label class="check"><input type="checkbox" name="color" value="off white"><span class="swatch" style="background:#ebe6da"></span><span>Off white</span></label></li>
-            <li><label class="check"><input type="checkbox" name="color" value="brown"><span class="swatch" style="background:#6B4A35"></span><span>Brown</span></label></li>
-            <li><label class="check"><input type="checkbox" name="color" value="acid wash"><span class="swatch" style="background:#8d918a"></span><span>Acid wash</span></label></li></ul></details>
-          <details class="accordion"><summary>Size</summary><ul class="filter-list">
-            <li><label class="check is-disabled"><input type="checkbox" disabled><span>S M L XL (sample sizes)</span></label></li></ul></details>
+            <li><label class="check"><input type="checkbox" name="color" value="off-white"><span class="swatch" style="background:#ebe6da"></span><span>Off-white</span></label></li></ul></details>
         </div>
         <div class="drawer__foot filter-form__actions"><button type="reset" class="btn btn--line">Clear</button><button type="submit" class="btn">Apply</button></div>
       </form>
@@ -1600,22 +1648,12 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
           <div class="gallery__item" style="position:relative"><p class="note note--photo">both colours, side by side.</p><button type="button" class="gallery__zoom" data-zoom="3" style="position:relative"><img class="pv-img" src="img/card-01.webp" alt="" loading="lazy" decoding="async"><span class="visually-hidden">Open image</span></button></div>
         </div>
         <div class="gallery__bar" aria-hidden="true"><span data-gallery-progress style="--n: 4"></span></div>
-        <div class="story-hold" data-story-hold>
-          <div class="story-hold__panel" id="Story-pv" data-story-panel aria-hidden="true">
-            <img class="story-hold__img" src="img/card-01-alt.webp" alt="" loading="lazy">
-            <div class="story-hold__text"><p class="label">the story</p><p class="display story-hold__body">[TBD] The story behind this piece goes here, in two or three lines: where it came from, and the season it carries.</p></div>
-          </div>
-          <button type="button" class="story-hold__btn" data-story-btn aria-controls="Story-pv" aria-expanded="false"><svg class="story-hold__ring" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="16"></circle><circle class="story-hold__ring-fill" cx="18" cy="18" r="16" pathLength="1"></circle></svg><span class="story-hold__hint" data-story-hint>Hold to read the story</span></button>
-        </div>
       </div>
       <div class="product__info">
         <p class="label">season 01 · no. 02</p>
-        <h1 class="display product__title">Hoodie <em>[name TBD]</em></h1>
+        <h1 class="display product__title">Hoodie <em></em></h1>
         <div class="price product__price" data-price-wrap><span class="price__current" data-price>₹2,799.00</span><s class="price__compare" data-compare hidden></s></div>
         <div class="product__badges"><span class="tags"><span class="tag">New</span></span></div>
-        <ul class="chips"><li class="chip">[GSM TBD]</li><li class="chip">[fit TBD]</li><li class="chip">unisex</li></ul>
-        <div class="preorder-note"><p><strong>Made to order.</strong> Ships in 1–2 weeks.</p></div>
-        <p class="trust-line">Returns and exchanges: [TBD]</p>
         <div class="colors">
           <p class="option__label">Color: <span class="muted">brown</span></p>
           <ul class="colors__list">
@@ -1627,7 +1665,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
         </div>
         <div class="variant-picker">
           <fieldset class="option" form="ProductForm">
-            <div class="option__head"><legend class="option__label">Size: <span class="muted" data-option-value="0">M</span></legend><button type="button" class="text-link option__chart" data-modal-open="SizeChart">Size chart</button></div>
+            <div class="option__head"><legend class="option__label">Size: <span class="muted" data-option-value="0">M</span></legend></div>
             <div class="option__values">
               <input type="radio" id="o-0-0" name="option-0" value="S" form="ProductForm" data-option-index="0"><label for="o-0-0">S</label>
               <input type="radio" id="o-0-1" name="option-0" value="M" form="ProductForm" data-option-index="0" checked><label for="o-0-1">M</label>
@@ -1636,12 +1674,6 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
               <input type="radio" id="o-0-4" name="option-0" value="XXL" form="ProductForm" data-option-index="0"><label for="o-0-4">XXL</label>
             </div>
           </fieldset>
-          <dialog id="SizeChart" class="modal" aria-label="Size chart">
-            <div class="modal__head"><h2 class="drawer__title">Size chart</h2><button type="button" class="icon-btn" data-modal-close><span class="visually-hidden">Close</span><svg class="icon icon--close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-            <div class="modal__body rte"><p class="muted">Your size chart page shows here. Measurements are [TBD].</p>
-              <table><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Sleeve</th></tr></thead><tbody>
-              <tr><td>S</td><td>[TBD]</td><td>[TBD]</td><td>[TBD]</td></tr><tr><td>M</td><td>[TBD]</td><td>[TBD]</td><td>[TBD]</td></tr><tr><td>L</td><td>[TBD]</td><td>[TBD]</td><td>[TBD]</td></tr><tr><td>XL</td><td>[TBD]</td><td>[TBD]</td><td>[TBD]</td></tr></tbody></table></div>
-          </dialog>
         </div>
         <div class="buy">
           <form method="post" action="/cart/add" id="ProductForm" class="product-form" data-product-form="true" data-ajax-cart="true" novalidate>
@@ -1651,12 +1683,18 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
             <p class="form-note form-note--error" role="alert" data-form-error hidden></p>
           </form>
         </div>
+        <div class="preorder-note"><p><strong>Made to order.</strong> Ships across India in 1–2 weeks.</p></div>
+        <ul class="chips"><li class="chip"></li><li class="chip"></li><li class="chip">unisex</li></ul>
+        <div class="product__story rte"><p>Some seasons ask you to wait. This one was made for that. Two or three lines, in your words.</p></div>
+        <details class="accordion"><summary>Fabric</summary><div class="rte"><p>From the custom.fabric metafield.</p></div></details>
+        <details class="accordion"><summary>Fit</summary><div class="rte"><p>From the custom.fit metafield.</p></div></details>
+        <details class="accordion"><summary>Care</summary><div class="rte"><p>From the custom.care metafield.</p></div></details>
         <div class="pair">
           <p class="option__label">Wear it with</p>
           <div class="pair__card">
             <a class="pair__img" href="#product/sweat-black" style="position:relative" tabindex="-1" aria-hidden="true"><img class="pv-img" src="img/card-08.webp" alt="" loading="lazy" decoding="async"></a>
             <div class="pair__info">
-              <a class="card__title" href="#product/sweat-black">Sweatpants [name TBD]</a>
+              <a class="card__title" href="#product/sweat-black">Sweatpants </a>
               <div class="price"><span class="price__current">₹2,399.00</span></div>
               <form class="pair__form" data-ajax-cart="true" method="post" action="/cart/add">
                 <input type="hidden" name="pv_product" value="sweat-black">
@@ -1667,11 +1705,6 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
             </div>
           </div>
         </div>
-        <ul class="product-trust"><li><svg class="icon icon--needle" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19L18 6"/><path d="M16 4.5a1.8 1.8 0 012.5 2.5"/><path d="M8 20c-3 0-5-2-3-4s6-1 8-4"/></svg><span>Made to order, with care</span></li><li><svg class="icon icon--truck" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><span>Ships across India</span></li><li><svg class="icon icon--lock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Secure checkout</span></li></ul>
-        <div class="product__story rte"><p>[Story TBD] Some seasons ask you to wait. This one was made for that. Two or three lines, in your words.</p></div>
-        <details class="accordion"><summary>Fabric</summary><div class="rte"><p>[TBD] From the custom.fabric metafield.</p></div></details>
-        <details class="accordion"><summary>Fit</summary><div class="rte"><p>[TBD] From the custom.fit metafield.</p></div></details>
-        <details class="accordion"><summary>Care</summary><div class="rte"><p>[TBD] From the custom.care metafield.</p></div></details>
         <div class="share"><button type="button" class="text-link" data-share data-url="https://sznd.example/products/hoodie" data-title="Hoodie">Share</button><span class="muted small" data-share-done hidden>Link copied.</span></div>
         <script type="application/json" data-variants-json>
           [{"id":1001,"available":true,"options":["S"],"price":"₹2,799.00","compare":"","media":0},
@@ -1683,7 +1716,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
       </div>
     </div>
     <div class="sticky-buy" data-sticky-buy hidden>
-      <div class="sticky-buy__info"><span class="sticky-buy__img" style="position:relative;display:block"><img class="pv-img" src="img/card-03.webp" alt="" loading="lazy" decoding="async"></span><div><p class="card__title">Hoodie [name TBD]</p><p class="price"><span data-sticky-variant>M · </span><span data-sticky-price>₹2,799.00</span></p></div></div>
+      <div class="sticky-buy__info"><span class="sticky-buy__img" style="position:relative;display:block"><img class="pv-img" src="img/card-03.webp" alt="" loading="lazy" decoding="async"></span><div><p class="card__title">Hoodie </p><p class="price"><span data-sticky-variant>M · </span><span data-sticky-price>₹2,799.00</span></p></div></div>
       <button type="submit" form="ProductForm" class="btn" data-sticky-btn>Add to bag</button>
     </div>
     <dialog class="lightbox" data-lightbox aria-label="Product images">
@@ -1705,9 +1738,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 <!-- ABOUT -->
 <div class="view" data-view="about" hidden>
-<section class="about-hero about-hero--overlay" data-overlay-hero data-logo-morph style="--about-bg: #6E4535; --about-logo: #F7F4EE; --about-x: 50%; --about-y: 22%; --about-y-m: 18%; --about-w: 18vw; --about-w-m: 56vw; --about-focus: 20%;">
-  <img class="about-hero__img about-hero__img--mobile" src="img/hero-mobile.webp" alt="" fetchpriority="high">
-  <img class="about-hero__img about-hero__img--desktop" src="img/hero-desktop.webp" alt="" fetchpriority="high">
+<section class="about-hero about-hero--overlay about-hero--plain" data-overlay-hero data-logo-morph style="--about-bg: #6E4535; --about-logo: #F7F4EE; --about-x: 50%; --about-y: 22%; --about-y-m: 18%; --about-w: 18vw; --about-w-m: 56vw; --about-focus: 20%;">
   <h1 class="visually-hidden">About sznd.</h1>
   <div class="about-hero__intro">
     <div class="about-hero__text">
@@ -1723,24 +1754,18 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   </div>
   <div class="about-hero__mark" data-morph-mark aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 688" fill="currentColor" class="logo-svg" aria-hidden="true" focusable="false"><g class="logo-letters"><path d="M0 0 C3.73 0.86 7.5 1.04 11.32 1.23 C12.15 1.27 12.98 1.31 13.83 1.36 C20.87 1.63 28.63 1.7 35.07 -1.52 C39.16 -1.78 43.24 -1.79 47.34 -1.82 C49.37 -1.83 51.39 -1.88 53.42 -1.92 C54.7 -1.93 55.99 -1.94 57.31 -1.95 C57.9 -1.95 57.9 -1.95 60.87 -1.99 C64.73 -1.42 66.28 -0.17 69.07 2.48 C69.96 3.3 70.85 4.13 71.76 4.98 C80 13.89 78.37 30.8 78.33 42.19 C78.33 43.59 78.34 45 78.34 46.4 C78.35 50.22 78.35 54.04 78.34 57.85 C78.34 61.99 78.35 66.13 78.36 70.27 C78.37 77.46 78.38 84.65 78.38 91.84 C78.38 102.37 78.39 112.91 78.41 123.44 C78.44 140.73 78.47 158.01 78.49 175.3 C78.49 176.33 78.49 177.36 78.49 178.43 C78.5 189.8 78.51 201.17 78.52 212.53 C78.54 239.53 78.57 266.53 78.62 293.53 C78.63 295.51 78.63 297.49 78.64 299.47 C78.75 358.24 79.35 416.97 81.03 475.72 C81.75 500.78 82.21 525.83 82.22 550.91 C82.22 552.98 82.22 555.05 82.22 557.12 C82.26 644.84 82.26 644.84 70.07 658.48 C64.87 663.68 58.32 664.71 51.19 664.81 C50.51 664.8 49.83 664.8 49.13 664.79 C48.41 664.79 47.69 664.79 46.95 664.78 C37.21 664.6 27.08 663.26 18.07 659.48 C16.37 659.01 14.66 658.57 12.95 658.17 C9.31 657.3 5.72 656.39 2.15 655.28 C-8.12 652.18 -18.34 650.67 -28.99 649.67 C-29.66 649.6 -30.32 649.54 -31.01 649.47 C-63.58 646.46 -94.14 651.84 -124.77 662.67 C-148.16 670.86 -171.07 676.26 -195.93 675.48 C-197.49 675.46 -199.05 675.44 -200.62 675.42 C-214.46 675.14 -227.49 672.72 -240.93 669.48 C-241.71 669.29 -242.48 669.11 -243.28 668.92 C-251.11 667.03 -258.56 664.72 -265.93 661.48 C-266.27 661.34 -266.27 661.34 -267.98 660.62 C-283.82 653.83 -298.97 645.59 -312.93 635.48 C-313.82 634.85 -314.72 634.22 -315.64 633.58 C-321.43 629.48 -326.75 625.1 -331.93 620.26 C-333.93 618.48 -333.93 618.48 -335.93 617.48 C-335.93 616.82 -335.93 616.16 -335.93 615.48 C-336.51 615.22 -337.09 614.97 -337.69 614.71 C-344.6 610.92 -349.86 603.4 -354.93 597.48 C-355.4 596.95 -355.86 596.42 -356.35 595.88 C-364.98 586.06 -372.25 575.7 -378.93 564.48 C-379.12 564.18 -379.12 564.18 -380.09 562.68 C-383.53 557.36 -386.27 551.84 -388.93 546.1 C-389.76 544.32 -390.59 542.55 -391.43 540.77 C-391.84 539.89 -392.25 539.01 -392.67 538.11 C-393.91 535.51 -395.21 532.96 -396.53 530.4 C-398.85 525.76 -400.7 521.07 -402.37 516.17 C-402.51 515.74 -402.51 515.74 -403.26 513.57 C-417.89 470.28 -425.58 418.13 -413.64 373.26 C-412.91 370.4 -412.47 367.59 -412.05 364.67 C-410.95 357.68 -408.76 351.12 -406.55 344.42 C-405.62 341.54 -404.78 338.63 -403.93 335.73 C-402.01 329.46 -399.55 323.48 -396.93 317.48 C-396.47 316.37 -396 315.27 -395.53 314.13 C-393.79 310.15 -391.89 306.29 -389.93 302.42 C-389.76 302.08 -389.76 302.08 -388.89 300.35 C-388.22 299.02 -387.54 297.68 -386.87 296.34 C-386.02 294.65 -385.19 292.95 -384.36 291.25 C-383.06 288.74 -381.67 286.48 -380.05 284.17 C-378.03 281.2 -376.22 278.23 -374.55 275.04 C-371.64 269.67 -367.81 265.17 -363.93 260.48 C-363.35 259.72 -362.76 258.97 -362.16 258.19 C-357.87 252.62 -353.22 247.43 -348.43 242.29 C-347.81 241.63 -347.19 240.96 -346.56 240.28 C-338.47 231.68 -329.35 224.54 -319.93 217.48 C-319.49 217.15 -319.49 217.15 -317.29 215.49 C-312.19 211.78 -306.96 208.81 -301.26 206.08 C-298.83 204.91 -296.43 203.71 -294.03 202.47 C-286.15 198.39 -278.45 195.02 -269.93 192.48 C-268.36 191.96 -266.8 191.44 -265.24 190.92 C-264.52 190.68 -263.79 190.44 -263.05 190.19 C-261.67 189.73 -260.3 189.24 -258.94 188.73 C-252.6 186.43 -246.12 185.29 -239.5 184.13 C-237.66 183.79 -235.82 183.45 -234.02 182.96 C-231.64 182.41 -229.4 182.27 -226.96 182.16 C-226 182.12 -225.05 182.08 -224.06 182.03 C-223.05 182 -222.03 181.96 -220.99 181.92 C-220.47 181.9 -220.47 181.9 -217.84 181.79 C-214.87 181.68 -211.9 181.58 -208.93 181.48 C-207.65 181.43 -206.37 181.39 -205.05 181.35 C-195.32 181.18 -184.97 181.67 -175.93 185.48 C-174.48 185.81 -173.02 186.1 -171.55 186.35 C-163.08 187.97 -154.78 190.37 -146.49 192.74 C-138.12 195.13 -129.82 197.24 -121.26 198.8 C-117.93 199.48 -117.93 199.48 -114.42 200.52 C-99.2 204.69 -78.02 204.56 -64.01 196.83 C-61.22 195.02 -59.08 193.01 -56.93 190.48 C-56.25 189.72 -55.57 188.95 -54.87 188.17 C-45.23 174.81 -44.78 157.73 -44.73 141.81 C-44.72 140.47 -44.71 139.13 -44.7 137.79 C-44.69 134.21 -44.68 130.64 -44.68 127.07 C-44.68 125.59 -44.68 124.11 -44.67 122.63 C-44.65 104.9 -44.74 87.27 -46.43 69.6 C-47.51 58.22 -48.3 46.93 -48.41 35.49 C-48.42 33.97 -48.44 32.45 -48.48 30.93 C-48.68 20.59 -47.47 13.6 -40.49 5.73 C-28.84 -2.76 -13.5 -3.65 0 0 Z M-228.93 302.48 C-229.27 302.74 -229.27 302.74 -231.02 304.05 C-244.85 314.54 -256.58 327.03 -265.79 341.72 C-266.96 343.52 -268.2 345.24 -269.47 346.96 C-272.01 350.48 -274.01 354.15 -275.93 358.04 C-276.1 358.39 -276.1 358.39 -276.97 360.13 C-279.67 365.7 -281.85 371.33 -283.82 377.2 C-284.64 379.62 -285.5 381.99 -286.43 384.38 C-295.96 409.81 -295.06 442.84 -286.93 468.48 C-286.59 469.65 -286.26 470.83 -285.92 472.04 C-283.73 479.26 -280.46 485.83 -276.93 492.48 C-276.47 493.4 -276 494.31 -275.53 495.26 C-272.31 501.46 -268.52 506.94 -264.24 512.46 C-261.23 516.39 -258.39 520.44 -255.56 524.49 C-255.02 525.15 -254.48 525.8 -253.93 526.48 C-253.27 526.48 -252.61 526.48 -251.93 526.48 C-251.67 527.07 -251.41 527.67 -251.15 528.28 C-249.82 530.67 -248.52 531.93 -246.43 533.67 C-243.26 536.34 -240.2 539.08 -237.18 541.92 C-228.11 550.11 -217.35 557.05 -205.93 561.48 C-204.93 561.87 -203.93 562.27 -202.9 562.67 C-180.61 571.07 -156.79 572.63 -133.93 565.48 C-132.81 565.16 -131.7 564.83 -130.55 564.5 C-125.09 562.82 -120.14 560.79 -115.24 557.85 C-112.93 556.48 -112.93 556.48 -110.3 555.17 C-95.9 547.65 -81.86 533.95 -73.37 520.1 C-72.79 519.17 -72.22 518.24 -71.63 517.28 C-71.07 516.36 -70.51 515.43 -69.93 514.48 C-69.38 513.59 -68.83 512.71 -68.26 511.8 C-65.39 507.14 -62.92 502.59 -60.93 497.48 C-60.55 496.55 -60.17 495.61 -59.78 494.65 C-56.62 486.73 -53.88 478.79 -51.93 470.48 C-51.84 470.09 -51.84 470.09 -51.37 468.15 C-44.79 439.43 -44.25 403.45 -54.26 375.46 C-54.93 373.48 -55.42 371.52 -55.87 369.48 C-56.77 365.7 -58.22 362.35 -59.86 358.83 C-60.97 356.39 -61.92 353.92 -62.87 351.42 C-64.74 346.71 -67.13 342.69 -69.93 338.48 C-70.47 337.61 -71 336.75 -71.56 335.85 C-86.75 311.38 -107.26 294.13 -134.93 285.48 C-135.33 285.34 -135.33 285.34 -137.37 284.66 C-138.19 284.4 -139.02 284.13 -139.87 283.85 C-140.6 283.61 -141.33 283.37 -142.08 283.13 C-172.11 276.29 -204.67 283.86 -228.93 302.48 Z "  transform="translate(1723.92822265625,1.521240234375)"/><path d="M0 0 C0.73 0 1.47 0 2.22 0.01 C25.97 0.1 52.66 1.19 74.88 10.31 C76.22 10.64 77.58 10.93 78.94 11.19 C87.39 12.98 95.49 16.05 103.46 19.32 C105.03 19.97 106.61 20.6 108.19 21.21 C119.79 25.7 131.12 31.06 141.88 37.31 C142.81 37.86 143.75 38.4 144.71 38.96 C152.39 43.62 162.29 50.17 164.88 59.31 C166.61 73.32 162.08 84.58 154.88 96.31 C154.61 96.74 154.61 96.74 153.29 98.92 C135.74 127.1 135.74 127.1 120.06 130.92 C100.46 134.41 83.5 129.28 65.88 121.31 C64.4 120.66 62.92 120.02 61.44 119.38 C57.36 117.57 53.39 115.59 49.43 113.56 C46.29 112.03 43.09 110.67 39.88 109.31 C32.3 106.07 24.77 102.83 17.44 99.06 C12.67 96.64 8.03 94.72 2.88 93.31 C1.9 93.05 0.93 92.78 -0.08 92.5 C-13.42 89.14 -27.17 87.22 -39.88 93.72 C-50.69 100.7 -57.45 111.55 -62.12 123.31 C-64.24 134.55 -63.96 144.82 -57.45 154.45 C-57.01 155.06 -56.58 155.68 -56.12 156.31 C-55.44 157.28 -54.76 158.25 -54.06 159.25 C-44 170.82 -29.08 177.95 -14.89 182.95 C-12.42 183.84 -9.98 184.8 -7.57 185.84 C-4.19 187.29 -0.81 188.48 2.69 189.62 C4 190.06 5.32 190.49 6.63 190.92 C7.32 191.14 8 191.37 8.71 191.6 C10.97 192.34 13.22 193.1 15.46 193.86 C23.55 196.6 31.61 199.19 39.88 201.31 C41.77 201.81 43.67 202.31 45.56 202.81 C46.39 203.03 47.22 203.25 48.07 203.47 C54.38 205.37 60.38 207.92 66.38 210.62 C71.11 212.74 75.85 214.71 80.74 216.44 C90.99 220.06 100.39 225.03 109.88 230.31 C111.01 230.95 112.15 231.58 113.32 232.23 C124.6 238.67 134.97 245.92 144.88 254.31 C145.53 254.85 146.19 255.38 146.87 255.93 C162.68 268.93 172.62 286.98 180.88 305.31 C181.09 305.8 181.09 305.8 182.21 308.25 C184.35 313.26 185.57 318.09 186.38 323.48 C186.88 326.31 186.88 326.31 187.9 329.76 C189.47 335.92 189.3 342.24 189.31 348.56 C189.31 348.89 189.31 348.89 189.32 350.57 C189.3 366.01 186.4 379.37 179.88 393.31 C179.47 394.2 179.06 395.08 178.64 395.99 C168.34 417.03 153.34 433.92 135.25 448.5 C134.93 448.76 134.93 448.76 133.33 450.05 C128.18 454.16 123.16 458.1 116.88 460.31 C116.88 460.97 116.88 461.63 116.88 462.31 C115.99 462.79 115.1 463.26 114.19 463.75 C113.6 464.06 113.01 464.38 112.41 464.7 C111.07 465.41 109.74 466.12 108.4 466.83 C104.8 468.74 101.22 470.67 97.66 472.64 C86.1 478.97 74.36 483.62 61.81 487.66 C59.8 488.34 57.85 489.1 55.88 489.88 C52.31 491.24 48.74 492.08 45.01 492.85 C42.87 493.31 42.87 493.31 39.69 494.31 C35.05 495.53 30.45 496.18 25.7 496.8 C23.26 497.13 20.82 497.48 18.39 497.88 C-0.53 500.76 -19.71 499.97 -38.62 497.5 C-39.26 497.42 -39.26 497.42 -42.47 497 C-49.27 496.04 -55.87 494.76 -62.5 492.98 C-65.1 492.32 -67.67 491.85 -70.31 491.44 C-78.1 490.09 -85.59 487.63 -93.12 485.31 C-94.3 484.96 -95.47 484.6 -96.68 484.24 C-117 478.07 -138.18 471.48 -156.96 461.42 C-159.34 460.2 -161.78 459.18 -164.24 458.14 C-199.46 442.79 -199.46 442.79 -206.12 427.31 C-206.46 426.98 -206.78 426.65 -207.12 426.31 C-207.2 424.79 -207.21 423.27 -207.19 421.75 C-207.18 420.92 -207.17 420.1 -207.16 419.25 C-207.15 418.61 -207.14 417.97 -207.12 417.31 C-206.47 417.31 -205.81 417.31 -205.12 417.31 C-204.99 416.73 -204.85 416.15 -204.71 415.55 C-202.01 405.24 -196.31 396.72 -190.14 388.15 C-188.55 385.91 -187.01 383.66 -185.48 381.38 C-172.08 361.38 -172.08 361.38 -162.81 358.62 C-144.37 356.48 -130.27 365.9 -115.21 375.3 C-111.3 377.72 -107.37 379.58 -103.12 381.31 C-100.37 382.49 -97.62 383.68 -94.88 384.88 C-94.17 385.18 -93.46 385.48 -92.73 385.79 C-89.67 387.13 -86.91 388.46 -84.12 390.31 C-82.29 390.95 -82.29 390.95 -80.25 391.5 C-79.49 391.7 -78.73 391.91 -77.95 392.12 C-77.16 392.33 -76.37 392.54 -75.56 392.75 C-74.02 393.16 -72.48 393.58 -70.93 394 C-70.15 394.21 -69.36 394.42 -68.55 394.64 C-66.09 395.32 -63.65 396.08 -61.21 396.84 C-55.95 398.43 -50.66 399.5 -45.25 400.44 C-44.75 400.52 -44.75 400.52 -42.24 400.96 C-32.54 402.54 -22.93 403.14 -13.12 403.31 C-11.82 403.34 -10.52 403.37 -9.18 403.4 C-5.49 403.44 -1.81 403.39 1.88 403.31 C2.21 403.31 2.21 403.31 3.93 403.29 C20.95 403.06 38.12 400.2 52.88 391.31 C53.71 390.83 54.54 390.36 55.4 389.86 C61.55 386.01 67.45 381.51 69.51 374.31 C70.75 367.48 69.92 361.53 66.88 355.31 C65.12 352.82 63.28 350.48 61.3 348.16 C59.88 346.31 59.88 346.31 59.88 344.31 C59.58 344.18 59.58 344.18 58.08 343.5 C55.87 342.31 54.38 341.08 52.56 339.38 C38.36 326.74 21.63 315.72 4.48 307.59 C1.93 306.34 -0.42 304.94 -2.81 303.44 C-14.71 296.11 -28.07 290.84 -41.06 285.81 C-41.82 285.52 -42.58 285.22 -43.37 284.92 C-47.06 283.49 -50.76 282.07 -54.48 280.69 C-56.86 279.79 -59.23 278.83 -61.56 277.81 C-67.23 275.43 -73.03 273.62 -78.94 271.94 C-83.67 270.53 -88.14 268.71 -92.66 266.75 C-95.23 265.68 -97.78 264.69 -100.4 263.75 C-110.63 260.02 -119.2 255.57 -128.12 249.31 C-129.14 248.65 -130.16 248 -131.21 247.32 C-134.05 245.36 -136.53 243.28 -139.06 240.94 C-141.85 238.37 -144.64 235.89 -147.62 233.56 C-153 229.02 -156.95 222.93 -161.12 217.31 C-161.73 216.54 -162.33 215.77 -162.96 214.97 C-167.93 208.61 -171.05 201.75 -174.12 194.31 C-174.44 193.57 -174.76 192.84 -175.09 192.07 C-177.81 185.62 -179.59 179.13 -181.12 172.31 C-181.47 171.06 -181.82 169.82 -182.18 168.53 C-183.81 161.12 -183.57 153.43 -183.56 145.88 C-183.56 145.07 -183.56 144.26 -183.56 143.43 C-183.53 131.35 -182.83 120.57 -178.12 109.31 C-177.85 108.6 -177.58 107.89 -177.3 107.16 C-170.67 89.95 -161.02 74.48 -148.12 61.31 C-147.05 60.05 -145.99 58.78 -144.94 57.5 C-135.06 46.24 -123.84 37.13 -111.12 29.31 C-110.27 28.76 -109.41 28.21 -108.52 27.65 C-95.7 19.63 -82.61 14.1 -68.12 9.91 C-66.38 9.39 -64.65 8.8 -62.93 8.21 C-60.04 7.29 -57.32 6.79 -54.31 6.38 C-47.76 5.43 -41.26 4.28 -34.75 3.09 C-33.21 2.83 -31.67 2.57 -30.12 2.31 C-29.11 2.14 -28.09 1.96 -27.04 1.78 C-18.01 0.35 -9.12 -0.05 0 0 Z "  transform="translate(207.125,176.6875)"/><path d="M0 0 C2.36 0.7 4.68 1.16 7.1 1.56 C13.48 2.77 19.3 5.25 25.29 7.68 C26.63 8.2 27.97 8.72 29.31 9.24 C30.66 9.76 32.01 10.28 33.35 10.81 C34.58 11.28 35.81 11.76 37.08 12.25 C39.89 13.5 41.92 14.77 44.29 16.68 C45.14 17.09 45.98 17.51 46.85 17.93 C55.77 22.47 64.63 28.24 72.29 34.68 C72.29 35.34 72.29 36 72.29 36.68 C72.88 36.95 73.47 37.22 74.08 37.49 C77.81 39.5 80.52 42.57 83.48 45.56 C84.15 46.23 84.82 46.91 85.51 47.6 C99.51 61.93 110.96 80.03 118.29 98.68 C118.48 99.15 118.48 99.15 119.44 101.53 C126.16 118.55 130.68 136.02 133.68 154.04 C134.02 156.05 134.37 158.06 134.81 160.05 C135.73 165.09 136.02 170.22 136.45 175.32 C136.89 180.2 137.48 184.99 138.29 189.82 C139.54 197.67 139.91 205.51 140.29 213.43 C140.41 215.84 140.54 218.25 140.66 220.65 C140.75 222.29 140.83 223.92 140.92 225.55 C141.31 233.29 141.8 241.02 142.29 248.74 C143.2 263.32 143.89 277.9 144.54 292.49 C144.91 300.95 145.31 309.4 145.86 317.85 C148.11 353.01 148.78 388.58 145.56 423.69 C145.3 426.56 145.07 429.43 144.85 432.3 C143.29 451.41 140.7 474.08 125.28 487.26 C120.85 490.36 116.95 490.39 111.67 490.33 C111.2 490.33 111.2 490.33 108.83 490.36 C105.74 490.38 102.65 490.36 99.56 490.35 C97.41 490.35 95.26 490.35 93.11 490.36 C88.6 490.37 84.1 490.36 79.59 490.33 C73.82 490.31 68.05 490.32 62.28 490.35 C57.84 490.37 53.4 490.36 48.95 490.35 C46.83 490.35 44.7 490.35 42.57 490.36 C39.6 490.38 36.62 490.36 33.65 490.33 C32.77 490.34 31.9 490.35 30.99 490.36 C26.63 490.28 24.83 490.1 21.29 487.35 C14.34 478.06 14.43 462.81 13.6 451.56 C13.49 450.13 13.37 448.7 13.25 447.28 C11.6 426.97 11.13 406.67 11.12 386.3 C11.12 383.88 11.11 381.47 11.11 379.06 C11.1 372.69 11.1 366.31 11.1 359.93 C11.1 355.98 11.1 352.02 11.1 348.07 C11.1 313.4 11.38 278.79 12.72 244.15 C14.18 206.24 14.18 206.24 12.1 187.81 C11.97 186.6 11.84 185.39 11.7 184.14 C9.99 169.6 6.55 155.96 0.29 142.68 C-0.14 141.71 -0.57 140.74 -1.01 139.74 C-10.62 119 -26.27 106.74 -47.14 98.3 C-70.67 89.99 -102.3 92.35 -124.76 102.74 C-128.51 104.55 -132.1 106.6 -135.71 108.68 C-136.49 109.1 -137.27 109.52 -138.08 109.95 C-145.62 114.14 -151.56 119.7 -157.71 125.68 C-158.57 126.52 -159.44 127.36 -160.33 128.23 C-171.18 139.43 -179.22 154.82 -183.71 169.68 C-183.98 170.56 -184.26 171.44 -184.54 172.34 C-186.25 178.2 -187.37 184.05 -188.21 190.09 C-188.53 192.37 -188.86 194.65 -189.22 196.93 C-190.8 207.43 -191.06 217.77 -191.12 228.37 C-191.14 230.27 -191.16 232.16 -191.18 234.06 C-191.23 239.08 -191.27 244.11 -191.31 249.14 C-191.34 253.31 -191.38 257.48 -191.42 261.64 C-191.5 271.9 -191.58 282.16 -191.65 292.42 C-191.69 298.19 -191.74 303.96 -191.8 309.73 C-192.03 332.46 -192.14 354.96 -189.8 377.59 C-181.2 460.8 -181.2 460.8 -193.71 481.68 C-198.99 487.32 -202.6 489.73 -210.34 490.15 C-211.72 490.23 -213.1 490.3 -214.48 490.38 C-216.63 490.5 -218.79 490.62 -220.94 490.73 C-228.57 491.14 -236.11 491.68 -243.68 492.72 C-252.15 493.86 -260.55 494.12 -269.08 494.12 C-269.85 494.12 -270.61 494.12 -271.39 494.12 C-285.13 494.1 -300.35 493.88 -311.24 484.22 C-317.26 477.91 -320.97 472.34 -322.46 463.62 C-322.6 462.93 -322.74 462.24 -322.88 461.54 C-324.01 455.12 -323.38 449.13 -322.71 442.68 C-322.48 439.95 -322.25 437.21 -322.03 434.48 C-321.9 432.99 -321.78 431.49 -321.65 430 C-321.59 429.25 -321.53 428.49 -321.46 427.71 C-320.9 421 -320.9 421 -320.72 418.76 C-320.59 417.22 -320.46 415.68 -320.33 414.14 C-319.97 409.8 -319.6 405.46 -319.22 401.12 C-315.45 357.68 -314.41 314.27 -314.4 270.69 C-314.4 267.48 -314.39 264.27 -314.39 261.06 C-314.36 236.41 -314.84 211.91 -316.48 187.31 C-316.79 182.41 -317.04 177.5 -317.27 172.59 C-317.35 171.09 -317.42 169.58 -317.49 168.07 C-317.53 167.36 -317.56 166.66 -317.6 165.93 C-318.13 155.34 -318.67 144.79 -319.77 134.24 C-322.6 106.97 -324.48 76.82 -319.71 49.68 C-319.59 48.97 -319.46 48.27 -319.33 47.54 C-316.39 31.36 -310.35 18.83 -298.27 7.37 C-282.13 -3.26 -263.43 -0.47 -245.48 3.13 C-234.78 5.36 -224.26 8.4 -213.72 11.31 C-204.34 13.89 -194.88 16.13 -185.4 18.31 C-184.45 18.53 -183.51 18.74 -182.54 18.97 C-163.12 23.39 -144.5 22.2 -125.71 15.68 C-124.85 15.41 -124 15.14 -123.12 14.86 C-119.92 13.85 -117 12.83 -114.01 11.28 C-110.05 9.36 -106.02 8.02 -101.83 6.68 C-95.38 4.59 -89.01 2.37 -82.69 -0.11 C-58.06 -9.52 -24.76 -8.05 0 0 Z "  transform="translate(1156.70947265625,182.317626953125)"/><path d="M0 0 C5.69 5.35 8.02 10.6 8.42 18.36 C8.52 38.02 4.5 56.91 -1.59 75.54 C-2.84 79.4 -3.98 83.29 -5.07 87.2 C-5.75 89.12 -5.75 89.12 -7.75 92.12 C-8.42 94.45 -9.08 96.78 -9.75 99.12 C-15.68 113.29 -22.79 127.62 -31.75 140.12 C-32.29 140.9 -32.83 141.68 -33.39 142.49 C-35.16 145.04 -36.95 147.58 -38.75 150.12 C-39.33 150.96 -39.92 151.8 -40.52 152.67 C-48.56 164.07 -58.01 174.38 -67.53 184.55 C-70.12 187.33 -72.65 190.14 -75.14 193.01 C-78.69 197.08 -82.36 201.01 -86.06 204.93 C-93.79 213.14 -101.43 221.42 -108.83 229.95 C-111.78 233.28 -114.81 236.55 -117.84 239.82 C-119.99 242.14 -122.02 244.47 -123.96 246.98 C-124.55 247.69 -125.14 248.39 -125.75 249.12 C-126.41 249.12 -127.07 249.12 -127.75 249.12 C-128.02 249.71 -128.28 250.3 -128.56 250.91 C-129.77 253.15 -131.03 254.68 -132.8 256.51 C-133.39 257.14 -133.99 257.76 -134.61 258.41 C-135.23 259.06 -135.86 259.7 -136.5 260.37 C-140.8 264.82 -144.71 269.31 -148.37 274.31 C-150.28 276.81 -152.48 278.93 -154.75 281.12 C-164.58 291.36 -174.4 301.69 -183.31 312.74 C-186.61 316.82 -190.07 320.55 -193.83 324.21 C-197.62 327.98 -201.24 331.98 -204.32 336.35 C-204.79 336.93 -205.27 337.52 -205.75 338.12 C-206.41 338.12 -207.07 338.12 -207.75 338.12 C-208.02 338.84 -208.29 339.56 -208.56 340.3 C-209.74 343.1 -211.19 345.52 -212.75 348.12 C-215.14 352.65 -215.55 357.1 -214.75 362.12 C-212.25 368.5 -207.64 372.83 -201.75 376.12 C-189.75 381.14 -177.64 380.61 -164.88 380.43 C-162.86 380.42 -160.84 380.41 -158.82 380.4 C-150.77 380.35 -142.78 380.2 -134.75 379.61 C-122.72 378.78 -110.66 378.95 -98.61 378.95 C-96 378.95 -93.39 378.94 -90.77 378.94 C-85.32 378.93 -79.87 378.93 -74.41 378.93 C-68.15 378.93 -61.88 378.92 -55.61 378.91 C-49.53 378.89 -43.45 378.89 -37.37 378.89 C-34.8 378.89 -32.24 378.88 -29.67 378.88 C-26.08 378.87 -22.49 378.87 -18.9 378.87 C-17.85 378.87 -16.81 378.86 -15.74 378.86 C6.59 378.95 6.59 378.95 14.25 386.12 C18.72 391.58 20.07 396.55 20.43 403.49 C20.46 403.93 20.46 403.93 20.62 406.16 C20.74 408.01 20.86 409.87 20.96 411.73 C21.12 414.52 21.32 417.3 21.52 420.08 C24.33 462.09 24.33 462.09 13.25 476.12 C7.7 482.12 1.4 485.31 -6.81 485.77 C-7.56 485.79 -8.31 485.81 -9.08 485.84 C-9.9 485.87 -10.72 485.91 -11.56 485.94 C-21.64 486.29 -31.72 485.97 -41.79 485.67 C-47.69 485.49 -53.59 485.34 -59.49 485.19 C-61.65 485.14 -63.8 485.08 -65.95 485.03 C-118.59 483.65 -171.21 482.98 -223.86 483.02 C-225.13 483.02 -226.4 483.02 -227.7 483.02 C-253.27 483.04 -278.83 483.09 -304.4 483.19 C-314.14 483.22 -323.89 483.25 -333.63 483.28 C-340.43 483.29 -347.24 483.32 -354.04 483.36 C-358.21 483.39 -362.38 483.4 -366.55 483.4 C-368.46 483.41 -370.38 483.42 -372.3 483.43 C-374.91 483.46 -377.53 483.46 -380.14 483.46 C-380.51 483.46 -380.51 483.46 -382.4 483.49 C-388.68 483.45 -394.73 482.12 -400.02 478.61 C-410.1 468.05 -410.06 456.04 -409.8 442.22 C-409.59 433.31 -409.05 424.88 -406.57 416.29 C-405.86 413.53 -405.36 410.85 -404.89 408.04 C-403.77 401.72 -401.92 395.72 -399.94 389.62 C-399.77 389.09 -399.77 389.09 -398.94 386.43 C-396.67 379.41 -393.94 372.77 -390.75 366.12 C-390.49 365.56 -390.49 365.56 -389.2 362.77 C-386.37 356.96 -383.26 351.68 -379.45 346.47 C-377.88 344.29 -376.44 342.07 -375 339.8 C-370.8 333.48 -365.72 327.84 -360.75 322.12 C-359.6 320.79 -358.44 319.46 -357.29 318.12 C-355.58 316.16 -353.88 314.19 -352.17 312.23 C-349.95 309.69 -347.77 307.14 -345.68 304.49 C-343.52 301.84 -341.2 299.51 -338.75 297.12 C-335.95 294.35 -333.16 291.58 -330.38 288.8 C-329.65 288.08 -328.92 287.36 -328.16 286.62 C-324.07 282.54 -320.15 278.38 -316.38 274 C-314.37 271.68 -312.28 269.44 -310.17 267.2 C-306.01 262.77 -301.98 258.37 -298.44 253.41 C-295.48 249.39 -292.3 245.54 -289.15 241.66 C-286.65 238.56 -284.26 235.44 -282 232.15 C-281.26 231.15 -280.52 230.15 -279.75 229.12 C-279.09 229.12 -278.43 229.12 -277.75 229.12 C-277.51 228.58 -277.27 228.03 -277.02 227.48 C-275.42 224.51 -273.46 222.02 -271.38 219.37 C-270.47 218.21 -269.57 217.04 -268.66 215.88 C-268.19 215.27 -267.71 214.66 -267.22 214.02 C-257.26 201.13 -247.78 187.91 -238.46 174.54 C-236.58 171.88 -234.67 169.25 -232.75 166.62 C-207.26 131.62 -207.26 131.62 -208.75 113.12 C-210.41 108.13 -213.28 104.84 -217.75 102.12 C-225.47 98.73 -233.36 97.96 -241.73 97.98 C-242.51 97.98 -243.29 97.98 -244.1 97.98 C-246.71 97.98 -249.32 97.98 -251.94 97.99 C-252.85 97.99 -253.75 97.99 -254.69 98 C-272.04 98.02 -289.39 98.25 -306.75 98.52 C-308.74 98.55 -310.73 98.58 -312.73 98.61 C-316.51 98.67 -320.28 98.74 -324.06 98.8 C-325.18 98.82 -326.3 98.83 -327.45 98.85 C-333.45 98.96 -339.37 99.28 -345.34 99.89 C-358.93 101.16 -375.04 101.6 -386.44 93.12 C-399.27 76.47 -395.25 46.55 -394.23 26.71 C-394.16 25.29 -394.1 23.87 -394.04 22.45 C-393.6 12.09 -392.12 3.12 -385.12 -4.88 C-375.11 -10.82 -364.01 -10.31 -352.75 -10.2 C-350.82 -10.19 -348.89 -10.18 -346.96 -10.17 C-335.11 -10.09 -323.27 -9.8 -311.43 -9.43 C-272.4 -8.19 -233.4 -7.63 -194.36 -7.58 C-189.65 -7.57 -184.93 -7.56 -180.22 -7.54 C-173.77 -7.52 -167.32 -7.51 -160.87 -7.52 C-158.49 -7.52 -156.11 -7.51 -153.73 -7.5 C-137.81 -7.44 -122.32 -8.56 -106.53 -10.55 C-100.5 -11.27 -94.44 -11.7 -88.38 -12.07 C-87.1 -12.15 -85.83 -12.23 -84.51 -12.31 C-20.25 -15.97 -20.25 -15.97 0 0 Z "  transform="translate(808.75,190.8828125)"/></g><g class="logo-dot-group"><path class="logo-dot-shape" d="M0 0 C0.87 0.72 1.73 1.44 2.62 2.19 C2.62 2.85 2.62 3.51 2.62 4.19 C3.22 4.47 3.81 4.75 4.43 5.04 C16.93 11.57 25.09 26.33 29.62 39.19 C30.02 40.7 30.4 42.22 30.75 43.75 C30.89 44.32 30.89 44.32 31.62 47.19 C32.29 47.52 32.94 47.85 33.62 48.19 C33.7 53.08 33.75 57.97 33.79 62.87 C33.8 64.53 33.83 66.19 33.85 67.86 C33.89 70.25 33.9 72.65 33.92 75.04 C33.93 75.78 33.95 76.52 33.96 77.28 C33.97 81.84 33.25 84.49 30.62 88.19 C29.97 90.21 29.37 92.26 28.81 94.31 C25.65 104.89 20.31 114.2 12.62 122.19 C11.96 122.19 11.31 122.19 10.62 122.19 C10.3 123.18 9.96 124.17 9.62 125.19 C4.16 130.33 -1.72 134.73 -8.38 138.19 C-9.15 138.67 -9.93 139.16 -10.73 139.66 C-20.01 145.03 -29.85 145.95 -40.38 146.19 C-41.53 146.22 -42.69 146.24 -43.88 146.27 C-47.38 146.31 -50.87 146.27 -54.38 146.19 C-55.69 146.17 -57 146.15 -58.35 146.14 C-67.46 145.9 -75.12 144.2 -83.38 140.19 C-84.37 139.7 -85.37 139.22 -86.39 138.72 C-100.49 131.17 -111.83 119.2 -119.38 105.19 C-119.86 104.4 -120.35 103.61 -120.85 102.8 C-128.64 89.45 -127.67 74.12 -127.38 59.19 C-127.36 57.88 -127.34 56.57 -127.32 55.23 C-127 46.33 -125.07 39.26 -121.38 31.19 C-121.03 30.33 -120.68 29.47 -120.32 28.58 C-114.63 15.54 -102.2 5.07 -90.45 -2.45 C-88.38 -3.81 -88.38 -3.81 -86.55 -5.33 C-82.03 -8.42 -76.46 -9.63 -71.26 -11.23 C-69.64 -11.73 -68.03 -12.26 -66.43 -12.8 C-43.8 -19.61 -19.1 -12.9 0 0 Z "  transform="translate(1966.375,538.8125)"/></g></svg></div>
 </section>
-  <section class="spread spread--right">
-    <div class="spread__media" data-reveal="image" style="position:relative"><img class="spread__img" src="img/card-03-alt.webp" alt="" loading="lazy" decoding="async"></div>
+  <section class="spread spread--right spread--text">
     <div class="spread__text">
       <p class="label" data-reveal>the name</p>
       <h2 class="display spread__heading" data-reveal>Seasoned, not <em>finished.</em></h2>
       <div class="rte spread__body" data-reveal><p>Every piece starts with a story: a season someone walked through and what it left behind. The art carries it quietly. If you know, you know.</p></div>
     </div>
   </section>
-  <section class="statement">
-    <p class="label" data-reveal>giving back</p>
-    <h2 class="display statement__heading" data-reveal>Made to give back.</h2>
-    <div class="rte statement__body" data-reveal><p>sznd exists to give back to communities in need of resources. We'll share how, piece by piece.</p></div>
-  </section>
   <section class="signup">
     <div class="signup__inner">
       <h2 class="display signup__heading" data-reveal>Be first to know.</h2>
       <div class="signup__side" data-reveal>
-        <p class="signup__text">Leave your email and we'll tell you when the drop opens. Nothing else, no noise.</p>
+        <p class="signup__text">Leave your email and we'll write when the next season opens. Nothing else, no noise.</p>
         <form class="signup-form" data-fake-form><label class="visually-hidden" for="pv-s-a">Email</label><div class="line-field"><input type="email" id="pv-s-a" placeholder="Your email" required><button type="submit" class="line-field__btn">Join <svg class="icon icon--arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><p class="form-note" role="status" hidden>You're on the list. We'll only write when it matters.</p></form>
       </div>
     </div>
@@ -1751,12 +1776,12 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 <div class="view" data-view="preorder" hidden>
 <section class="page">
   <header class="page-head page-head--editorial">
-    <p class="label" data-reveal>made to order</p>
+    <p class="label" data-reveal>how it works</p>
     <h1 class="display page-title page-title--article" data-reveal>made for you, after you order.</h1>
   </header>
   <div class="container container--narrow">
     <div class="rte page__body" data-reveal>
-      <p>season 01 opens in November. Every piece is made to order, so you get something made for you, not pulled off a pile. It ships within 1–2 weeks.</p>
+      <p>Every piece is made to order, so you get something made for you, not pulled off a pile. It ships within 1–2 weeks.</p>
     </div>
   </div>
 </section>
@@ -1768,54 +1793,15 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
       <li class="step" data-reveal><span class="step__num">03</span><h3 class="display step__title">It ships to you</h3><div class="rte step__text"><p>Within 1–2 weeks, anywhere in India. We'll keep you posted along the way.</p></div></li>
     </ol>
   </section>
-  <section class="block block--tight">
-    <div class="bar"><h2 class="bar__title">season 01<sup class="bar__count">8</sup></h2><p class="note note--bar">everything here is made after you order.</p><a class="link-arrow" href="#shop">View all <svg class="icon icon--arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="grid" style="--cols-d: 4" data-cards="pre"></div>
-  </section>
   <section class="signup">
     <div class="signup__inner">
       <h2 class="display signup__heading" data-reveal>Be first to know.</h2>
       <div class="signup__side" data-reveal>
-        <p class="signup__text">Leave your email and we'll tell you when the drop opens. Nothing else, no noise.</p>
+        <p class="signup__text">Leave your email and we'll write when the next season opens. Nothing else, no noise.</p>
         <form class="signup-form" data-fake-form><label class="visually-hidden" for="pv-s-p">Email</label><div class="line-field"><input type="email" id="pv-s-p" placeholder="Your email" required><button type="submit" class="line-field__btn">Join <svg class="icon icon--arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><p class="form-note" role="status" hidden>You're on the list. We'll only write when it matters.</p></form>
       </div>
     </div>
   </section>
-</div>
-
-<!-- JOURNAL -->
-<div class="view" data-view="journal" hidden>
-<section class="page">
-  <header class="page-head page-head--editorial">
-    <p class="label" data-reveal>notes on seasons</p>
-    <h1 class="display page-title" data-reveal>journal</h1>
-  </header>
-  <div class="journal">
-    <div class="journal__grid">
-      <article class="post-card" data-reveal><a class="post-card__media" href="#article" tabindex="-1" aria-hidden="true"><img class="pv-img" src="img/card-04-alt.webp" alt="" loading="lazy" decoding="async"></a><p class="post-card__date">Example post</p><h2 class="post-card__title"><a href="#article">The story behind the first drop</a></h2></article>
-      <article class="post-card" data-reveal><a class="post-card__media" href="#article" tabindex="-1" aria-hidden="true"><img class="pv-img" src="img/card-02-alt.webp" alt="" loading="lazy" decoding="async"></a><p class="post-card__date">Example post</p><h2 class="post-card__title"><a href="#article">On waiting, and why it's worth it</a></h2></article>
-      <article class="post-card" data-reveal><a class="post-card__media" href="#article" tabindex="-1" aria-hidden="true"><img class="pv-img" src="img/card-01-alt.webp" alt="" loading="lazy" decoding="async"></a><p class="post-card__date">Example post</p><h2 class="post-card__title"><a href="#article">From sketch to sample</a></h2></article>
-    </div>
-  </div>
-</section>
-</div>
-
-<!-- ARTICLE -->
-<div class="view" data-view="article" hidden>
-<article class="page">
-  <header class="page-head page-head--editorial">
-    <p class="label" data-reveal>example post</p>
-    <h1 class="display page-title page-title--article" data-reveal>The story behind the first drop</h1>
-  </header>
-  <div class="page__media" data-reveal="image"><img class="page__img" src="img/card-04-alt.webp" alt="" style="object-position:50% 25%" loading="lazy" decoding="async"></div>
-  <div class="container container--narrow">
-    <div class="rte page__body" data-reveal>
-      <p>Your journal posts appear here, set like this. The first paragraph gets the larger serif treatment, the rest reads like a quiet magazine page.</p>
-      <p>[TBD] Write the real story here: where the idea came from, the season behind it, and what the art means. Keep it short and honest.</p>
-    </div>
-    <p class="article__back"><a class="link-arrow" href="#journal">Back to journal <svg class="icon icon--arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
-  </div>
-</article>
 </div>
 
 <!-- POLICY -->
@@ -1877,7 +1863,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   <div class="footer__top">
     <div class="footer__brand"><p class="display footer__blurb">Quiet clothes for people with a story.</p><ul class="footer__lines"><li>Made to order</li><li>Ships across India</li><li>Secure checkout</li></ul></div>
     <nav class="footer__col" aria-label="Shop"><p class="label">Shop</p><ul><li><a href="#shop/tees"><span class="roll"><span class="roll__a">Tees</span><span class="roll__b" aria-hidden="true">Tees</span></span></a></li><li><a href="#shop/baby-tees"><span class="roll"><span class="roll__a">Baby tees</span><span class="roll__b" aria-hidden="true">Baby tees</span></span></a></li><li><a href="#shop/raglans"><span class="roll"><span class="roll__a">Raglans</span><span class="roll__b" aria-hidden="true">Raglans</span></span></a></li><li><a href="#shop/hoodies"><span class="roll"><span class="roll__a">Hoodies</span><span class="roll__b" aria-hidden="true">Hoodies</span></span></a></li><li><a href="#shop/waffle-knits"><span class="roll"><span class="roll__a">Waffle knits</span><span class="roll__b" aria-hidden="true">Waffle knits</span></span></a></li></ul></nav>
-    <nav class="footer__col" aria-label="Info"><p class="label">Info</p><ul><li><a href="#policy/shipping"><span class="roll"><span class="roll__a">Shipping</span><span class="roll__b" aria-hidden="true">Shipping</span></span></a></li><li><a href="#policy/privacy"><span class="roll"><span class="roll__a">Privacy</span><span class="roll__b" aria-hidden="true">Privacy</span></span></a></li><li><a href="#policy/terms"><span class="roll"><span class="roll__a">Terms</span><span class="roll__b" aria-hidden="true">Terms</span></span></a></li></ul></nav>
+    <nav class="footer__col" aria-label="Info"><p class="label">Info</p><ul><li><a href="#policy/shipping"><span class="roll"><span class="roll__a">Shipping</span><span class="roll__b" aria-hidden="true">Shipping</span></span></a></li></ul></nav>
     <nav class="footer__col" aria-label="Follow"><p class="label">Follow</p><ul><li><a href="#" data-pv-todo="Your Instagram link goes here (Theme settings, Social)."><span class="roll"><span class="roll__a">Instagram</span><span class="roll__b" aria-hidden="true">Instagram</span></span></a></li><li><a href="#" data-pv-todo="Your WhatsApp link goes here (Theme settings, Social)."><span class="roll"><span class="roll__a">WhatsApp</span><span class="roll__b" aria-hidden="true">WhatsApp</span></span></a></li></ul></nav>
     <div class="footer__signup"><p class="label">Letters, now and then</p>
       <form class="signup-form" data-fake-form><label class="visually-hidden" for="pv-f-email">Email</label><div class="line-field"><input type="email" id="pv-f-email" placeholder="Your email" required><button type="submit" class="line-field__btn">Join <svg class="icon icon--arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><p class="form-note" role="status" hidden>You're on the list. We'll only write when it matters.</p></form>
@@ -1888,17 +1874,11 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 
 <div id="MenuDrawer" class="drawer drawer--full" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1" hidden>
   <div class="drawer__head"><a class="drawer__logo" href="#home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 688" fill="currentColor" class="logo-svg" aria-hidden="true" focusable="false"><g class="logo-letters"><path d="M0 0 C3.73 0.86 7.5 1.04 11.32 1.23 C12.15 1.27 12.98 1.31 13.83 1.36 C20.87 1.63 28.63 1.7 35.07 -1.52 C39.16 -1.78 43.24 -1.79 47.34 -1.82 C49.37 -1.83 51.39 -1.88 53.42 -1.92 C54.7 -1.93 55.99 -1.94 57.31 -1.95 C57.9 -1.95 57.9 -1.95 60.87 -1.99 C64.73 -1.42 66.28 -0.17 69.07 2.48 C69.96 3.3 70.85 4.13 71.76 4.98 C80 13.89 78.37 30.8 78.33 42.19 C78.33 43.59 78.34 45 78.34 46.4 C78.35 50.22 78.35 54.04 78.34 57.85 C78.34 61.99 78.35 66.13 78.36 70.27 C78.37 77.46 78.38 84.65 78.38 91.84 C78.38 102.37 78.39 112.91 78.41 123.44 C78.44 140.73 78.47 158.01 78.49 175.3 C78.49 176.33 78.49 177.36 78.49 178.43 C78.5 189.8 78.51 201.17 78.52 212.53 C78.54 239.53 78.57 266.53 78.62 293.53 C78.63 295.51 78.63 297.49 78.64 299.47 C78.75 358.24 79.35 416.97 81.03 475.72 C81.75 500.78 82.21 525.83 82.22 550.91 C82.22 552.98 82.22 555.05 82.22 557.12 C82.26 644.84 82.26 644.84 70.07 658.48 C64.87 663.68 58.32 664.71 51.19 664.81 C50.51 664.8 49.83 664.8 49.13 664.79 C48.41 664.79 47.69 664.79 46.95 664.78 C37.21 664.6 27.08 663.26 18.07 659.48 C16.37 659.01 14.66 658.57 12.95 658.17 C9.31 657.3 5.72 656.39 2.15 655.28 C-8.12 652.18 -18.34 650.67 -28.99 649.67 C-29.66 649.6 -30.32 649.54 -31.01 649.47 C-63.58 646.46 -94.14 651.84 -124.77 662.67 C-148.16 670.86 -171.07 676.26 -195.93 675.48 C-197.49 675.46 -199.05 675.44 -200.62 675.42 C-214.46 675.14 -227.49 672.72 -240.93 669.48 C-241.71 669.29 -242.48 669.11 -243.28 668.92 C-251.11 667.03 -258.56 664.72 -265.93 661.48 C-266.27 661.34 -266.27 661.34 -267.98 660.62 C-283.82 653.83 -298.97 645.59 -312.93 635.48 C-313.82 634.85 -314.72 634.22 -315.64 633.58 C-321.43 629.48 -326.75 625.1 -331.93 620.26 C-333.93 618.48 -333.93 618.48 -335.93 617.48 C-335.93 616.82 -335.93 616.16 -335.93 615.48 C-336.51 615.22 -337.09 614.97 -337.69 614.71 C-344.6 610.92 -349.86 603.4 -354.93 597.48 C-355.4 596.95 -355.86 596.42 -356.35 595.88 C-364.98 586.06 -372.25 575.7 -378.93 564.48 C-379.12 564.18 -379.12 564.18 -380.09 562.68 C-383.53 557.36 -386.27 551.84 -388.93 546.1 C-389.76 544.32 -390.59 542.55 -391.43 540.77 C-391.84 539.89 -392.25 539.01 -392.67 538.11 C-393.91 535.51 -395.21 532.96 -396.53 530.4 C-398.85 525.76 -400.7 521.07 -402.37 516.17 C-402.51 515.74 -402.51 515.74 -403.26 513.57 C-417.89 470.28 -425.58 418.13 -413.64 373.26 C-412.91 370.4 -412.47 367.59 -412.05 364.67 C-410.95 357.68 -408.76 351.12 -406.55 344.42 C-405.62 341.54 -404.78 338.63 -403.93 335.73 C-402.01 329.46 -399.55 323.48 -396.93 317.48 C-396.47 316.37 -396 315.27 -395.53 314.13 C-393.79 310.15 -391.89 306.29 -389.93 302.42 C-389.76 302.08 -389.76 302.08 -388.89 300.35 C-388.22 299.02 -387.54 297.68 -386.87 296.34 C-386.02 294.65 -385.19 292.95 -384.36 291.25 C-383.06 288.74 -381.67 286.48 -380.05 284.17 C-378.03 281.2 -376.22 278.23 -374.55 275.04 C-371.64 269.67 -367.81 265.17 -363.93 260.48 C-363.35 259.72 -362.76 258.97 -362.16 258.19 C-357.87 252.62 -353.22 247.43 -348.43 242.29 C-347.81 241.63 -347.19 240.96 -346.56 240.28 C-338.47 231.68 -329.35 224.54 -319.93 217.48 C-319.49 217.15 -319.49 217.15 -317.29 215.49 C-312.19 211.78 -306.96 208.81 -301.26 206.08 C-298.83 204.91 -296.43 203.71 -294.03 202.47 C-286.15 198.39 -278.45 195.02 -269.93 192.48 C-268.36 191.96 -266.8 191.44 -265.24 190.92 C-264.52 190.68 -263.79 190.44 -263.05 190.19 C-261.67 189.73 -260.3 189.24 -258.94 188.73 C-252.6 186.43 -246.12 185.29 -239.5 184.13 C-237.66 183.79 -235.82 183.45 -234.02 182.96 C-231.64 182.41 -229.4 182.27 -226.96 182.16 C-226 182.12 -225.05 182.08 -224.06 182.03 C-223.05 182 -222.03 181.96 -220.99 181.92 C-220.47 181.9 -220.47 181.9 -217.84 181.79 C-214.87 181.68 -211.9 181.58 -208.93 181.48 C-207.65 181.43 -206.37 181.39 -205.05 181.35 C-195.32 181.18 -184.97 181.67 -175.93 185.48 C-174.48 185.81 -173.02 186.1 -171.55 186.35 C-163.08 187.97 -154.78 190.37 -146.49 192.74 C-138.12 195.13 -129.82 197.24 -121.26 198.8 C-117.93 199.48 -117.93 199.48 -114.42 200.52 C-99.2 204.69 -78.02 204.56 -64.01 196.83 C-61.22 195.02 -59.08 193.01 -56.93 190.48 C-56.25 189.72 -55.57 188.95 -54.87 188.17 C-45.23 174.81 -44.78 157.73 -44.73 141.81 C-44.72 140.47 -44.71 139.13 -44.7 137.79 C-44.69 134.21 -44.68 130.64 -44.68 127.07 C-44.68 125.59 -44.68 124.11 -44.67 122.63 C-44.65 104.9 -44.74 87.27 -46.43 69.6 C-47.51 58.22 -48.3 46.93 -48.41 35.49 C-48.42 33.97 -48.44 32.45 -48.48 30.93 C-48.68 20.59 -47.47 13.6 -40.49 5.73 C-28.84 -2.76 -13.5 -3.65 0 0 Z M-228.93 302.48 C-229.27 302.74 -229.27 302.74 -231.02 304.05 C-244.85 314.54 -256.58 327.03 -265.79 341.72 C-266.96 343.52 -268.2 345.24 -269.47 346.96 C-272.01 350.48 -274.01 354.15 -275.93 358.04 C-276.1 358.39 -276.1 358.39 -276.97 360.13 C-279.67 365.7 -281.85 371.33 -283.82 377.2 C-284.64 379.62 -285.5 381.99 -286.43 384.38 C-295.96 409.81 -295.06 442.84 -286.93 468.48 C-286.59 469.65 -286.26 470.83 -285.92 472.04 C-283.73 479.26 -280.46 485.83 -276.93 492.48 C-276.47 493.4 -276 494.31 -275.53 495.26 C-272.31 501.46 -268.52 506.94 -264.24 512.46 C-261.23 516.39 -258.39 520.44 -255.56 524.49 C-255.02 525.15 -254.48 525.8 -253.93 526.48 C-253.27 526.48 -252.61 526.48 -251.93 526.48 C-251.67 527.07 -251.41 527.67 -251.15 528.28 C-249.82 530.67 -248.52 531.93 -246.43 533.67 C-243.26 536.34 -240.2 539.08 -237.18 541.92 C-228.11 550.11 -217.35 557.05 -205.93 561.48 C-204.93 561.87 -203.93 562.27 -202.9 562.67 C-180.61 571.07 -156.79 572.63 -133.93 565.48 C-132.81 565.16 -131.7 564.83 -130.55 564.5 C-125.09 562.82 -120.14 560.79 -115.24 557.85 C-112.93 556.48 -112.93 556.48 -110.3 555.17 C-95.9 547.65 -81.86 533.95 -73.37 520.1 C-72.79 519.17 -72.22 518.24 -71.63 517.28 C-71.07 516.36 -70.51 515.43 -69.93 514.48 C-69.38 513.59 -68.83 512.71 -68.26 511.8 C-65.39 507.14 -62.92 502.59 -60.93 497.48 C-60.55 496.55 -60.17 495.61 -59.78 494.65 C-56.62 486.73 -53.88 478.79 -51.93 470.48 C-51.84 470.09 -51.84 470.09 -51.37 468.15 C-44.79 439.43 -44.25 403.45 -54.26 375.46 C-54.93 373.48 -55.42 371.52 -55.87 369.48 C-56.77 365.7 -58.22 362.35 -59.86 358.83 C-60.97 356.39 -61.92 353.92 -62.87 351.42 C-64.74 346.71 -67.13 342.69 -69.93 338.48 C-70.47 337.61 -71 336.75 -71.56 335.85 C-86.75 311.38 -107.26 294.13 -134.93 285.48 C-135.33 285.34 -135.33 285.34 -137.37 284.66 C-138.19 284.4 -139.02 284.13 -139.87 283.85 C-140.6 283.61 -141.33 283.37 -142.08 283.13 C-172.11 276.29 -204.67 283.86 -228.93 302.48 Z "  transform="translate(1723.92822265625,1.521240234375)"/><path d="M0 0 C0.73 0 1.47 0 2.22 0.01 C25.97 0.1 52.66 1.19 74.88 10.31 C76.22 10.64 77.58 10.93 78.94 11.19 C87.39 12.98 95.49 16.05 103.46 19.32 C105.03 19.97 106.61 20.6 108.19 21.21 C119.79 25.7 131.12 31.06 141.88 37.31 C142.81 37.86 143.75 38.4 144.71 38.96 C152.39 43.62 162.29 50.17 164.88 59.31 C166.61 73.32 162.08 84.58 154.88 96.31 C154.61 96.74 154.61 96.74 153.29 98.92 C135.74 127.1 135.74 127.1 120.06 130.92 C100.46 134.41 83.5 129.28 65.88 121.31 C64.4 120.66 62.92 120.02 61.44 119.38 C57.36 117.57 53.39 115.59 49.43 113.56 C46.29 112.03 43.09 110.67 39.88 109.31 C32.3 106.07 24.77 102.83 17.44 99.06 C12.67 96.64 8.03 94.72 2.88 93.31 C1.9 93.05 0.93 92.78 -0.08 92.5 C-13.42 89.14 -27.17 87.22 -39.88 93.72 C-50.69 100.7 -57.45 111.55 -62.12 123.31 C-64.24 134.55 -63.96 144.82 -57.45 154.45 C-57.01 155.06 -56.58 155.68 -56.12 156.31 C-55.44 157.28 -54.76 158.25 -54.06 159.25 C-44 170.82 -29.08 177.95 -14.89 182.95 C-12.42 183.84 -9.98 184.8 -7.57 185.84 C-4.19 187.29 -0.81 188.48 2.69 189.62 C4 190.06 5.32 190.49 6.63 190.92 C7.32 191.14 8 191.37 8.71 191.6 C10.97 192.34 13.22 193.1 15.46 193.86 C23.55 196.6 31.61 199.19 39.88 201.31 C41.77 201.81 43.67 202.31 45.56 202.81 C46.39 203.03 47.22 203.25 48.07 203.47 C54.38 205.37 60.38 207.92 66.38 210.62 C71.11 212.74 75.85 214.71 80.74 216.44 C90.99 220.06 100.39 225.03 109.88 230.31 C111.01 230.95 112.15 231.58 113.32 232.23 C124.6 238.67 134.97 245.92 144.88 254.31 C145.53 254.85 146.19 255.38 146.87 255.93 C162.68 268.93 172.62 286.98 180.88 305.31 C181.09 305.8 181.09 305.8 182.21 308.25 C184.35 313.26 185.57 318.09 186.38 323.48 C186.88 326.31 186.88 326.31 187.9 329.76 C189.47 335.92 189.3 342.24 189.31 348.56 C189.31 348.89 189.31 348.89 189.32 350.57 C189.3 366.01 186.4 379.37 179.88 393.31 C179.47 394.2 179.06 395.08 178.64 395.99 C168.34 417.03 153.34 433.92 135.25 448.5 C134.93 448.76 134.93 448.76 133.33 450.05 C128.18 454.16 123.16 458.1 116.88 460.31 C116.88 460.97 116.88 461.63 116.88 462.31 C115.99 462.79 115.1 463.26 114.19 463.75 C113.6 464.06 113.01 464.38 112.41 464.7 C111.07 465.41 109.74 466.12 108.4 466.83 C104.8 468.74 101.22 470.67 97.66 472.64 C86.1 478.97 74.36 483.62 61.81 487.66 C59.8 488.34 57.85 489.1 55.88 489.88 C52.31 491.24 48.74 492.08 45.01 492.85 C42.87 493.31 42.87 493.31 39.69 494.31 C35.05 495.53 30.45 496.18 25.7 496.8 C23.26 497.13 20.82 497.48 18.39 497.88 C-0.53 500.76 -19.71 499.97 -38.62 497.5 C-39.26 497.42 -39.26 497.42 -42.47 497 C-49.27 496.04 -55.87 494.76 -62.5 492.98 C-65.1 492.32 -67.67 491.85 -70.31 491.44 C-78.1 490.09 -85.59 487.63 -93.12 485.31 C-94.3 484.96 -95.47 484.6 -96.68 484.24 C-117 478.07 -138.18 471.48 -156.96 461.42 C-159.34 460.2 -161.78 459.18 -164.24 458.14 C-199.46 442.79 -199.46 442.79 -206.12 427.31 C-206.46 426.98 -206.78 426.65 -207.12 426.31 C-207.2 424.79 -207.21 423.27 -207.19 421.75 C-207.18 420.92 -207.17 420.1 -207.16 419.25 C-207.15 418.61 -207.14 417.97 -207.12 417.31 C-206.47 417.31 -205.81 417.31 -205.12 417.31 C-204.99 416.73 -204.85 416.15 -204.71 415.55 C-202.01 405.24 -196.31 396.72 -190.14 388.15 C-188.55 385.91 -187.01 383.66 -185.48 381.38 C-172.08 361.38 -172.08 361.38 -162.81 358.62 C-144.37 356.48 -130.27 365.9 -115.21 375.3 C-111.3 377.72 -107.37 379.58 -103.12 381.31 C-100.37 382.49 -97.62 383.68 -94.88 384.88 C-94.17 385.18 -93.46 385.48 -92.73 385.79 C-89.67 387.13 -86.91 388.46 -84.12 390.31 C-82.29 390.95 -82.29 390.95 -80.25 391.5 C-79.49 391.7 -78.73 391.91 -77.95 392.12 C-77.16 392.33 -76.37 392.54 -75.56 392.75 C-74.02 393.16 -72.48 393.58 -70.93 394 C-70.15 394.21 -69.36 394.42 -68.55 394.64 C-66.09 395.32 -63.65 396.08 -61.21 396.84 C-55.95 398.43 -50.66 399.5 -45.25 400.44 C-44.75 400.52 -44.75 400.52 -42.24 400.96 C-32.54 402.54 -22.93 403.14 -13.12 403.31 C-11.82 403.34 -10.52 403.37 -9.18 403.4 C-5.49 403.44 -1.81 403.39 1.88 403.31 C2.21 403.31 2.21 403.31 3.93 403.29 C20.95 403.06 38.12 400.2 52.88 391.31 C53.71 390.83 54.54 390.36 55.4 389.86 C61.55 386.01 67.45 381.51 69.51 374.31 C70.75 367.48 69.92 361.53 66.88 355.31 C65.12 352.82 63.28 350.48 61.3 348.16 C59.88 346.31 59.88 346.31 59.88 344.31 C59.58 344.18 59.58 344.18 58.08 343.5 C55.87 342.31 54.38 341.08 52.56 339.38 C38.36 326.74 21.63 315.72 4.48 307.59 C1.93 306.34 -0.42 304.94 -2.81 303.44 C-14.71 296.11 -28.07 290.84 -41.06 285.81 C-41.82 285.52 -42.58 285.22 -43.37 284.92 C-47.06 283.49 -50.76 282.07 -54.48 280.69 C-56.86 279.79 -59.23 278.83 -61.56 277.81 C-67.23 275.43 -73.03 273.62 -78.94 271.94 C-83.67 270.53 -88.14 268.71 -92.66 266.75 C-95.23 265.68 -97.78 264.69 -100.4 263.75 C-110.63 260.02 -119.2 255.57 -128.12 249.31 C-129.14 248.65 -130.16 248 -131.21 247.32 C-134.05 245.36 -136.53 243.28 -139.06 240.94 C-141.85 238.37 -144.64 235.89 -147.62 233.56 C-153 229.02 -156.95 222.93 -161.12 217.31 C-161.73 216.54 -162.33 215.77 -162.96 214.97 C-167.93 208.61 -171.05 201.75 -174.12 194.31 C-174.44 193.57 -174.76 192.84 -175.09 192.07 C-177.81 185.62 -179.59 179.13 -181.12 172.31 C-181.47 171.06 -181.82 169.82 -182.18 168.53 C-183.81 161.12 -183.57 153.43 -183.56 145.88 C-183.56 145.07 -183.56 144.26 -183.56 143.43 C-183.53 131.35 -182.83 120.57 -178.12 109.31 C-177.85 108.6 -177.58 107.89 -177.3 107.16 C-170.67 89.95 -161.02 74.48 -148.12 61.31 C-147.05 60.05 -145.99 58.78 -144.94 57.5 C-135.06 46.24 -123.84 37.13 -111.12 29.31 C-110.27 28.76 -109.41 28.21 -108.52 27.65 C-95.7 19.63 -82.61 14.1 -68.12 9.91 C-66.38 9.39 -64.65 8.8 -62.93 8.21 C-60.04 7.29 -57.32 6.79 -54.31 6.38 C-47.76 5.43 -41.26 4.28 -34.75 3.09 C-33.21 2.83 -31.67 2.57 -30.12 2.31 C-29.11 2.14 -28.09 1.96 -27.04 1.78 C-18.01 0.35 -9.12 -0.05 0 0 Z "  transform="translate(207.125,176.6875)"/><path d="M0 0 C2.36 0.7 4.68 1.16 7.1 1.56 C13.48 2.77 19.3 5.25 25.29 7.68 C26.63 8.2 27.97 8.72 29.31 9.24 C30.66 9.76 32.01 10.28 33.35 10.81 C34.58 11.28 35.81 11.76 37.08 12.25 C39.89 13.5 41.92 14.77 44.29 16.68 C45.14 17.09 45.98 17.51 46.85 17.93 C55.77 22.47 64.63 28.24 72.29 34.68 C72.29 35.34 72.29 36 72.29 36.68 C72.88 36.95 73.47 37.22 74.08 37.49 C77.81 39.5 80.52 42.57 83.48 45.56 C84.15 46.23 84.82 46.91 85.51 47.6 C99.51 61.93 110.96 80.03 118.29 98.68 C118.48 99.15 118.48 99.15 119.44 101.53 C126.16 118.55 130.68 136.02 133.68 154.04 C134.02 156.05 134.37 158.06 134.81 160.05 C135.73 165.09 136.02 170.22 136.45 175.32 C136.89 180.2 137.48 184.99 138.29 189.82 C139.54 197.67 139.91 205.51 140.29 213.43 C140.41 215.84 140.54 218.25 140.66 220.65 C140.75 222.29 140.83 223.92 140.92 225.55 C141.31 233.29 141.8 241.02 142.29 248.74 C143.2 263.32 143.89 277.9 144.54 292.49 C144.91 300.95 145.31 309.4 145.86 317.85 C148.11 353.01 148.78 388.58 145.56 423.69 C145.3 426.56 145.07 429.43 144.85 432.3 C143.29 451.41 140.7 474.08 125.28 487.26 C120.85 490.36 116.95 490.39 111.67 490.33 C111.2 490.33 111.2 490.33 108.83 490.36 C105.74 490.38 102.65 490.36 99.56 490.35 C97.41 490.35 95.26 490.35 93.11 490.36 C88.6 490.37 84.1 490.36 79.59 490.33 C73.82 490.31 68.05 490.32 62.28 490.35 C57.84 490.37 53.4 490.36 48.95 490.35 C46.83 490.35 44.7 490.35 42.57 490.36 C39.6 490.38 36.62 490.36 33.65 490.33 C32.77 490.34 31.9 490.35 30.99 490.36 C26.63 490.28 24.83 490.1 21.29 487.35 C14.34 478.06 14.43 462.81 13.6 451.56 C13.49 450.13 13.37 448.7 13.25 447.28 C11.6 426.97 11.13 406.67 11.12 386.3 C11.12 383.88 11.11 381.47 11.11 379.06 C11.1 372.69 11.1 366.31 11.1 359.93 C11.1 355.98 11.1 352.02 11.1 348.07 C11.1 313.4 11.38 278.79 12.72 244.15 C14.18 206.24 14.18 206.24 12.1 187.81 C11.97 186.6 11.84 185.39 11.7 184.14 C9.99 169.6 6.55 155.96 0.29 142.68 C-0.14 141.71 -0.57 140.74 -1.01 139.74 C-10.62 119 -26.27 106.74 -47.14 98.3 C-70.67 89.99 -102.3 92.35 -124.76 102.74 C-128.51 104.55 -132.1 106.6 -135.71 108.68 C-136.49 109.1 -137.27 109.52 -138.08 109.95 C-145.62 114.14 -151.56 119.7 -157.71 125.68 C-158.57 126.52 -159.44 127.36 -160.33 128.23 C-171.18 139.43 -179.22 154.82 -183.71 169.68 C-183.98 170.56 -184.26 171.44 -184.54 172.34 C-186.25 178.2 -187.37 184.05 -188.21 190.09 C-188.53 192.37 -188.86 194.65 -189.22 196.93 C-190.8 207.43 -191.06 217.77 -191.12 228.37 C-191.14 230.27 -191.16 232.16 -191.18 234.06 C-191.23 239.08 -191.27 244.11 -191.31 249.14 C-191.34 253.31 -191.38 257.48 -191.42 261.64 C-191.5 271.9 -191.58 282.16 -191.65 292.42 C-191.69 298.19 -191.74 303.96 -191.8 309.73 C-192.03 332.46 -192.14 354.96 -189.8 377.59 C-181.2 460.8 -181.2 460.8 -193.71 481.68 C-198.99 487.32 -202.6 489.73 -210.34 490.15 C-211.72 490.23 -213.1 490.3 -214.48 490.38 C-216.63 490.5 -218.79 490.62 -220.94 490.73 C-228.57 491.14 -236.11 491.68 -243.68 492.72 C-252.15 493.86 -260.55 494.12 -269.08 494.12 C-269.85 494.12 -270.61 494.12 -271.39 494.12 C-285.13 494.1 -300.35 493.88 -311.24 484.22 C-317.26 477.91 -320.97 472.34 -322.46 463.62 C-322.6 462.93 -322.74 462.24 -322.88 461.54 C-324.01 455.12 -323.38 449.13 -322.71 442.68 C-322.48 439.95 -322.25 437.21 -322.03 434.48 C-321.9 432.99 -321.78 431.49 -321.65 430 C-321.59 429.25 -321.53 428.49 -321.46 427.71 C-320.9 421 -320.9 421 -320.72 418.76 C-320.59 417.22 -320.46 415.68 -320.33 414.14 C-319.97 409.8 -319.6 405.46 -319.22 401.12 C-315.45 357.68 -314.41 314.27 -314.4 270.69 C-314.4 267.48 -314.39 264.27 -314.39 261.06 C-314.36 236.41 -314.84 211.91 -316.48 187.31 C-316.79 182.41 -317.04 177.5 -317.27 172.59 C-317.35 171.09 -317.42 169.58 -317.49 168.07 C-317.53 167.36 -317.56 166.66 -317.6 165.93 C-318.13 155.34 -318.67 144.79 -319.77 134.24 C-322.6 106.97 -324.48 76.82 -319.71 49.68 C-319.59 48.97 -319.46 48.27 -319.33 47.54 C-316.39 31.36 -310.35 18.83 -298.27 7.37 C-282.13 -3.26 -263.43 -0.47 -245.48 3.13 C-234.78 5.36 -224.26 8.4 -213.72 11.31 C-204.34 13.89 -194.88 16.13 -185.4 18.31 C-184.45 18.53 -183.51 18.74 -182.54 18.97 C-163.12 23.39 -144.5 22.2 -125.71 15.68 C-124.85 15.41 -124 15.14 -123.12 14.86 C-119.92 13.85 -117 12.83 -114.01 11.28 C-110.05 9.36 -106.02 8.02 -101.83 6.68 C-95.38 4.59 -89.01 2.37 -82.69 -0.11 C-58.06 -9.52 -24.76 -8.05 0 0 Z "  transform="translate(1156.70947265625,182.317626953125)"/><path d="M0 0 C5.69 5.35 8.02 10.6 8.42 18.36 C8.52 38.02 4.5 56.91 -1.59 75.54 C-2.84 79.4 -3.98 83.29 -5.07 87.2 C-5.75 89.12 -5.75 89.12 -7.75 92.12 C-8.42 94.45 -9.08 96.78 -9.75 99.12 C-15.68 113.29 -22.79 127.62 -31.75 140.12 C-32.29 140.9 -32.83 141.68 -33.39 142.49 C-35.16 145.04 -36.95 147.58 -38.75 150.12 C-39.33 150.96 -39.92 151.8 -40.52 152.67 C-48.56 164.07 -58.01 174.38 -67.53 184.55 C-70.12 187.33 -72.65 190.14 -75.14 193.01 C-78.69 197.08 -82.36 201.01 -86.06 204.93 C-93.79 213.14 -101.43 221.42 -108.83 229.95 C-111.78 233.28 -114.81 236.55 -117.84 239.82 C-119.99 242.14 -122.02 244.47 -123.96 246.98 C-124.55 247.69 -125.14 248.39 -125.75 249.12 C-126.41 249.12 -127.07 249.12 -127.75 249.12 C-128.02 249.71 -128.28 250.3 -128.56 250.91 C-129.77 253.15 -131.03 254.68 -132.8 256.51 C-133.39 257.14 -133.99 257.76 -134.61 258.41 C-135.23 259.06 -135.86 259.7 -136.5 260.37 C-140.8 264.82 -144.71 269.31 -148.37 274.31 C-150.28 276.81 -152.48 278.93 -154.75 281.12 C-164.58 291.36 -174.4 301.69 -183.31 312.74 C-186.61 316.82 -190.07 320.55 -193.83 324.21 C-197.62 327.98 -201.24 331.98 -204.32 336.35 C-204.79 336.93 -205.27 337.52 -205.75 338.12 C-206.41 338.12 -207.07 338.12 -207.75 338.12 C-208.02 338.84 -208.29 339.56 -208.56 340.3 C-209.74 343.1 -211.19 345.52 -212.75 348.12 C-215.14 352.65 -215.55 357.1 -214.75 362.12 C-212.25 368.5 -207.64 372.83 -201.75 376.12 C-189.75 381.14 -177.64 380.61 -164.88 380.43 C-162.86 380.42 -160.84 380.41 -158.82 380.4 C-150.77 380.35 -142.78 380.2 -134.75 379.61 C-122.72 378.78 -110.66 378.95 -98.61 378.95 C-96 378.95 -93.39 378.94 -90.77 378.94 C-85.32 378.93 -79.87 378.93 -74.41 378.93 C-68.15 378.93 -61.88 378.92 -55.61 378.91 C-49.53 378.89 -43.45 378.89 -37.37 378.89 C-34.8 378.89 -32.24 378.88 -29.67 378.88 C-26.08 378.87 -22.49 378.87 -18.9 378.87 C-17.85 378.87 -16.81 378.86 -15.74 378.86 C6.59 378.95 6.59 378.95 14.25 386.12 C18.72 391.58 20.07 396.55 20.43 403.49 C20.46 403.93 20.46 403.93 20.62 406.16 C20.74 408.01 20.86 409.87 20.96 411.73 C21.12 414.52 21.32 417.3 21.52 420.08 C24.33 462.09 24.33 462.09 13.25 476.12 C7.7 482.12 1.4 485.31 -6.81 485.77 C-7.56 485.79 -8.31 485.81 -9.08 485.84 C-9.9 485.87 -10.72 485.91 -11.56 485.94 C-21.64 486.29 -31.72 485.97 -41.79 485.67 C-47.69 485.49 -53.59 485.34 -59.49 485.19 C-61.65 485.14 -63.8 485.08 -65.95 485.03 C-118.59 483.65 -171.21 482.98 -223.86 483.02 C-225.13 483.02 -226.4 483.02 -227.7 483.02 C-253.27 483.04 -278.83 483.09 -304.4 483.19 C-314.14 483.22 -323.89 483.25 -333.63 483.28 C-340.43 483.29 -347.24 483.32 -354.04 483.36 C-358.21 483.39 -362.38 483.4 -366.55 483.4 C-368.46 483.41 -370.38 483.42 -372.3 483.43 C-374.91 483.46 -377.53 483.46 -380.14 483.46 C-380.51 483.46 -380.51 483.46 -382.4 483.49 C-388.68 483.45 -394.73 482.12 -400.02 478.61 C-410.1 468.05 -410.06 456.04 -409.8 442.22 C-409.59 433.31 -409.05 424.88 -406.57 416.29 C-405.86 413.53 -405.36 410.85 -404.89 408.04 C-403.77 401.72 -401.92 395.72 -399.94 389.62 C-399.77 389.09 -399.77 389.09 -398.94 386.43 C-396.67 379.41 -393.94 372.77 -390.75 366.12 C-390.49 365.56 -390.49 365.56 -389.2 362.77 C-386.37 356.96 -383.26 351.68 -379.45 346.47 C-377.88 344.29 -376.44 342.07 -375 339.8 C-370.8 333.48 -365.72 327.84 -360.75 322.12 C-359.6 320.79 -358.44 319.46 -357.29 318.12 C-355.58 316.16 -353.88 314.19 -352.17 312.23 C-349.95 309.69 -347.77 307.14 -345.68 304.49 C-343.52 301.84 -341.2 299.51 -338.75 297.12 C-335.95 294.35 -333.16 291.58 -330.38 288.8 C-329.65 288.08 -328.92 287.36 -328.16 286.62 C-324.07 282.54 -320.15 278.38 -316.38 274 C-314.37 271.68 -312.28 269.44 -310.17 267.2 C-306.01 262.77 -301.98 258.37 -298.44 253.41 C-295.48 249.39 -292.3 245.54 -289.15 241.66 C-286.65 238.56 -284.26 235.44 -282 232.15 C-281.26 231.15 -280.52 230.15 -279.75 229.12 C-279.09 229.12 -278.43 229.12 -277.75 229.12 C-277.51 228.58 -277.27 228.03 -277.02 227.48 C-275.42 224.51 -273.46 222.02 -271.38 219.37 C-270.47 218.21 -269.57 217.04 -268.66 215.88 C-268.19 215.27 -267.71 214.66 -267.22 214.02 C-257.26 201.13 -247.78 187.91 -238.46 174.54 C-236.58 171.88 -234.67 169.25 -232.75 166.62 C-207.26 131.62 -207.26 131.62 -208.75 113.12 C-210.41 108.13 -213.28 104.84 -217.75 102.12 C-225.47 98.73 -233.36 97.96 -241.73 97.98 C-242.51 97.98 -243.29 97.98 -244.1 97.98 C-246.71 97.98 -249.32 97.98 -251.94 97.99 C-252.85 97.99 -253.75 97.99 -254.69 98 C-272.04 98.02 -289.39 98.25 -306.75 98.52 C-308.74 98.55 -310.73 98.58 -312.73 98.61 C-316.51 98.67 -320.28 98.74 -324.06 98.8 C-325.18 98.82 -326.3 98.83 -327.45 98.85 C-333.45 98.96 -339.37 99.28 -345.34 99.89 C-358.93 101.16 -375.04 101.6 -386.44 93.12 C-399.27 76.47 -395.25 46.55 -394.23 26.71 C-394.16 25.29 -394.1 23.87 -394.04 22.45 C-393.6 12.09 -392.12 3.12 -385.12 -4.88 C-375.11 -10.82 -364.01 -10.31 -352.75 -10.2 C-350.82 -10.19 -348.89 -10.18 -346.96 -10.17 C-335.11 -10.09 -323.27 -9.8 -311.43 -9.43 C-272.4 -8.19 -233.4 -7.63 -194.36 -7.58 C-189.65 -7.57 -184.93 -7.56 -180.22 -7.54 C-173.77 -7.52 -167.32 -7.51 -160.87 -7.52 C-158.49 -7.52 -156.11 -7.51 -153.73 -7.5 C-137.81 -7.44 -122.32 -8.56 -106.53 -10.55 C-100.5 -11.27 -94.44 -11.7 -88.38 -12.07 C-87.1 -12.15 -85.83 -12.23 -84.51 -12.31 C-20.25 -15.97 -20.25 -15.97 0 0 Z "  transform="translate(808.75,190.8828125)"/></g><g class="logo-dot-group"><path class="logo-dot-shape" d="M0 0 C0.87 0.72 1.73 1.44 2.62 2.19 C2.62 2.85 2.62 3.51 2.62 4.19 C3.22 4.47 3.81 4.75 4.43 5.04 C16.93 11.57 25.09 26.33 29.62 39.19 C30.02 40.7 30.4 42.22 30.75 43.75 C30.89 44.32 30.89 44.32 31.62 47.19 C32.29 47.52 32.94 47.85 33.62 48.19 C33.7 53.08 33.75 57.97 33.79 62.87 C33.8 64.53 33.83 66.19 33.85 67.86 C33.89 70.25 33.9 72.65 33.92 75.04 C33.93 75.78 33.95 76.52 33.96 77.28 C33.97 81.84 33.25 84.49 30.62 88.19 C29.97 90.21 29.37 92.26 28.81 94.31 C25.65 104.89 20.31 114.2 12.62 122.19 C11.96 122.19 11.31 122.19 10.62 122.19 C10.3 123.18 9.96 124.17 9.62 125.19 C4.16 130.33 -1.72 134.73 -8.38 138.19 C-9.15 138.67 -9.93 139.16 -10.73 139.66 C-20.01 145.03 -29.85 145.95 -40.38 146.19 C-41.53 146.22 -42.69 146.24 -43.88 146.27 C-47.38 146.31 -50.87 146.27 -54.38 146.19 C-55.69 146.17 -57 146.15 -58.35 146.14 C-67.46 145.9 -75.12 144.2 -83.38 140.19 C-84.37 139.7 -85.37 139.22 -86.39 138.72 C-100.49 131.17 -111.83 119.2 -119.38 105.19 C-119.86 104.4 -120.35 103.61 -120.85 102.8 C-128.64 89.45 -127.67 74.12 -127.38 59.19 C-127.36 57.88 -127.34 56.57 -127.32 55.23 C-127 46.33 -125.07 39.26 -121.38 31.19 C-121.03 30.33 -120.68 29.47 -120.32 28.58 C-114.63 15.54 -102.2 5.07 -90.45 -2.45 C-88.38 -3.81 -88.38 -3.81 -86.55 -5.33 C-82.03 -8.42 -76.46 -9.63 -71.26 -11.23 C-69.64 -11.73 -68.03 -12.26 -66.43 -12.8 C-43.8 -19.61 -19.1 -12.9 0 0 Z "  transform="translate(1966.375,538.8125)"/></g></svg></a><button type="button" class="header__link" data-drawer-close><span class="header__label header__label--always">Close</span><svg class="icon icon--close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <nav class="drawer__body menu-drawer menu-drawer--index" aria-label="Mobile">
-    <div class="index" data-index>
-      <p class="label index__label">season 01 <span class="index__count">08</span></p>
-      <ol class="index__list" data-pv-index></ol>
-      <div class="index__media" aria-hidden="true" data-pv-index-media></div>
-    </div>
+  <nav class="drawer__body menu-drawer" aria-label="Mobile">
     <ul class="menu-drawer__list">
-      <li style="--i: 0"><details><summary>Shop</summary><ul class="menu-drawer__sub"><li><a href="#shop">View all</a></li><li><a href="#shop/tees">Tees</a></li><li><a href="#shop/baby-tees">Baby tees</a></li><li><a href="#shop/raglans">Raglans</a></li><li><a href="#shop/hoodies">Hoodies</a></li><li><a href="#shop/waffle-knits">Waffle knits</a></li></ul></details></li>
+      <li style="--i: 0"><details open><summary>Shop</summary><ul class="menu-drawer__sub"><li><a href="#shop">View all</a></li><li><a href="#shop/tees">Tees</a></li><li><a href="#shop/baby-tees">Baby tees</a></li><li><a href="#shop/raglans">Raglans</a></li><li><a href="#shop/hoodies">Hoodies</a></li><li><a href="#shop/waffle-knits">Waffle knits</a></li></ul></details></li>
       <li style="--i: 1"><a href="#about">About</a></li>
-      <li style="--i: 2"><a href="#journal">Journal</a></li>
-      <li style="--i: 3"><a href="#preorder">Made to order</a></li>
+      <li style="--i: 2"><a href="#preorder">How it works</a></li>
     </ul>
   </nav>
   <div class="drawer__foot menu-drawer__foot"><a href="#" data-pv-todo="Your Instagram link goes here (Theme settings, Social).">Instagram</a><a href="#" data-pv-todo="Your WhatsApp link goes here (Theme settings, Social).">WhatsApp</a></div>
@@ -1918,6 +1898,288 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 <div class="secret" data-secret-pop role="status" aria-live="polite" hidden><p class="display secret__text" data-secret-text></p><p class="secret__ref" data-secret-ref></p></div>
 <div class="toast" data-toast hidden></div>
 
+<script>
+/* Home hero: light on the wall. Drawn live: plaster, window light, branch shadow, one piece on a hanger. */
+{
+const LW_SEASON=2;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wall=document.getElementById('lw-wall'),shade=document.getElementById('lw-shade'),stage=document.getElementById('lw-stage'),year=document.getElementById('lw-year');
+const wc=wall.getContext('2d'),sc=shade.getContext('2d');
+let W=0,H=0,DPR=1,plaster=null,branchNear=null,branchFar=null,lastDens=-1;
+// seeded random
+let IDEA=1;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// season keys: spring summer autumn winter spring
+const K=[
+ {d:.42,lc:[255,246,228],ls:.66,amb:[238,231,219],sk:.22,y:.06,len:.74,st:[78,70,86],fall:0},
+ {d:1.0,lc:[255,240,212],ls:.86,amb:[237,226,208],sk:.08,y:-.02,len:.8,st:[84,66,58],fall:0},
+ {d:.72,lc:[244,208,160],ls:.7,amb:[229,214,192],sk:.34,y:.08,len:.78,st:[96,62,44],fall:1},
+ {d:.04,lc:[222,231,244],ls:.56,amb:[224,221,216],sk:.58,y:.18,len:.9,st:[70,78,98],fall:0},
+ {d:.42,lc:[255,246,228],ls:.66,amb:[238,231,219],sk:.22,y:.06,len:.74,st:[78,70,86],fall:0}];
+const mix=(a,b,t)=>a+(b-a)*t, mixA=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+const ease=t=>t*t*(3-2*t);
+function params(f){const i=Math.min(3,Math.floor(f)),t=ease(f-i),a=K[i],b=K[i+1];const o={};for(const k in a)o[k]=Array.isArray(a[k])?mixA(a[k],b[k],t):mix(a[k],b[k],t);return o}
+// time of day in Bengaluru
+function ist(){const d=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000);return d}
+const hr=(()=>{const d=ist();return d.getHours()+d.getMinutes()/60})();
+const dayWarm=Math.max(0,Math.min(1,(hr-14)/4)); // afternoon gets warmer
+// ---------- textures ----------
+function mk(w,h){const c=document.createElement('canvas');c.width=Math.max(1,w|0);c.height=Math.max(1,h|0);return c}
+function makePlaster(){
+ const c=mk(W*DPR,H*DPR),x=c.getContext('2d'),w=c.width,h=c.height;
+ // low-frequency blotches
+ const s=mk(48,32),sx=s.getContext('2d'),id=sx.createImageData(48,32);
+ for(let i=0;i<id.data.length;i+=4){const v=128+(rnd()-.5)*34;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}
+ sx.putImageData(id,0,0);x.imageSmoothingQuality='high';x.drawImage(s,0,0,w,h);
+ // fine grain
+ const g=mk(w/2,h/2),gx=g.getContext('2d'),gd=gx.createImageData(g.width,g.height);
+ for(let i=0;i<gd.data.length;i+=4){const v=128+(rnd()-.5)*40+(rnd()<.004?-60:0);gd.data[i]=gd.data[i+1]=gd.data[i+2]=v;gd.data[i+3]=255}
+ gx.putImageData(gd,0,0);x.globalCompositeOperation='overlay';x.globalAlpha=.55;x.drawImage(g,0,0,w,h);
+ // trowel strokes
+ x.globalAlpha=.06;x.globalCompositeOperation='soft-light';
+ for(let i=0;i<90;i++){x.strokeStyle=rnd()<.5?'#fff':'#000';x.lineWidth=(20+rnd()*90)*DPR;x.beginPath();const px=rnd()*w,py=rnd()*h;x.moveTo(px,py);x.quadraticCurveTo(px+rnd()*300*DPR,py+(rnd()-.5)*120*DPR,px+(rnd()-.3)*500*DPR,py+(rnd()-.5)*80*DPR);x.stroke()}
+ return c}
+// rain-tree / gulmohar style branch: returns geometry
+function growTree(ox,oy,ang,len,width,depth,out){
+ const ex=ox+Math.cos(ang)*len,ey=oy+Math.sin(ang)*len,mx=(ox+ex)/2+(rnd()-.5)*len*.18,my=(oy+ey)/2+(rnd()-.5)*len*.18;
+ out.b.push([ox,oy,mx,my,ex,ey,width]);
+ if(depth<=0||len<14){ // compound leaf: rachis with leaflet pairs
+  for(let k=0;k<3;k++){const ra=ang+(rnd()-.5)*1.6,rl=34+rnd()*36;const n=12+(rnd()*6|0);
+   for(let j=1;j<=n;j++){const t=j/(n+1),lx=ex+Math.cos(ra)*rl*t,ly=ey+Math.sin(ra)*rl*t,sz=2.3*(1-t*.4)+rnd()*.6;
+    for(const side of[-1,1])out.l.push([lx+Math.cos(ra+side*1.25)*sz*1.3,ly+Math.sin(ra+side*1.25)*sz*1.3,sz,ra+side*.9,rnd()])}
+   out.r.push([ex,ey,ex+Math.cos(ra)*rl,ey+Math.sin(ra)*rl])}
+  return}
+ const kids=2+(rnd()<.35?1:0);
+ for(let i=0;i<kids;i++)growTree(ex,ey,ang+(rnd()-.5)*1.25,len*(.66+rnd()*.14),width*.68,depth-1,out)}
+function makeTree(scale,depth,rootX,rootY,ang,len){seed=depth*101+Math.round(rootX*13);const out={b:[],l:[],r:[]};growTree(rootX,rootY,ang,len,len*.11,depth,out);out.scale=scale;return out}
+let treeN,treeF;
+function drawTree(t,dens,blurScale,blurPx){
+ // draw at reduced resolution; upscaling softens edges (penumbra)
+ const c=mk(W*blurScale,H*blurScale),x=c.getContext('2d');x.scale(blurScale,blurScale);x.fillStyle=x.strokeStyle='#000';x.lineCap='round';
+ for(const[a,b,c1,d,e,f,w]of t.b){x.lineWidth=Math.max(1.2,w);x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(c1,d,e,f);x.stroke()}
+ x.lineWidth=.8;if(dens>.08)for(const[a,b,c1,d]of t.r){x.beginPath();x.moveTo(a,b);x.lineTo(c1,d);x.stroke()}
+ for(const[lx,ly,sz,ra,r]of t.l){if(r>dens)continue;x.beginPath();x.ellipse(lx,ly,sz*1.4,sz*.55,ra,0,6.283);x.fill()}
+ const o=mk(c.width,c.height),ox=o.getContext('2d');ox.filter=`blur(${(blurPx*Math.max(.45,Math.min(1,W/1440))).toFixed(2)}px)`;ox.drawImage(c,0,0);return o}
+function buildTrees(){
+ treeN=makeTree(1,6,W*1.08,-H*.08,Math.PI*.79,Math.max(W,H)*.2);
+ treeF=makeTree(1,7,W*1.25,H*.15,Math.PI*.9,Math.max(W,H)*.26);
+ lastDens=-1;if(typeof shCache!=='undefined')shCache.clear()}
+const shCache=new Map();function rebuildShadows(d){const c=shCache.get(d);if(c){[branchNear,branchFar]=c;lastDens=d;return}const ph=W<700;branchNear=drawTree(treeN,d,ph?1:.6,ph?1.5:2);branchFar=drawTree(treeF,Math.min(1,d*1.1),ph?.4:.25,2.5);shCache.set(d,[branchNear,branchFar]);lastDens=d}
+// ---------- state ----------
+const secret=document.getElementById('lw-secret');let pan=0,panT=0,pan0=0,eveA=0,eveT=0;let reveal=0,revealT=0,holding=false,holdTimer=0;
+let prog=0,progT=0,sunX=0,sunT=0,gust=0,t0=performance.now(),falling=[];
+function resize(){if(!stage.clientWidth||!stage.clientHeight)return;
+ DPR=Math.min(1.5,devicePixelRatio||1);W=stage.clientWidth;H=stage.clientHeight;
+ wall.width=W*DPR;wall.height=H*DPR;const ss=W<700?1:.5;shade.width=W*ss;shade.height=H*ss;
+ seed=11;plaster=makePlaster();baseKey='';buildTrees();draw(performance.now())}
+function patch(p,ctx,s){ // window light parallelogram in wall space, scaled by s
+ const ph=W<700,cx=W*(.64+sunX*.16),w=W*(ph?.62:.36),top=H*(.02+p.y-(ph?.06:0)),h=H*p.len*(ph?.8:1),sk=H*p.sk*(1+sunX*.6)+H*.12*dayWarm;
+ const L=cx-w/2,R=cx+w/2;ctx.beginPath();ctx.moveTo((L)*s,top*s);ctx.lineTo(R*s,top*s);ctx.lineTo((R-sk)*s,(top+h)*s);ctx.lineTo((L-sk)*s,(top+h)*s);ctx.closePath();
+ return{L,R,top,h,sk}}
+const lightMask=mk(1,1),base=mk(1,1);let baseKey='';
+function draw(now){if(!W||!H||!plaster)return;
+ const f=prog*4,p=params(Math.min(3.999,f));
+ if(IDEA===6&&eveA>0.001){const e=eveA;p.amb=mixA(p.amb,[178,160,140],e*.85);p.lc=mixA(p.lc,[255,170,105],e);p.ls=mix(p.ls,.62,e);p.st=mixA(p.st,[70,42,30],e);p.sk=mix(p.sk,.7,e)}const d=+p.d.toFixed(2);
+ {const q=Math.round(d*20)/20;if(q!==lastDens)rebuildShadows(q)}
+ const tm=(now-t0)/1000;
+ // wall base (cached until the season colour moves)
+ const amb=p.amb.map((v,i)=>Math.round(v-dayWarm*[2,8,16][i]));const key=amb.join();
+ if(key!==baseKey){baseKey=key;const bx=base.getContext('2d');base.width=wall.width;base.height=wall.height;
+  bx.fillStyle=`rgb(${amb})`;bx.fillRect(0,0,base.width,base.height);bx.globalCompositeOperation='soft-light';bx.globalAlpha=.9;bx.drawImage(plaster,0,0);
+  bx.globalCompositeOperation='source-over';bx.globalAlpha=1;const fg=bx.createLinearGradient(base.width,0,0,base.height);fg.addColorStop(0,'rgba(255,250,240,.10)');fg.addColorStop(1,'rgba(60,40,25,.16)');bx.fillStyle=fg;bx.fillRect(0,0,base.width,base.height)}
+ wc.setTransform(1,0,0,1,0,0);wc.globalCompositeOperation='copy';wc.globalAlpha=1;wc.drawImage(base,0,0);
+ if(VID.ok){ // Ron's own clip replaces the drawn wall; the season grade and everything on top stay
+  const v=VID.el,vw=v.videoWidth,vh=v.videoHeight,sc2=Math.max(wall.width/vw,wall.height/vh),sw=wall.width/sc2,shh=wall.height/sc2;
+  wc.drawImage(v,(vw-sw)/2+(-sunX*.04*vw),(vh-shh)/2,sw,shh,0,0,wall.width,wall.height);
+  wc.globalCompositeOperation='soft-light';wc.globalAlpha=.35;wc.fillStyle=`rgb(${p.lc.map(Math.round)})`;wc.fillRect(0,0,wall.width,wall.height);
+  const g=buildMask(p);drawExtras(null,p);placeDom(g);
+  sc.setTransform(1,0,0,1,0,0);sc.globalCompositeOperation='source-over';sc.globalAlpha=1;sc.fillStyle='#fff';sc.fillRect(0,0,shade.width,shade.height);setSeason(f);return}
+
+ // sun patch, soft edges via a low-res mask; light layer at half resolution
+ const g=buildMask(p);
+ const lc=p.lc.map((v,i)=>Math.round(v-dayWarm*[0,14,40][i]));
+ const tmp=getTmp(W*.5|0,H*.5|0),tx=tmp.getContext('2d');tx.globalCompositeOperation='copy';tx.drawImage(lightMask,0,0);
+ tx.globalCompositeOperation='source-in';tx.fillStyle=`rgb(${lc})`;tx.fillRect(0,0,tmp.width,tmp.height);
+ wc.globalCompositeOperation='screen';wc.globalAlpha=Math.min(1,p.ls*(1+.18*reveal));wc.drawImage(tmp,0,0,wall.width,wall.height);
+ wc.globalCompositeOperation='soft-light';wc.globalAlpha=p.ls*.6;wc.drawImage(tmp,0,0,wall.width,wall.height);
+ drawExtras(tmp,p);
+ // shadows inside the sun patch (multiply layer above the type)
+ const S=shade.width/W;sc.setTransform(1,0,0,1,0,0);sc.globalCompositeOperation='source-over';sc.globalAlpha=1;sc.fillStyle='#fff';sc.fillRect(0,0,shade.width,shade.height);
+ const sh=getTmp2(shade.width,shade.height),hx=sh.getContext('2d');hx.setTransform(1,0,0,1,0,0);hx.globalCompositeOperation='source-over';hx.globalAlpha=1;hx.clearRect(0,0,sh.width,sh.height);
+ const sway=RM?0:1,gs=gust;
+ const a1=sway*1.6*(Math.sin(tm*.275)*.006+Math.sin(tm*.85+1)*.003)+gs*.02*Math.sin(tm*6);
+ const a2=sway*1.6*(Math.sin(tm*.185+2)*.008+Math.sin(tm*.55)*.004)+gs*.03*Math.sin(tm*5+1);
+ const off=-sunX*W*.08;
+ const put=(img,ang,px,py,alpha)=>{hx.save();hx.globalAlpha=alpha;hx.translate(px*S,py*S);hx.rotate(ang);hx.translate(-px*S,-py*S);hx.translate(off*S,0);hx.drawImage(img,0,0,sh.width,sh.height);hx.restore()};
+ put(branchFar,a2,W*1.25,H*.15,.32);
+ put(branchNear,a1,W*1.08,-H*.08,.78);
+ // window frame: one mullion and one transom, faint and soft
+ hx.fillStyle='#000';
+ {const bx=(g.L+g.R)/2,tq=.38,ty=g.top+g.h*tq,sx=g.sk*tq;
+ for(let s2=0;s2<3;s2++){hx.globalAlpha=.06;const bw=(6+s2*5);
+  hx.beginPath();hx.moveTo((bx-bw/2)*S,g.top*S);hx.lineTo((bx+bw/2)*S,g.top*S);hx.lineTo((bx+bw/2-g.sk)*S,(g.top+g.h)*S);hx.lineTo((bx-bw/2-g.sk)*S,(g.top+g.h)*S);hx.fill();
+  hx.beginPath();hx.moveTo((g.L-sx)*S,(ty-bw/2)*S);hx.lineTo((g.R-sx)*S,(ty-bw/2)*S);hx.lineTo((g.R-sx-bw*g.sk/g.h)*S,(ty+bw/2)*S);hx.lineTo((g.L-sx-bw*g.sk/g.h)*S,(ty+bw/2)*S);hx.fill()}}
+ // falling leaf shadows, soft edged
+ hx.globalAlpha=1;
+ for(const L of falling){hx.save();hx.translate(L.x*S,L.y*S);hx.rotate(L.r);hx.scale(1,Math.cos(L.f));for(const[k,al]of[[1.35,.3],[1,.75]]){hx.globalAlpha=L.a*al;hx.beginPath();hx.ellipse(0,0,L.s*S*1.6*k,L.s*S*.7*k,0,0,6.283);hx.fill()}hx.restore()}
+ // fade shadows out across the bottom 38% of the patch, so the type sits on clear light
+ {const fg=hx.createLinearGradient(0,(g.top+g.h*.62)*S,0,(g.top+g.h)*S);fg.addColorStop(0,'rgba(0,0,0,0)');fg.addColorStop(1,'rgba(0,0,0,1)');
+  hx.globalCompositeOperation='destination-out';hx.fillStyle=fg;hx.fillRect(0,(g.top+g.h*.62)*S,sh.width,sh.height)}
+ // keep only inside the patch
+ hx.globalCompositeOperation='destination-in';hx.globalAlpha=1;hx.drawImage(lightMask,0,0,sh.width,sh.height);
+ // tint and lay down
+ hx.globalCompositeOperation='source-in';hx.fillStyle=`rgb(${p.st.map(Math.round)})`;hx.fillRect(0,0,sh.width,sh.height);
+ sc.globalAlpha=Math.min(.62,.34+p.ls*.33)*(1-.92*reveal);sc.drawImage(sh,0,0);
+ placeDom(g);
+ if(IDEA===3){secret.style.left=((g.L+g.R)/2-g.sk*.42)+'px';secret.style.top=(g.top+g.h*.42)+'px';secret.style.opacity=reveal.toFixed(3);secret.style.filter=`blur(${((1-reveal)*6).toFixed(1)}px)`}else secret.style.opacity=0;
+ // ui
+ const si=Math.min(3,Math.floor(f+.5)%4);setSeason(f);
+}
+// light mask at half resolution: crisp near the window (top), wide penumbra at the bottom
+let maskKey='',MA,MB;
+function buildMask(p){
+ const w=Math.max(2,W*.5|0),h=Math.max(2,H*.5|0);
+ const probe={beginPath(){},moveTo(){},lineTo(){},closePath(){}};const g=patch(p,probe,1);
+ const key=[w,h,g.L|0,g.R|0,g.top|0,g.h|0,g.sk|0].join();if(key===maskKey)return g;maskKey=key;
+ if(!MA||MA.width!==(W*.25|0)||MA.height!==(H*.25|0)){MA=mk(W*.25,H*.25);MB=mk(W*.25,H*.25)}
+ lightMask.width=w;lightMask.height=h;
+ const q=.25,qw=Math.max(2,W*q|0),qh=Math.max(2,H*q|0);
+ const one=(c,blur,top)=>{const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,qw,qh);x.filter=`blur(${blur}px)`;x.fillStyle='#fff';patch(p,x,q);x.fill();x.filter='none';
+  const gr=x.createLinearGradient(0,g.top*q,0,(g.top+g.h)*q);gr.addColorStop(0,top?'#000':'rgba(0,0,0,0)');gr.addColorStop(1,top?'rgba(0,0,0,0)':'#000');
+  x.globalCompositeOperation='destination-in';x.fillStyle=gr;x.fillRect(0,0,qw,qh);x.globalCompositeOperation='source-over'};
+ one(MA,1,true);one(MB,5.5,false);
+ const lx=lightMask.getContext('2d');lx.clearRect(0,0,w,h);lx.globalCompositeOperation='source-over';lx.imageSmoothingQuality='high';lx.drawImage(MA,0,0,w,h);lx.globalCompositeOperation='lighter';lx.drawImage(MB,0,0,w,h);lx.globalCompositeOperation='source-over';
+ return g}
+// a real piece on a wooden hanger, hung on a nail; the season's light and branch shadows fall across it
+const garm={img:new Image(),ready:false,sh:null};garm.img.onload=()=>{garm.ready=true;garm.sh=null;kick()};
+function gGeom(){const ph=W<700,ar=garm.img.naturalHeight/garm.img.naturalWidth||.78;const gw=ph?W*.66:Math.min(W*.27,H*.6/ar),gh=gw*ar;return{gw:ph?Math.min(W*.6,H*.3/ar):gw,gh,cx:ph?W*.56:W*.665,top:ph?H*.115:H*.2}}
+const imgs={};function pieceImg(k){if(!imgs[k]){const im=new Image();im.onload=()=>{im.ok=true;kick()};im.src=PIECES[k];imgs[k]=im}return imgs[k]}
+const shCacheG=new Map();
+// folds: soft drape shading from the hanger ends, side roll and hem, clipped to the garment
+const foldCache=new Map();
+function folds(k,im,gw,gh){const key=k+'|'+Math.round(gw);let f=foldCache.get(key);if(f)return f;const D=DPR,w=gw*D,h=gh*D;
+ const mkL=(col,lw,off,al)=>{const c=mk(w,h),x=c.getContext('2d');x.filter=`blur(${gw*.035*D}px)`;x.strokeStyle=col;x.globalAlpha=al;x.lineCap='round';x.lineWidth=gw*lw*D;
+  x.beginPath();x.moveTo((.2+off)*w,.07*h);x.quadraticCurveTo((.3+off)*w,.3*h,(.43+off)*w,.6*h);x.stroke();
+  x.beginPath();x.moveTo((.8-off)*w,.07*h);x.quadraticCurveTo((.7-off)*w,.3*h,(.57-off)*w,.6*h);x.stroke();
+  x.beginPath();x.moveTo(.5*w,.14*h);x.lineTo(.5*w,.34*h);x.globalAlpha=al*.5;x.stroke();
+  x.filter='none';x.globalCompositeOperation='destination-in';x.drawImage(im,0,0,w,h);return c};
+ const dark=mkL('#000',.075,0,.75);{const x=dark.getContext('2d');x.globalCompositeOperation='source-atop';
+  let g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(.1,'rgba(0,0,0,0)');g.addColorStop(.9,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=g;x.fillRect(0,0,w,h);
+  g=x.createLinearGradient(0,h*.86,0,h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.45)');x.fillStyle=g;x.fillRect(0,0,w,h)}
+ const light=mkL('#fff',.04,.07,.8);f={dark,light};foldCache.set(key,f);return f}
+function hang(light,p,k,cx,top,gw,label,ga=1,tag=null){const im=pieceImg(k);if(!im.ok||ga<=0.001)return;const D=DPR,x=wc,gh=gw*im.naturalHeight/im.naturalWidth;
+ if(cx+gw<-40||cx-gw>W+40)return;
+ const sk=k+'|'+Math.round(gw);let shc=shCacheG.get(sk);if(!shc){const pad=80;shc=mk((gw+pad*2)*D,(gh+pad*2)*D);const c2=shc.getContext('2d');c2.filter=`blur(${14*D}px)`;c2.drawImage(im,pad*D,pad*D,gw*D,gh*D);c2.filter='none';c2.globalCompositeOperation='source-in';c2.fillStyle='rgb(58,40,28)';c2.fillRect(0,0,shc.width,shc.height);shc.pad=pad;shCacheG.set(sk,shc)}
+ const tm=performance.now()/1000,sw=RM?0:(Math.sin(tm*.7)*.005+Math.sin(tm*1.9+1)*.002+gust*.035*Math.sin(tm*5));
+ const nx=cx,ny=top-gw*.16,hy=top+gw*.03;
+ x.save();x.globalCompositeOperation='source-over';
+ // the piece stands a few centimetres off the wall: a soft shadow, thrown away from the light
+ x.globalAlpha=.34*ga;x.drawImage(shc,(cx-gw/2-shc.pad-14-sunX*22)*D,(top-shc.pad+22)*D);
+ x.globalAlpha=.5*ga;x.fillStyle='rgb(58,40,28)';x.beginPath();x.ellipse((nx-3)*D,(ny+4)*D,4*D,2.2*D,0,0,6.283);x.fill();
+ x.globalAlpha=ga;x.fillStyle='#4a423b';x.beginPath();x.arc(nx*D,ny*D,3.2*D,0,6.283);x.fill();
+ x.translate(nx*D,ny*D);x.rotate(sw);x.translate(-nx*D,-ny*D);
+ x.strokeStyle='#7d756c';x.lineWidth=Math.max(1.4,gw*.008)*D;x.lineCap='round';x.beginPath();x.moveTo(nx*D,(hy)*D);x.lineTo(nx*D,(ny+gw*.05)*D);x.arc((nx+gw*.022)*D,(ny+gw*.05)*D,gw*.022*D,Math.PI,Math.PI*1.9);x.stroke();
+ x.strokeStyle='#9b7653';x.lineWidth=gw*.03*D;x.beginPath();x.moveTo((cx-gw*.31)*D,(hy+gw*.06)*D);x.quadraticCurveTo(cx*D,(hy-gw*.03)*D,(cx+gw*.31)*D,(hy+gw*.06)*D);x.stroke();
+ x.strokeStyle='rgba(255,240,220,.35)';x.lineWidth=gw*.006*D;x.beginPath();x.moveTo((cx-gw*.29)*D,(hy+gw*.05)*D);x.quadraticCurveTo(cx*D,(hy-gw*.04)*D,(cx+gw*.29)*D,(hy+gw*.05)*D);x.stroke();
+ x.drawImage(im,(cx-gw/2)*D,top*D,gw*D,gh*D);
+ const F=folds(k,im,gw,gh);x.globalCompositeOperation='multiply';x.globalAlpha=.3*ga;x.drawImage(F.dark,(cx-gw/2)*D,top*D);x.globalCompositeOperation='screen';x.globalAlpha=.16*ga;x.drawImage(F.light,(cx-gw/2)*D,top*D);
+ x.restore();x.save();x.globalAlpha=ga;
+ if(light){const L2=getTmp3(light.width,light.height),lx=L2.getContext('2d');lx.globalCompositeOperation='copy';lx.drawImage(light,0,0);lx.globalCompositeOperation='destination-in';lx.save();lx.translate(nx*.5,ny*.5);lx.rotate(sw);lx.translate(-nx*.5,-ny*.5);lx.drawImage(im,(cx-gw/2)*.5,top*.5,gw*.5,gh*.5);lx.restore();
+ x.globalCompositeOperation='soft-light';x.globalAlpha=.55*p.ls*ga;x.drawImage(L2,0,0,wall.width,wall.height);
+ x.globalCompositeOperation='screen';x.globalAlpha=.16*p.ls*ga;x.drawImage(L2,0,0,wall.width,wall.height)}
+ // a kraft swing tag on a thread from the end of the hanger
+ if(tag){x.globalCompositeOperation='source-over';x.globalAlpha=ga;const ex=cx+gw*.31,ey=hy+gw*.06,ts=Math.max(.75,Math.min(1.2,gw/380)),tw=96*ts,th=52*ts,ta=(RM?0:Math.sin(tm*.9+2)*.04+gust*.08*Math.sin(tm*6))+.08,tx0=ex+gw*.015,ty0=ey+gw*.14;
+  x.strokeStyle='rgba(70,55,40,.7)';x.lineWidth=1*D;x.beginPath();x.moveTo(ex*D,ey*D);x.quadraticCurveTo((ex+4)*D,(ey+gw*.07)*D,tx0*D,ty0*D);x.stroke();
+  x.save();x.translate(tx0*D,ty0*D);x.rotate(ta);x.fillStyle='rgba(50,30,15,.16)';x.beginPath();x.moveTo((-tw*.18+4)*D,6*D);x.lineTo((tw*.18+4)*D,6*D);x.lineTo((tw*.5+5)*D,(th*.22+6)*D);x.lineTo((tw*.5+5)*D,(th+7)*D);x.lineTo((-tw*.5+3)*D,(th+7)*D);x.lineTo((-tw*.5+3)*D,(th*.22+6)*D);x.closePath();x.fill();
+  x.fillStyle='#CDAE84';x.beginPath();x.moveTo(-tw*.18*D,0);x.lineTo(tw*.18*D,0);x.lineTo(tw*.5*D,th*.22*D);x.lineTo(tw*.5*D,th*D);x.lineTo(-tw*.5*D,th*D);x.lineTo(-tw*.5*D,th*.22*D);x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(0,th*.14*D,2.4*D,0,6.283);x.fill();
+  x.fillStyle='#3b2618';x.textAlign='center';x.font=`600 ${10.5*ts*D}px 'Instrument Sans',Arial,sans-serif`;x.fillText(tag[0],0,th*.52*D,tw*.9*D);x.font=`${10*ts*D}px 'Instrument Sans',Arial,sans-serif`;x.globalAlpha=ga*.8;x.fillText(tag[1],0,th*.8*D);x.restore()}
+ if(label){x.globalCompositeOperation='source-over';x.globalAlpha=.85;x.fillStyle='#6E4535';x.font=`${12*D}px 'Instrument Sans',Arial,sans-serif`;x.textAlign='center';x.fillText(label,cx*D,(top+gh+26)*D)}
+ x.restore()}
+// a different piece hangs each season, crossfading as the year turns
+const HANG=[['lamb','left the ninety-nine','₹1,099'],['second-wind','second wind','₹1,199'],['table','a table, even here','₹1,499'],['rest-day','rest day','₹1,399']];
+let hCur=0,hPrev=-1,hT=-1e9;
+function drawGarment(light,p){const s=0;if(s!==hCur){hPrev=hCur;hCur=s;hT=performance.now()}const a=RM?1:Math.min(1,(performance.now()-hT)/900);
+ const one=(i,ga)=>{const [k,n,pr]=HANG[i],im=pieceImg(k);if(!im.ok)return;const G=gGeom(),ar=im.naturalHeight/im.naturalWidth,gw=W<700?Math.min(G.gw,H*.26/ar):Math.min(G.gw,H*.5/ar);hang(light,p,k,G.cx,G.top,gw,null,ga,null)};
+ if(hPrev>=0&&a<1)one(hPrev,1-a);one(hCur,a<1&&hPrev>=0?a:1)}
+// ---- ideas 4 to 6 ----
+const GAL=[['lamb','Left the ninety nine','₹1,099'],['second-wind','Second Wind','₹1,199'],['table','A table, even here','₹1,499'],['rest-day','Rest Day','₹1,399']];
+function galGeom(){const ph=W<700;return{gw:ph?W*.52:Math.min(W*.19,H*.42),gap:ph?W*.74:W*.29,top:ph?H*.17:H*.25,x0:ph?W*.5:W*.64}}
+const MORN=[['lamb','Left the ninety nine','₹1,099'],['second-wind','Second Wind','₹1,199'],['table','A table, even here','₹1,499']];
+const EVE=[['rest-day','Rest Day','₹1,399'],['dtb-black','Dropped the ball','₹1,199'],['lost-count','Lost count','₹1,999']];
+function drawExtras(light,p){
+ if(IDEA===1&&garm.ready)drawGarment(light,p);
+ if(IDEA===4){const G=galGeom();GAL.forEach(([k,n,pr],i)=>hang(light,p,k,G.x0+i*G.gap-pan,G.top,G.gw,`${n}   ${pr}`))}
+ if(IDEA===6){const {gw,top,cx}=gGeom(),k=eveA>.5?'rest-day':'lamb',im=pieceImg(k),ar=(im.naturalHeight/im.naturalWidth)||.8;hang(light,p,k,cx,top,W<700?Math.min(gw,H*.25/ar):gw)}}
+const pin=document.getElementById('lw-pin');
+function placeDom(g){if(IDEA===5){const ph=W<700;pin.style.left=((g.L+g.R)/2-g.sk*(ph?.3:.45))+'px';pin.style.top=(g.top+g.h*(ph?.3:.45))+'px'}}
+pin.addEventListener('click',e=>{if(e.target.closest('a'))return;const o=!pin.classList.contains('open');pin.classList.toggle('open',o);pin.setAttribute('aria-expanded',o)});
+// time of day: now follows the Bengaluru clock (evening from 5 pm to 6 am)
+let todMode='now';const todBtns=[...document.querySelectorAll('#lw-tod button')];
+function isEve(){if(todMode!=='now')return todMode==='evening';const h=ist().getHours();return h>=17||h<6}
+function setTod(m){todMode=m;todBtns.forEach(b=>b.classList.toggle('on',b.dataset.t===m));eveT=isEve()?1:0;buildPeek();kick()}
+todBtns.forEach(b=>b.addEventListener('click',()=>setTod(b.dataset.t)));
+// your own video: ?video=URL or the + video button
+const VID={el:document.createElement('video'),ok:false};Object.assign(VID.el,{muted:true,loop:true,playsInline:true,autoplay:true});VID.el.setAttribute('playsinline','');
+VID.el.addEventListener('loadeddata',()=>{VID.ok=true;VID.el.play().catch(()=>{});kick()});
+function useVideo(src){VID.ok=false;VID.el.src=src;VID.el.load()}
+{const q=new URLSearchParams(location.search).get('video');if(q)useVideo(q)}
+document.getElementById('lw-vfile').addEventListener('change',e=>{const f=e.target.files[0];if(f)useVideo(URL.createObjectURL(f))});
+let T3;function getTmp3(w,h){if(!T3||T3.width!==w||T3.height!==h)T3=mk(w,h);return T3}
+let T1,T2;function getTmp(w,h){if(!T1||T1.width!==w||T1.height!==h)T1=mk(w,h);return T1}function getTmp2(w,h){if(!T2||T2.width!==w||T2.height!==h)T2=mk(w,h);return T2}
+const verses=[...document.querySelectorAll('#lw-verse span')],sea=[...document.querySelectorAll('#lw-seasons b')];let vOn=0;
+function setSeason(f,force){if(IDEA===2&&pkFigs.length){const o=Math.round(f)%4;if(o!==pkOn||force){pkFigs.forEach((x,i)=>x.classList.toggle('on',i===o));pkOn=o;if(W<700&&pkFigs[o])pk.scrollTo({left:pkFigs[o].offsetLeft-16,behavior:force?'auto':'smooth'})}}
+const v=Math.min(4,Math.round(f));if(v!==vOn){verses[vOn].classList.remove('on');verses[v].classList.add('on');vOn=v}
+ const s=Math.min(3,Math.floor(f+.5))%4;sea.forEach((b,i)=>b.classList.toggle('on',i===(Math.round(f)%4)))}
+// ---------- loop ----------
+let visible=true,raf=0,last=performance.now();
+function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;
+ prog+=(progT-prog)*(RM?1:Math.min(1,dt*3));sunX+=(sunT-sunX)*Math.min(1,dt*4);gust*=Math.pow(.12,dt);reveal+=(revealT-reveal)*Math.min(1,dt*(revealT?2.6:4));pan+=(panT-pan)*Math.min(1,dt*5);eveA+=(eveT-eveA)*(RM?1:Math.min(1,dt*2));sunX+=IDEA===4?((panT-pan)/W*.6-sunX)*Math.min(1,dt*3):0;
+ if(IDEA===4&&!moved&&px0===null){const G=galGeom(),n=Math.round(panT/G.gap);panT=Math.max(0,Math.min(GAL.length-1,n))*G.gap}
+ const p=params(Math.min(3.999,prog*4));
+ if(!RM){
+  for(const L of falling){L.y+=L.vy*dt;L.x+=Math.sin(L.f)*18*dt-6*dt;L.f+=L.vf*dt;L.r+=L.vr*dt;L.a=Math.min(L.a+dt,.9)}
+  falling=falling.filter(L=>L.y<H*1.05)}
+ draw(now);
+ // hand-off: card shrink at the end of the year
+ const e=Math.max(0,(progRaw-.86)/.14);stage.style.transform=e>0?`scale(${1-e*.1})`:'';stage.style.borderRadius=e>0?`${e*28}px`:'';
+ if(visible&&!RM)raf=requestAnimationFrame(frame)}
+function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+function spawn(n){for(let i=0;i<n;i++)falling.push({x:W*(.4+Math.random()*.5),y:H*(Math.random()*.3),vy:30+Math.random()*40,f:Math.random()*6,vf:1.5+Math.random()*2,r:Math.random()*6,vr:(Math.random()-.5)*2,s:5+Math.random()*4,a:0})}
+let progRaw=0;
+function onScroll(){prog=progT=LW_SEASON/4;kick()}
+let px0=null,moved=false;
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)kick()}).observe(stage);
+addEventListener('resize',()=>{clearTimeout(window.__rz);window.__rz=setTimeout(resize,150)});
+// ideas: 1 garment in the light, 2 season pieces, 3 hidden verse
+const PIECES={lamb:'img/wall/lamb.webp','second-wind':'img/wall/second-wind.webp',table:'img/wall/table.webp','rest-day':'img/wall/rest-day.webp'};garm.img.src=PIECES.lamb;
+const SEASON_PIECES=[['second-wind','Second Wind','₹1,199','spring'],['rest-day','Rest Day','₹1,399','summer'],['table','A table, even here','₹1,499','autumn'],['lost-count','Lost count','₹1,999','winter']];
+// FAITH hoodie is out of stock: show Second Wind in its place
+{const a=[...document.querySelectorAll('.lw-none > a')].find(a=>/FAITH hoodie/.test(a.textContent));if(a){a.querySelector('img').src=PIECES['second-wind'];a.querySelector('img').alt='Second Wind';a.querySelector('.meta').innerHTML='Second Wind<span>₹1,199</span>'}}
+
+const pk=document.getElementById('lw-peek');const shopCards0=[...document.querySelectorAll('.lw-none > a')].map(a=>[a.querySelector('img').src,a.querySelector('.meta').firstChild.textContent,a.querySelector('.meta span').textContent,'']);
+let pkFigs=[],pkOn=-1;
+const shopCards=[['lamb','Left the ninety-nine','₹1,099','left-the-ninety-nine'],['table','A table, even here','₹1,499','a-table-even-here'],['second-wind','Second wind','₹1,199','second-wind'],['rest-day','Rest day','₹1,399','rest-day']].map(([k,n,pr,id])=>[PIECES[k],n,pr,id]);
+function buildPeek(){const list=IDEA===2?SEASON_PIECES.map(([k,n,pr,se])=>[PIECES[k],n,pr,se]):IDEA===6?(isEve()?EVE:MORN).map(([k,n,pr])=>[PIECES[k],n,pr,'']):shopCards;pk.style.gridTemplateColumns=list.length===3&&W>=700?'repeat(3,minmax(0,1fr))':'';
+ pk.innerHTML=list.map(([src,n,pr,id])=>`<a class="lw-piece" href="#product/${id}"><img src="${src}" alt="" width="340" height="270"><span>${n}</span><span>${pr}</span></a>`).join('');pkFigs=[...pk.children];pkOn=-1;setSeason(prog*4,true)}
+// live line
+const live=document.getElementById('lw-live');
+function tick(){const d=new Date();const f=(o)=>new Intl.DateTimeFormat('en-IN',Object.assign({timeZone:'Asia/Kolkata'},o)).format(d);
+ live.textContent=`Bengaluru, ${f({hour:'numeric',minute:'2-digit',hour12:true}).toLowerCase()}`}
+tick();setInterval(tick,20000);
+// statement paints word by word
+const say=document.getElementById('lw-say');say.innerHTML=say.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');const words=[...say.children];
+function paintSay(){const r=say.getBoundingClientRect(),t=Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));const n=Math.round(t*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<n))}
+eveT=eveA=isEve()?1:0;
+function hintText(){document.querySelector('#lw-holdhint').textContent=IDEA===4?'drag to walk the wall':IDEA===5?'tap the note':'hold the wall'}hintText();
+buildPeek();
+const ideasEl=document.getElementById('lw-ideas'),ib=[...ideasEl.querySelectorAll('button')];
+function setIdea(i){return;IDEA=i;hintText();eveT=isEve()?1:0;eveA=eveT;pan=panT=0;pin.classList.remove('open');document.body.dataset.idea=i;ib.forEach(b=>b.classList.toggle('on',+b.dataset.i===i));buildPeek();revealT=0;kick()}
+ib.forEach(b=>b.addEventListener('click',()=>setIdea(+b.dataset.i)));ib.forEach(b=>b.classList.toggle('on',+b.dataset.i===IDEA));
+resize();onScroll();kick();
+window.SZNDWall={fit(){if(stage.clientWidth&&(stage.clientWidth!==W||stage.clientHeight!==H)){resize();onScroll()}else kick()}};
+}
+</script>
 <script src="assets/sznd-polish.js"></script>
 <script>
 document.documentElement.classList.add('js','motion-reveal');
@@ -1931,525 +2193,477 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     addFeedback: 'bar',
     routes: { root: '/', cart: '/cart', cartAdd: '/cart/add', cartChange: '/cart/change', search: '/search', predictiveSearch: '/search/suggest' },
     strings: { addToBag: 'Add to bag', preOrder: 'Made to order', soldOut: 'Sold out', unavailable: 'Unavailable', added: 'In your bag', viewBag: 'View bag', checkout: 'Checkout', error: "Something didn't go through. Try once more.", releaseStory: 'Let go to close' },
-    dayScroll: { from: '#F7F4EE', to: '#EADFCD' },
     secret: ["held, every season. | Ecclesiastes 3:1", "this season won't last forever. | Ecclesiastes 3:1", "there's a time to heal. | Ecclesiastes 3:3", "you'll laugh again. | Ecclesiastes 3:4", "it will be beautiful in time. | Ecclesiastes 3:11", "the seasons always turn. | Genesis 8:22", "winter doesn't stay. | Song of Songs 2:11", "don't give up. the harvest is coming. | Galatians 6:9", "good things grow slowly. | James 5:7", "tears for a night. joy in the morning. | Psalm 30:5", "every morning, a fresh start. | Lamentations 3:22-23", "still faithful to you. | Lamentations 3:23", "it may be slow. it will come. | Habakkuk 2:3", "you're not finished yet. | Philippians 1:6", "what he started in you, he'll finish. | Philippians 1:6", "not ruined. being remade. | Jeremiah 18:4", "made by careful hands. | Isaiah 64:8", "deep roots hold you up. | Colossians 2:7", "rooted in love. | Ephesians 3:17", "even in a dry year, still green. | Jeremiah 17:8", "still growing in grace. | 2 Peter 3:18", "cut back, to grow more. | John 15:2", "stay connected. that's where life is. | John 15:5", "small beginnings matter. | Zechariah 4:10", "a little faith can move a mountain. | Matthew 17:20", "small things grow big. | Matthew 13:31-32", "growing, even when you can't see it. | Mark 4:26-27", "planted. growing. bearing fruit. | Psalm 1:3", "tired? come rest. | Matthew 11:28", "you don't have to carry it alone. | Matthew 11:30", "rest for your soul. | Matthew 11:29", "breathe. be still. | Psalm 46:10", "quiet trust is strength. | Isaiah 30:15", "led to calm water. | Psalm 23:2", "your soul can be restored. | Psalm 23:3", "sleep. you are loved. | Psalm 127:2", "you won't walk alone. rest is coming. | Exodus 33:14", "give him your worries. he cares. | 1 Peter 5:7", "just today. tomorrow can wait. | Matthew 6:34", "if the flowers are cared for, so are you. | Matthew 6:28-30", "the birds are fed. you matter more. | Matthew 6:26", "even the storm can be stilled. | Mark 4:39", "a peace you can't explain. | Philippians 4:7", "was blind. now i see. | John 9:25", "was lost. now found. | Luke 15:24", "hurt, but not broken. | Isaiah 42:3", "pressed, but not crushed. | 2 Corinthians 4:8", "knocked down, but not out. | 2 Corinthians 4:9", "heartbroken? he's close. | Psalm 34:18", "broken hearts get healed. | Psalm 147:3", "something beautiful from the ashes. | Isaiah 61:3", "the lost years can be given back. | Joel 2:25", "the old is gone. start new. | 2 Corinthians 5:17", "everything made new. | Revelation 21:5", "one day, no more tears. | Revelation 21:4", "go in peace. be whole. | Mark 5:34", "get up. you can walk again. | John 5:8", "what felt dead can live again. | Ezekiel 37:5", "out of the pit. on solid ground. | Psalm 40:2", "a new song is coming. | Psalm 40:3", "fragile, and still carrying treasure. | 2 Corinthians 4:7", "the dark didn't win. | John 1:5", "enough light for the next step. | Psalm 119:105", "there's a future for you. | Jeremiah 29:11", "hope holds you steady. | Hebrews 6:19", "wait. your strength will come back. | Isaiah 40:31", "you'll run again. | Isaiah 40:31", "hard seasons grow hope. | Romans 5:3-4", "hope won't let you down. | Romans 5:5", "it's being worked for good. | Romans 8:28", "nothing can pull you from his love. | Romans 8:38-39", "a way through, even here. | Isaiah 43:19", "something new is starting. | Isaiah 43:19", "the desert will bloom. | Isaiah 35:1", "you'll see good days again. | Psalm 27:13", "hold on to hope. | Romans 12:12", "this won't last. what's ahead will. | 2 Corinthians 4:17-18", "grace is enough for you. | 2 Corinthians 12:9", "strength shows up when you're weak. | 2 Corinthians 12:9", "strength for whatever comes. | Philippians 4:13", "kept the faith. | 2 Timothy 4:7", "keep running. it's worth finishing. | Hebrews 12:1", "let go of what's behind. | Philippians 3:13", "be brave. you are not alone. | Joshua 1:9", "joy can be your strength. | Nehemiah 8:10", "the storm came. it still stood. | Matthew 7:25", "deep water won't take you under. | Isaiah 43:2", "through the fire. not burned. | Isaiah 43:2", "the fire refines. it doesn't ruin. | 1 Peter 1:7", "hold on. it's worth it. | James 1:12", "even in the valley, not alone. | Psalm 23:4", "never left. never forgotten. | Hebrews 13:5", "with you, always. | Matthew 28:20", "carried, even into old age. | Isaiah 46:4", "watched over, day and night. | Psalm 121:3-6", "watched over, coming and going. | Psalm 121:8", "safe under his wings. | Psalm 91:4", "a safe place to hide. | Psalm 32:7", "no place too far to be held. | Psalm 139:9-10", "even the dark isn't dark to him. | Psalm 139:12", "goodness is following you. | Psalm 23:6", "your steps are guided. | Psalm 37:23", "trust him. he'll make the path clear. | Proverbs 3:5-6", "you were loved first. | 1 John 4:19", "wonderfully made. | Psalm 139:14", "knit together, on purpose. | Psalm 139:13", "known by name. | Isaiah 43:1", "you are not forgotten. | Isaiah 49:15-16", "every hair counted. you matter. | Luke 12:7", "he'd come looking for you. | Luke 15:4", "come home. he's running to meet you. | Luke 15:20", "love never gives up. | 1 Corinthians 13:7-8", "love that carries everything. | 1 Corinthians 13:7", "worn outside. renewed inside. | 2 Corinthians 4:16", "put on kindness. | Colossians 3:12", "wear strength. smile at tomorrow. | Proverbs 31:25", "mourning, turned to dancing. | Psalm 30:11", "a lighter heart for a heavy one. | Isaiah 61:3", "do it with your whole heart. | Colossians 3:23", "help carry each other's load. | Galatians 6:2", "do good while you can. | Galatians 6:10", "be fair. be kind. walk humble. | Micah 6:8", "stronger together. | Ecclesiastes 4:12", "if you fall, someone lifts you. | Ecclesiastes 4:10", "let your light shine. | Matthew 5:16", "kindness to the overlooked counts. | Matthew 25:40", "a gentle answer calms things. | Proverbs 15:1", "guard your heart. | Proverbs 4:23", "walk by faith. | 2 Corinthians 5:7", "hope for what you can't see yet. | Hebrews 11:1"]
   };
 
-  /* Season 01 launch line-up (5 Dec). Photos are Unitee mockups until the Flow shoot. */
+  /* Season 01 launch line-up. Photos are print mockups (back, front) until real photos of the samples. */
   var P = [
-    {
-    "id": "left-the-ninety-nine",
-    "img": "s01c/01_lamb_offwhite-tee_back",
-    "alt": "s01c/01_lamb_scene3",
-    "imgs": [
-    "s01c/01_lamb_offwhite-tee_back",
-    "s01c/01_lamb_offwhite-tee_front",
-    "s01c/01_lamb_scene3"
-    ],
-    "type": "tees",
-    "color": "off-white",
-    "name": "Left the ninety-nine",
-    "kind": "Boxy tee",
-    "price": 1099,
-    "compare": 1399,
-    "line": "he'd come looking for you.",
-    "story": "A shepherd with a hundred sheep goes back out for the one that wandered off. The back tells it with a lamb standing alone in the grass. The front keeps it short: for one.",
-    "notes": [
-    "the back. the one he went back for.",
-    "left chest: for one."
-    ],
-    "fabric": "Boxy tee, 240 gsm. DTG print, front and back.",
-    "fit": "Boxy, dropped shoulder. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "240 gsm",
-    "boxy fit",
-    "unisex"
-    ],
-    "back": "left the ninety-nine, a lamb in the grass",
-    "front": "for one",
-    "sib": "",
-    "tag": [
-    "",
-    ""
-    ]
-    },
-    {
-    "id": "faith-tee",
-    "img": "s01c/02_faith_offwhite-tee_back",
-    "alt": "s01c/02_faith-tee_scene3",
-    "imgs": [
-    "s01c/02_faith_offwhite-tee_back",
-    "s01c/02_faith_offwhite-tee_front",
-    "s01c/02_faith-tee_scene3"
-    ],
-    "type": "tees",
-    "color": "off-white",
-    "name": "FAITH tee",
-    "kind": "Boxy tee",
-    "price": 1099,
-    "compare": 1399,
-    "line": "hope for what you can't see yet.",
-    "story": "Faith is being sure of what you hope for, before you can see it. One word on the back, drawn loose and bright, with a long arm wrapped around it. The front is just a number: 11 : 1.",
-    "notes": [
-    "the back. one word, held.",
-    "the front: 11 : 1."
-    ],
-    "fabric": "Boxy tee, 240 gsm. DTG print, front and back.",
-    "fit": "Boxy, dropped shoulder. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "240 gsm",
-    "boxy fit",
-    "unisex"
-    ],
-    "back": "FAITH in loose, bright letters, held in one long arm",
-    "front": "11 : 1",
-    "sib": "",
-    "tag": [
-    "",
-    ""
-    ]
-    },
-    {
-    "id": "faith-hoodie",
-    "img": "s01c/03_faith_cream-hoodie_back",
-    "alt": "s01c/03_faith-hoodie_scene3",
-    "imgs": [
-    "s01c/03_faith_cream-hoodie_back",
-    "s01c/03_faith_cream-hoodie_front",
-    "s01c/03_faith-hoodie_scene3"
-    ],
-    "type": "hoodies",
-    "color": "cream",
-    "name": "FAITH hoodie",
-    "kind": "Hoodie",
-    "price": 1999,
-    "compare": 2499,
-    "line": "sure of what you hope for.",
-    "story": "The FAITH back on a cream hoodie, for the cold mornings when believing takes a bit more effort. The front stays quiet: 11 : 1.",
-    "notes": [
-    "the back, under the hood.",
-    "the front: 11 : 1."
-    ],
-    "fabric": "Boxy hoodie. DTG print, front and back.",
-    "fit": "Boxy, dropped shoulder, kangaroo pocket. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "boxy fit",
-    "unisex"
-    ],
-    "back": "FAITH in loose, bright letters, held in one long arm",
-    "front": "11 : 1",
-    "sib": "",
-    "tag": [
-    "",
-    ""
-    ]
-    },
-    {
-    "id": "faith-baby-tee",
-    "img": "s01c/04_faith_white-baby-tee_front",
-    "alt": "s01c/04_faith-baby_scene3",
-    "imgs": [
-    "s01c/04_faith_white-baby-tee_front",
-    "s01c/04_faith-baby_scene3"
-    ],
-    "type": "baby-tees",
-    "color": "white",
-    "name": "FAITH baby tee",
-    "kind": "Baby tee",
-    "price": 899,
-    "compare": 1099,
-    "line": "one word, worn close.",
-    "story": "FAITH, drawn loose and bright and wrapped in one long arm, set on the chest of a fitted white baby tee. Small mark at the back neck.",
-    "notes": [
-    "FAITH, on the chest."
-    ],
-    "fabric": "Baby tee. DTG print on the front, small mark at the back neck.",
-    "fit": "Fitted baby tee.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "fitted",
-    "baby tee"
-    ],
-    "back": "SZND mark at the neck",
-    "front": "FAITH on the chest",
-    "sib": "",
-    "tag": [
-    "",
-    ""
-    ]
-    },
-    {
-    "id": "a-table-even-here",
-    "img": "s01c/05_table_blue-ombre-waffle_back",
-    "alt": "s01c/05_table_scene3",
-    "imgs": [
-    "s01c/05_table_blue-ombre-waffle_back",
-    "s01c/05_table_blue-ombre-waffle_front",
-    "s01c/05_table_scene3"
-    ],
-    "type": "waffle-knits",
-    "color": "blue ombre",
-    "name": "A table, even here",
-    "kind": "Waffle knit",
-    "price": 1499,
-    "compare": 1899,
-    "line": "a seat saved for you, even here.",
-    "story": "Psalm 23 sets the table in the middle of the hard place, not after it. The back paints that table, chairs pulled out and waiting. The front is the invite: come hungry.",
-    "notes": [
-    "the back. chairs pulled out.",
-    "left chest: come hungry."
-    ],
-    "fabric": "Waffle knit. DTG print, front and back.",
-    "fit": "Relaxed, full sleeve. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "waffle knit",
-    "full sleeve",
-    "unisex"
-    ],
-    "back": "a table even here, a long painted table, 23 : 5",
-    "front": "come hungry",
-    "sib": "",
-    "tag": [
-    "",
-    ""
-    ]
-    },
-    {
-    "id": "long-story-short",
-    "img": "s01c/06_long-story-short_black-tee_back",
-    "alt": "s01c/06_lss_scene3",
-    "imgs": [
-    "s01c/06_long-story-short_black-tee_back",
-    "s01c/06_long-story-short_black-tee_front",
-    "s01c/06_lss_scene3"
-    ],
-    "type": "tees",
-    "color": "black",
-    "name": "Long story short",
-    "kind": "Boxy tee",
-    "price": 1099,
-    "compare": 1399,
-    "line": "long story short: grace.",
-    "story": "Everyone has the long version. The years it took, the parts you skip at dinner. This one tells it short. Long Story Short on the back. Grace on the front.",
-    "notes": [
-    "the long version.",
-    "the short version: Grace."
-    ],
-    "fabric": "Boxy tee, 240 gsm. DTG print, front and back.",
-    "fit": "Boxy, dropped shoulder. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "240 gsm",
-    "boxy fit",
-    "unisex"
-    ],
-    "back": "Long Story Short",
-    "front": "Grace",
-    "sib": "",
-    "tag": [
-    "",
-    ""
-    ]
-    },
-    {
-    "id": "dropped-the-ball-black",
-    "img": "s01c/07_dropped-the-ball_black-raglan_back",
-    "alt": "s01c/07_dtb-black_scene3",
-    "imgs": [
-    "s01c/07_dropped-the-ball_black-raglan_back",
-    "s01c/07_dropped-the-ball_black-raglan_front",
-    "s01c/07_dtb-black_scene3"
-    ],
-    "type": "raglans",
-    "color": "black",
-    "name": "Dropped the ball, black",
-    "kind": "Raglan",
-    "price": 1199,
-    "compare": 1499,
-    "line": "still on the team.",
-    "story": "Everyone fumbles. Some of us more than once. You dropped the ball, and you're still on the team. That's grace, in sports terms.",
-    "notes": [
-    "the back. it happens.",
-    "the front: still on the team."
-    ],
-    "fabric": "Raglan. DTG print, front and back.",
-    "fit": "Relaxed, raglan sleeves. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "raglan",
-    "unisex"
-    ],
-    "back": "DROPPED THE BALL",
-    "front": "STILL ON THE TEAM",
-    "sib": "dropped-the-ball-off-white",
-    "tag": [
-    "",
-    ""
-    ]
-    },
-    {
-    "id": "dropped-the-ball-off-white",
-    "img": "s01c/08_dropped-the-ball_offwhite-raglan_back",
-    "alt": "s01c/08_dtb-offwhite_scene3",
-    "imgs": [
-    "s01c/08_dropped-the-ball_offwhite-raglan_back",
-    "s01c/08_dropped-the-ball_offwhite-raglan_front",
-    "s01c/08_dtb-offwhite_scene3"
-    ],
-    "type": "raglans",
-    "color": "off-white",
-    "name": "Dropped the ball, off-white",
-    "kind": "Raglan",
-    "price": 1199,
-    "compare": 1499,
-    "line": "still on the team.",
-    "story": "Everyone fumbles. Some of us more than once. You dropped the ball, and you're still on the team. That's grace, in sports terms.",
-    "notes": [
-    "the back. it happens.",
-    "the front: still on the team."
-    ],
-    "fabric": "Raglan. DTG print, front and back.",
-    "fit": "Relaxed, raglan sleeves. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "raglan",
-    "unisex"
-    ],
-    "back": "DROPPED THE BALL",
-    "front": "STILL ON THE TEAM",
-    "sib": "dropped-the-ball-black",
-    "tag": [
-    "",
-    ""
-    ]
-    },
-    {
-    "id": "second-wind",
-    "img": "s01c/09_second-wind_royal-raglan_back",
-    "alt": "s01c/09_second-wind_scene3",
-    "imgs": [
-    "s01c/09_second-wind_royal-raglan_back",
-    "s01c/09_second-wind_royal-raglan_front",
-    "s01c/09_second-wind_scene3"
-    ],
-    "type": "raglans",
-    "color": "royal blue",
-    "name": "Second wind",
-    "kind": "Raglan",
-    "price": 1199,
-    "compare": 1499,
-    "line": "you'll run again.",
-    "story": "That point where you're sure you're done, and something carries you the rest of the way. Second Wind on the back. Still running on the front. Isaiah 40:31, if you know.",
-    "notes": [
-    "the back. one more lap.",
-    "the front: still running."
-    ],
-    "fabric": "Raglan. DTG print, front and back.",
-    "fit": "Relaxed, contrast raglan sleeves. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "raglan",
-    "unisex"
-    ],
-    "back": "SECOND WIND",
-    "front": "STILL RUNNING",
-    "sib": "",
-    "tag": [
-    "",
-    ""
-    ]
-    },
-    {
-    "id": "underdog",
-    "img": "s01c/10_underdog_maroon-raglan_back",
-    "alt": "s01c/10_underdog_scene3",
-    "imgs": [
-    "s01c/10_underdog_maroon-raglan_back",
-    "s01c/10_underdog_maroon-raglan_front",
-    "s01c/10_underdog_scene3"
-    ],
-    "type": "raglans",
-    "color": "maroon",
-    "name": "Underdog",
-    "kind": "Raglan",
-    "price": 1199,
-    "compare": 1499,
-    "line": "five stones and a sling.",
-    "story": "A shepherd kid with a sling and five smooth stones. Everyone had already picked the winner. UNDERDOG across the back, 5 STONES on the chest.",
-    "notes": [
-    "the back. nobody picked him.",
-    "the front: 5 stones."
-    ],
-    "fabric": "Raglan. DTG print, front and back.",
-    "fit": "Relaxed, contrast raglan sleeves. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "raglan",
-    "unisex"
-    ],
-    "back": "UNDERDOG, arched like a team name",
-    "front": "5 STONES",
-    "sib": "",
-    "tag": [
-    "awaiting your OK",
-    "muted"
-    ]
-    },
-    {
-    "id": "lost-count",
-    "img": "s01c/11_lost-count_black-hoodie_back",
-    "alt": "s01c/11_lost-count_scene3",
-    "imgs": [
-    "s01c/11_lost-count_black-hoodie_back",
-    "s01c/11_lost-count_black-hoodie_front",
-    "s01c/11_lost-count_scene3"
-    ],
-    "type": "hoodies",
-    "color": "black",
-    "name": "Lost count",
-    "kind": "Hoodie",
-    "price": 1999,
-    "compare": 2499,
-    "line": "somewhere past seventy times seven.",
-    "story": "Peter asked how many times he had to forgive. Seven? The answer was seventy times seven, which is a kind way of saying stop counting. The back is a wall of tally marks under TIMES FORGIVEN. The front: LOST COUNT.",
-    "notes": [
-    "the back. one tally still going.",
-    "left chest: lost count."
-    ],
-    "fabric": "Boxy hoodie. DTG print, front and back.",
-    "fit": "Boxy, dropped shoulder, kangaroo pocket. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "boxy fit",
-    "unisex"
-    ],
-    "back": "TIMES FORGIVEN over a wall of tally marks",
-    "front": "LOST COUNT",
-    "sib": "",
-    "tag": [
-    "",
-    ""
-    ]
-    },
-    {
-    "id": "rest-day",
-    "img": "s01c/12_rest-day_black-waffle_back",
-    "alt": "s01c/12_rest-day_scene3",
-    "imgs": [
-    "s01c/12_rest-day_black-waffle_back",
-    "s01c/12_rest-day_black-waffle_front",
-    "s01c/12_rest-day_scene3"
-    ],
-    "type": "waffle-knits",
-    "color": "black",
-    "name": "Rest day",
-    "kind": "Waffle knit",
-    "price": 1399,
-    "compare": 1699,
-    "line": "rest was always part of the week.",
-    "story": "Rest isn't the reward for finishing. It was built into the week from the start. REST DAY across the back, DAY 7 small on the chest. For the days you finally stop.",
-    "notes": [
-    "the back. take it.",
-    "the front: day 7."
-    ],
-    "fabric": "Waffle knit. DTG print, front and back.",
-    "fit": "Relaxed, full sleeve. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "waffle knit",
-    "full sleeve",
-    "unisex"
-    ],
-    "back": "REST DAY",
-    "front": "DAY 7",
-    "sib": "",
-    "tag": [
-    "",
-    ""
-    ]
-    },
-    {
-    "id": "made-for-more-off-white",
-    "img": "s01c/13_made-for-more_offwhite-tee_back",
-    "alt": "s01c/13_made-for-more_offwhite-tee_front",
-    "imgs": [
-    "s01c/13_made-for-more_offwhite-tee_back",
-    "s01c/13_made-for-more_offwhite-tee_front"
-    ],
-    "type": "tees",
-    "color": "off-white",
-    "name": "Made for more, off-white",
-    "kind": "Boxy tee",
-    "price": 1099,
-    "compare": 1399,
-    "line": "nine things that grow slowly.",
-    "story": "Galatians 5 lists what grows in a life over time: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control. All nine run across the back. The front says why: made for more.",
-    "notes": [
-    "the back. all nine.",
-    "left chest: made for more."
-    ],
-    "fabric": "Boxy tee, 240 gsm. DTG print, front and back.",
-    "fit": "Boxy, dropped shoulder. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "240 gsm",
-    "boxy fit",
-    "unisex"
-    ],
-    "back": "the nine fruits of the Spirit, in brown",
-    "front": "made for more",
-    "sib": "made-for-more-black",
-    "tag": [
-    "",
-    ""
-    ]
-    },
-    {
-    "id": "made-for-more-black",
-    "img": "s01c/14_made-for-more_black-tee_back",
-    "alt": "s01c/14_made-for-more_black-tee_front",
-    "imgs": [
-    "s01c/14_made-for-more_black-tee_back",
-    "s01c/14_made-for-more_black-tee_front"
-    ],
-    "type": "tees",
-    "color": "black",
-    "name": "Made for more, black",
-    "kind": "Boxy tee",
-    "price": 1099,
-    "compare": 1399,
-    "line": "nine things that grow slowly.",
-    "story": "Galatians 5 lists what grows in a life over time: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control. All nine run across the back. The front says why: made for more.",
-    "notes": [
-    "the back. all nine.",
-    "left chest: made for more."
-    ],
-    "fabric": "Boxy tee, 240 gsm. DTG print, front and back.",
-    "fit": "Boxy, dropped shoulder. Unisex.",
-    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
-    "chips": [
-    "240 gsm",
-    "boxy fit",
-    "unisex"
-    ],
-    "back": "the nine fruits of the Spirit, in off-white",
-    "front": "made for more",
-    "sib": "made-for-more-off-white",
-    "tag": [
-    "",
-    ""
-    ]
-    }
-    ];
+ {
+  "id": "left-the-ninety-nine",
+  "img": "s01c/01_lamb_offwhite-tee_back",
+  "alt": "s01c/01_lamb_offwhite-tee_front",
+  "imgs": [
+   "s01c/01_lamb_offwhite-tee_back",
+   "s01c/01_lamb_offwhite-tee_front"
+  ],
+  "type": "tees",
+  "color": "off-white",
+  "name": "Left the ninety-nine",
+  "kind": "Boxy tee",
+  "price": 1099,
+  "compare": 0,
+  "line": "he'd come looking for you.",
+  "story": "A shepherd with a hundred sheep goes back out for the one that wandered off. The back tells it with a lamb standing alone in the grass. The front keeps it short: for one.",
+  "notes": [
+   "the back. the one he went back for.",
+   "left chest: for one."
+  ],
+  "fabric": "Boxy tee, 240 gsm. DTG print, front and back.",
+  "fit": "Boxy, dropped shoulder. Unisex.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "240 gsm",
+   "boxy fit",
+   "unisex"
+  ],
+  "back": "left the ninety-nine, a lamb in the grass",
+  "front": "for one",
+  "sib": "",
+  "tag": [
+   "",
+   ""
+  ]
+ },
+ {
+  "id": "a-table-even-here",
+  "img": "s01c/05_table_blue-ombre-waffle_back",
+  "alt": "s01c/05_table_blue-ombre-waffle_front",
+  "imgs": [
+   "s01c/05_table_blue-ombre-waffle_back",
+   "s01c/05_table_blue-ombre-waffle_front"
+  ],
+  "type": "waffle-knits",
+  "color": "blue ombre",
+  "name": "A table, even here",
+  "kind": "Waffle knit",
+  "price": 1499,
+  "compare": 0,
+  "line": "a seat saved for you, even here.",
+  "story": "Psalm 23 sets the table in the middle of the hard place, not after it. The back paints that table, chairs pulled out and waiting. The front is the invite: come hungry.",
+  "notes": [
+   "the back. chairs pulled out.",
+   "left chest: come hungry."
+  ],
+  "fabric": "Waffle knit. DTG print, front and back.",
+  "fit": "Relaxed, full sleeve. Unisex.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "waffle knit",
+   "full sleeve",
+   "unisex"
+  ],
+  "back": "a table even here, a long painted table, 23 : 5",
+  "front": "come hungry",
+  "sib": "",
+  "tag": [
+   "",
+   ""
+  ]
+ },
+ {
+  "id": "second-wind",
+  "img": "s01c/09_second-wind_royal-raglan_back",
+  "alt": "s01c/09_second-wind_royal-raglan_front",
+  "imgs": [
+   "s01c/09_second-wind_royal-raglan_back",
+   "s01c/09_second-wind_royal-raglan_front"
+  ],
+  "type": "raglans",
+  "color": "royal blue",
+  "name": "Second wind",
+  "kind": "Raglan",
+  "price": 1199,
+  "compare": 0,
+  "line": "you'll run again.",
+  "story": "That point where you're sure you're done, and something carries you the rest of the way. Second Wind on the back. Still running on the front. Isaiah 40:31, if you know.",
+  "notes": [
+   "the back. one more lap.",
+   "the front: still running."
+  ],
+  "fabric": "Raglan. DTG print, front and back.",
+  "fit": "Relaxed, contrast raglan sleeves. Unisex.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "raglan",
+   "unisex"
+  ],
+  "back": "SECOND WIND",
+  "front": "STILL RUNNING",
+  "sib": "",
+  "tag": [
+   "",
+   ""
+  ]
+ },
+ {
+  "id": "rest-day",
+  "img": "s01c/12_rest-day_black-waffle_back",
+  "alt": "s01c/12_rest-day_black-waffle_front",
+  "imgs": [
+   "s01c/12_rest-day_black-waffle_back",
+   "s01c/12_rest-day_black-waffle_front"
+  ],
+  "type": "waffle-knits",
+  "color": "black",
+  "name": "Rest day",
+  "kind": "Waffle knit",
+  "price": 1399,
+  "compare": 0,
+  "line": "rest was always part of the week.",
+  "story": "Rest isn't the reward for finishing. It was built into the week from the start. REST DAY across the back, DAY 7 small on the chest. For the days you finally stop.",
+  "notes": [
+   "the back. take it.",
+   "the front: day 7."
+  ],
+  "fabric": "Waffle knit. DTG print, front and back.",
+  "fit": "Relaxed, full sleeve. Unisex.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "waffle knit",
+   "full sleeve",
+   "unisex"
+  ],
+  "back": "REST DAY",
+  "front": "DAY 7",
+  "sib": "",
+  "tag": [
+   "",
+   ""
+  ]
+ },
+ {
+  "id": "long-story-short",
+  "img": "s01c/06_long-story-short_black-tee_back",
+  "alt": "s01c/06_long-story-short_black-tee_front",
+  "imgs": [
+   "s01c/06_long-story-short_black-tee_back",
+   "s01c/06_long-story-short_black-tee_front"
+  ],
+  "type": "tees",
+  "color": "black",
+  "name": "Long story short",
+  "kind": "Boxy tee",
+  "price": 1099,
+  "compare": 0,
+  "line": "long story short: grace.",
+  "story": "Everyone has the long version. The years it took, the parts you skip at dinner. This one tells it short. Long Story Short on the back. Grace on the front.",
+  "notes": [
+   "the long version.",
+   "the short version: Grace."
+  ],
+  "fabric": "Boxy tee, 240 gsm. DTG print, front and back.",
+  "fit": "Boxy, dropped shoulder. Unisex.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "240 gsm",
+   "boxy fit",
+   "unisex"
+  ],
+  "back": "Long Story Short",
+  "front": "Grace",
+  "sib": "",
+  "tag": [
+   "",
+   ""
+  ]
+ },
+ {
+  "id": "faith-baby-tee",
+  "img": "s01c/04_faith_white-baby-tee_front",
+  "alt": "s01c/04_faith_white-baby-tee_front",
+  "imgs": [
+   "s01c/04_faith_white-baby-tee_front"
+  ],
+  "type": "baby-tees",
+  "color": "white",
+  "name": "FAITH baby tee",
+  "kind": "Baby tee",
+  "price": 899,
+  "compare": 0,
+  "line": "one word, worn close.",
+  "story": "FAITH, drawn loose and bright and wrapped in one long arm, set on the chest of a fitted white baby tee. Small mark at the back neck.",
+  "notes": [
+   "FAITH, on the chest."
+  ],
+  "fabric": "Baby tee. DTG print on the front, small mark at the back neck.",
+  "fit": "Fitted baby tee.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "fitted",
+   "baby tee"
+  ],
+  "back": "SZND mark at the neck",
+  "front": "FAITH on the chest",
+  "sib": "",
+  "tag": [
+   "",
+   ""
+  ]
+ },
+ {
+  "id": "dropped-the-ball-black",
+  "img": "s01c/07_dropped-the-ball_black-raglan_back",
+  "alt": "s01c/07_dropped-the-ball_black-raglan_front",
+  "imgs": [
+   "s01c/07_dropped-the-ball_black-raglan_back",
+   "s01c/07_dropped-the-ball_black-raglan_front"
+  ],
+  "type": "raglans",
+  "color": "black",
+  "name": "Dropped the ball, black",
+  "kind": "Raglan",
+  "price": 1199,
+  "compare": 0,
+  "line": "still on the team.",
+  "story": "Everyone fumbles. Some of us more than once. You dropped the ball, and you're still on the team. That's grace, in sports terms.",
+  "notes": [
+   "the back. it happens.",
+   "the front: still on the team."
+  ],
+  "fabric": "Raglan. DTG print, front and back.",
+  "fit": "Relaxed, raglan sleeves. Unisex.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "raglan",
+   "unisex"
+  ],
+  "back": "DROPPED THE BALL",
+  "front": "STILL ON THE TEAM",
+  "sib": "dropped-the-ball-off-white",
+  "tag": [
+   "",
+   ""
+  ]
+ },
+ {
+  "id": "lost-count",
+  "img": "s01c/11_lost-count_black-hoodie_back",
+  "alt": "s01c/11_lost-count_black-hoodie_front",
+  "imgs": [
+   "s01c/11_lost-count_black-hoodie_back",
+   "s01c/11_lost-count_black-hoodie_front"
+  ],
+  "type": "hoodies",
+  "color": "black",
+  "name": "Lost count",
+  "kind": "Hoodie",
+  "price": 1999,
+  "compare": 0,
+  "line": "somewhere past seventy times seven.",
+  "story": "Peter asked how many times he had to forgive. Seven? The answer was seventy times seven, which is a kind way of saying stop counting. The back is a wall of tally marks under TIMES FORGIVEN. The front: LOST COUNT.",
+  "notes": [
+   "the back. one tally still going.",
+   "left chest: lost count."
+  ],
+  "fabric": "Boxy hoodie. DTG print, front and back.",
+  "fit": "Boxy, dropped shoulder, kangaroo pocket. Unisex.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "boxy fit",
+   "unisex"
+  ],
+  "back": "TIMES FORGIVEN over a wall of tally marks",
+  "front": "LOST COUNT",
+  "sib": "",
+  "tag": [
+   "",
+   ""
+  ]
+ },
+ {
+  "id": "faith-tee",
+  "img": "s01c/02_faith_offwhite-tee_back",
+  "alt": "s01c/02_faith_offwhite-tee_front",
+  "imgs": [
+   "s01c/02_faith_offwhite-tee_back",
+   "s01c/02_faith_offwhite-tee_front"
+  ],
+  "type": "tees",
+  "color": "off-white",
+  "name": "FAITH tee",
+  "kind": "Boxy tee",
+  "price": 1099,
+  "compare": 0,
+  "line": "hope for what you can't see yet.",
+  "story": "Faith is being sure of what you hope for, before you can see it. One word on the back, drawn loose and bright, with a long arm wrapped around it. The front is just a number: 11 : 1.",
+  "notes": [
+   "the back. one word, held.",
+   "the front: 11 : 1."
+  ],
+  "fabric": "Boxy tee, 240 gsm. DTG print, front and back.",
+  "fit": "Boxy, dropped shoulder. Unisex.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "240 gsm",
+   "boxy fit",
+   "unisex"
+  ],
+  "back": "FAITH in loose, bright letters, held in one long arm",
+  "front": "11 : 1",
+  "sib": "",
+  "tag": [
+   "",
+   ""
+  ]
+ },
+ {
+  "id": "faith-hoodie",
+  "img": "s01c/03_faith_cream-hoodie_back",
+  "alt": "s01c/03_faith_cream-hoodie_front",
+  "imgs": [
+   "s01c/03_faith_cream-hoodie_back",
+   "s01c/03_faith_cream-hoodie_front"
+  ],
+  "type": "hoodies",
+  "color": "cream",
+  "name": "FAITH hoodie",
+  "kind": "Hoodie",
+  "price": 1999,
+  "compare": 0,
+  "line": "sure of what you hope for.",
+  "story": "The FAITH back on a cream hoodie, for the cold mornings when believing takes a bit more effort. The front stays quiet: 11 : 1.",
+  "notes": [
+   "the back, under the hood.",
+   "the front: 11 : 1."
+  ],
+  "fabric": "Boxy hoodie. DTG print, front and back.",
+  "fit": "Boxy, dropped shoulder, kangaroo pocket. Unisex.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "boxy fit",
+   "unisex"
+  ],
+  "back": "FAITH in loose, bright letters, held in one long arm",
+  "front": "11 : 1",
+  "sib": "",
+  "tag": [
+   "",
+   ""
+  ]
+ },
+ {
+  "id": "dropped-the-ball-off-white",
+  "img": "s01c/08_dropped-the-ball_offwhite-raglan_back",
+  "alt": "s01c/08_dropped-the-ball_offwhite-raglan_front",
+  "imgs": [
+   "s01c/08_dropped-the-ball_offwhite-raglan_back",
+   "s01c/08_dropped-the-ball_offwhite-raglan_front"
+  ],
+  "type": "raglans",
+  "color": "off-white",
+  "name": "Dropped the ball, off-white",
+  "kind": "Raglan",
+  "price": 1199,
+  "compare": 0,
+  "line": "still on the team.",
+  "story": "Everyone fumbles. Some of us more than once. You dropped the ball, and you're still on the team. That's grace, in sports terms.",
+  "notes": [
+   "the back. it happens.",
+   "the front: still on the team."
+  ],
+  "fabric": "Raglan. DTG print, front and back.",
+  "fit": "Relaxed, raglan sleeves. Unisex.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "raglan",
+   "unisex"
+  ],
+  "back": "DROPPED THE BALL",
+  "front": "STILL ON THE TEAM",
+  "sib": "dropped-the-ball-black",
+  "tag": [
+   "",
+   ""
+  ]
+ },
+ {
+  "id": "made-for-more-off-white",
+  "img": "s01c/13_made-for-more_offwhite-tee_back",
+  "alt": "s01c/13_made-for-more_offwhite-tee_front",
+  "imgs": [
+   "s01c/13_made-for-more_offwhite-tee_back",
+   "s01c/13_made-for-more_offwhite-tee_front"
+  ],
+  "type": "tees",
+  "color": "off-white",
+  "name": "Made for more, off-white",
+  "kind": "Boxy tee",
+  "price": 1099,
+  "compare": 0,
+  "line": "nine things that grow slowly.",
+  "story": "Galatians 5 lists what grows in a life over time: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control. All nine run across the back. The front says why: made for more.",
+  "notes": [
+   "the back. all nine.",
+   "left chest: made for more."
+  ],
+  "fabric": "Boxy tee, 240 gsm. DTG print, front and back.",
+  "fit": "Boxy, dropped shoulder. Unisex.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "240 gsm",
+   "boxy fit",
+   "unisex"
+  ],
+  "back": "the nine fruits of the Spirit, in brown",
+  "front": "made for more",
+  "sib": "made-for-more-black",
+  "tag": [
+   "",
+   ""
+  ]
+ },
+ {
+  "id": "made-for-more-black",
+  "img": "s01c/14_made-for-more_black-tee_back",
+  "alt": "s01c/14_made-for-more_black-tee_front",
+  "imgs": [
+   "s01c/14_made-for-more_black-tee_back",
+   "s01c/14_made-for-more_black-tee_front"
+  ],
+  "type": "tees",
+  "color": "black",
+  "name": "Made for more, black",
+  "kind": "Boxy tee",
+  "price": 1099,
+  "compare": 0,
+  "line": "nine things that grow slowly.",
+  "story": "Galatians 5 lists what grows in a life over time: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control. All nine run across the back. The front says why: made for more.",
+  "notes": [
+   "the back. all nine.",
+   "left chest: made for more."
+  ],
+  "fabric": "Boxy tee, 240 gsm. DTG print, front and back.",
+  "fit": "Boxy, dropped shoulder. Unisex.",
+  "care": "Wash cold, inside out. Dry in shade. Don't iron on the print.",
+  "chips": [
+   "240 gsm",
+   "boxy fit",
+   "unisex"
+  ],
+  "back": "the nine fruits of the Spirit, in off-white",
+  "front": "made for more",
+  "sib": "made-for-more-off-white",
+  "tag": [
+   "",
+   ""
+  ]
+ }
+];
   var byId = {};
   var nm = function (p) { return p.name.indexOf(p.color) > -1 ? p.name : p.name + ', ' + p.color; };
   P.forEach(function (p) { byId[p.id] = p; });
   var SIZES = ['S', 'M', 'L', 'XL'];
-  var money = function (n) { return '₹' + n.toLocaleString('en-IN') + '.00'; };
+  var money = function (n) { return '₹' + n.toLocaleString('en-IN'); };
   var frame = function (p, cls, cap) {
     var alt = cls && cls.indexOf('--alt') > -1;
     return '<img class="pv-img ' + (cls || '') + '" src="img/' + (alt ? p.alt : p.img) + '.webp" srcset="img/' + (alt ? p.alt : p.img) + '-600.webp 600w, img/' + (alt ? p.alt : p.img) + '.webp 900w" sizes="(min-width: 990px) 26vw, (min-width: 750px) 34vw, 50vw" width="900" height="1200" alt="" loading="lazy" decoding="async">';
@@ -2467,18 +2681,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     return '<article class="card" data-reveal data-type="' + p.type + '" data-color="' + p.color + '" data-price="' + p.price + '">' +
       '<div class="card__media"><a href="#product/' + p.id + '" class="card__link" aria-label="' + p.name + '" tabindex="-1">' +
       frame(p, 'card__img', 'model shot') + frame(p, 'card__img card__img--alt') + '</a>' + quick + '</div>' +
-      '<div class="card__info"><span class="tags"><span class="tag' + (p.tag[1] ? ' tag--' + p.tag[1] : '') + '">' + p.tag[0] + '</span></span>' +
+      '<div class="card__info">' +
       '<div class="card__row">' + (typeof n === 'number' ? '<span class="card__num">' + ('0' + (n + 1)).slice(-2) + '</span>' : '') + '<h3 class="card__title"><a href="#product/' + p.id + '">' + p.name + '</a></h3><div class="price"><span class="price__current">' + money(p.price) + '</span>' + (p.compare ? '<s class="price__compare">' + money(p.compare) + '</s>' : '') + '</div></div><p class="card__line">' + p.kind.toLowerCase() + (p.name.indexOf(p.color) > -1 ? '' : ', ' + p.color) + '. ' + p.line + '</p>' + (p.sold ? '<span class="card__buy card__buy--off">Gone for this season</span>' : '<button type="button" class="card__buy" data-quick-toggle aria-expanded="false" data-added="Added"><span class="card__buy-a">' + 'Add to bag' + '</span><span class="card__buy-b" aria-hidden="true">Pick your size</span></button>') + '</div></article>';
   }
 
-  document.querySelectorAll('[data-cards]').forEach(function (el) { el.innerHTML = P.map(function (p, i) { return card(p, i); }).join(''); });
-  var idx = document.querySelector('[data-pv-index]');
-  if (idx) {
-    idx.innerHTML = P.map(function (p, i) {
-      return '<li style="--i: ' + i + '"><a class="index__link" href="#product/' + p.id + '" data-index-item="' + i + '"><span class="index__num">' + ('0' + (i + 1)).slice(-2) + '</span><span class="index__name">' + nm(p) + '</span><span class="index__price">' + money(p.price) + '</span></a></li>';
-    }).join('');
-    document.querySelector('[data-pv-index-media]').innerHTML = P.map(function (p, i) { return '<img class="index__img" src="img/' + p.img + '.webp" alt="" loading="lazy" data-index-media="' + i + '">'; }).join('');
-  }
+  document.querySelectorAll('[data-cards]').forEach(function (el) { var lim = +el.getAttribute('data-limit') || P.length; el.innerHTML = P.slice(0, lim).map(function (p, i) { return card(p, i); }).join(''); });
   document.querySelectorAll('[data-rail-cards]').forEach(function (el) {
     el.innerHTML = P.filter(function (p) { return p.id !== 'dropped-the-ball-off-white'; }).map(function (p) { return '<li class="rail__slide">' + card(p) + '</li>'; }).join('');
   });
@@ -2506,7 +2713,7 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
           '<div class="mini-line__end"><span class="price">' + money(p.price * l.qty) + '</span><button type="button" class="mini-line__remove" data-cart-qty="0">Remove</button></div></li>';
       }).join('');
       body = '<div class="drawer__body"><ul class="mini-lines">' + lines + '</ul>' +
-        (pre ? '<div class="preorder-note"><p><strong>Made to order.</strong> Ships in 1–2 weeks.</p></div>' : '') + '<p class="trust-line">Returns and exchanges: [TBD]</p></div>' +
+        (pre ? '<div class="preorder-note"><p><strong>Made to order.</strong> Ships in 1–2 weeks.</p></div>' : '') + '</div>' +
         '<div class="drawer__foot"><form class="cart-drawer__form" data-pv-checkout><details class="cart-drawer__note"><summary>Add a note</summary><label class="visually-hidden" for="CartDrawerNote">Note</label><textarea id="CartDrawerNote" rows="2"></textarea></details>' +
         '<div class="cart-summary__total"><span>Subtotal</span><strong>' + money(total) + '</strong></div><p class="muted small">Shipping and taxes are calculated at checkout.</p>' +
         '<button type="submit" class="btn btn--block">Checkout</button><a class="text-link cart-drawer__view" href="#bag">View bag</a></form></div>';
@@ -2573,7 +2780,7 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     view.querySelectorAll('[data-pill]').forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('data-pill') === slug); });
   }
   var POLICIES = {
-    shipping: ['Shipping', '<h2>Where we ship</h2><p>Across India. International shipping comes later.</p><h2>Made to order</h2><p>Every piece is made after you order and ships within 1–2 weeks.</p><h2>Rates and partner</h2><p>[TBD]</p><h2>Returns and exchanges</h2><p>[TBD]</p>'],
+    shipping: ['Shipping', '<h2>Where we ship</h2><p>Across India. International shipping comes later.</p><h2>Made to order</h2><p>Every piece is made after you order and ships within 1–2 weeks.</p>'],
     privacy: ['Privacy', '<p>Your privacy policy goes here. Shopify can write a first draft in Settings, Policies, and this page styles it automatically.</p>'],
     terms: ['Terms', '<p>Your terms of service go here. Shopify can write a first draft in Settings, Policies, and this page styles it automatically.</p>']
   };
@@ -2592,7 +2799,7 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
         '<div class="cart-line__info"><a class="cart-line__title" href="#product/' + p.id + '">' + p.name + '</a><p class="muted">' + p.color + ' / ' + l.size + '</p></div>' +
         '<div class="cart-line__qty"><input class="qty__input" type="number" value="' + l.qty + '" min="0" aria-label="Quantity" readonly></div>' +
         '<div class="cart-line__price">' + money(p.price * l.qty) + '</div></li>';
-    }).join('') + '</ul><div class="preorder-note"><p><strong>Made to order.</strong> Ships in 1–2 weeks.</p></div><p class="trust-line">Returns and exchanges: [TBD]</p><form class="cart-summary" data-pv-checkout><div class="cart-summary__total"><span>Subtotal</span><strong>' + money(total) + '</strong></div><p class="muted small">Shipping and taxes are calculated at checkout.</p><button type="submit" class="btn btn--block">Checkout</button></form>';
+    }).join('') + '</ul><div class="preorder-note"><p><strong>Made to order.</strong> Ships in 1–2 weeks.</p></div><form class="cart-summary" data-pv-checkout><div class="cart-summary__total"><span>Subtotal</span><strong>' + money(total) + '</strong></div><p class="muted small">Shipping and taxes are calculated at checkout.</p><button type="submit" class="btn btn--block">Checkout</button></form>';
   }
   function runSearch(q) {
     var input = document.getElementById('pv-search');
@@ -2619,13 +2826,14 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     var last = p.kind.toLowerCase().split(' ').pop();
     q('.product__title').innerHTML = esc(p.name) + (p.name.toLowerCase().indexOf(last) > -1 ? '' : ' <em>' + esc(p.kind.toLowerCase()) + '</em>');
     q('[data-price]').textContent = money(p.price);
-    var cmp = q('[data-compare]'); cmp.textContent = money(p.compare); cmp.hidden = !p.compare;
+    var cmp = q('[data-compare]'); cmp.textContent = ''; cmp.hidden = true;
     q('[data-price-wrap]').classList.toggle('price--sale', !!p.compare);
     q('.product__badges').innerHTML = p.tag[0] ? '<span class="tags"><span class="tag tag--muted">' + p.tag[0] + '</span></span>' : '';
     q('.chips').innerHTML = p.chips.map(function (c) { return '<li class="chip">' + esc(c) + '</li>'; }).join('');
     /* colours: siblings are separate products, the theme's custom.colors way */
     var sib = p.sib && byId[p.sib];
     var colors = q('.colors');
+    colors.hidden = !sib;
     colors.querySelector('.option__label .muted').textContent = p.color;
     colors.querySelector('.colors__list').innerHTML = '<li><span class="colors__item is-current" aria-current="true" style="position:relative"><img class="pv-img" src="img/' + p.img + '.webp" alt="" decoding="async"></span></li>' +
       (sib ? '<li><a class="colors__item" href="#product/' + sib.id + '" title="' + sib.color + '" style="position:relative"><img class="pv-img" src="img/' + sib.img + '.webp" alt="" loading="lazy"></a></li>' : '');
@@ -2638,11 +2846,10 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     });
     v.querySelectorAll('.lightbox__item').forEach(function (it, k) { it.hidden = k >= imgs.length; if (k < imgs.length) it.querySelector('img').src = 'img/' + imgs[k] + '.webp'; });
     var prog = q('[data-gallery-progress]'); if (prog) prog.style.setProperty('--n', imgs.length);
+    q('[data-gallery]').setAttribute('data-n', imgs.length);
     var gal = q('[data-gallery]'); if (gal) gal.scrollLeft = 0;
     /* story */
-    q('.story-hold__img').src = 'img/' + p.img + '.webp';
-    q('.story-hold__body').textContent = p.story;
-    q('.product__story').innerHTML = '<p>' + esc(p.story) + '</p><p class="muted small">Back: ' + esc(p.back) + '. Front: ' + esc(p.front) + '.</p>';
+    q('.product__story').innerHTML = '<p>' + esc(p.story) + '</p>';
     var acc = v.querySelectorAll('.accordion .rte');
     [p.fabric, p.fit, p.care].forEach(function (t, k) { if (acc[k]) acc[k].innerHTML = '<p>' + esc(t) + '</p>'; });
     /* sizes: Unitee runs S to XL */
@@ -2650,14 +2857,14 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     var xin = q('#o-0-4'); if (xin) xin.hidden = true;
     q('input[name="pv_product"]').value = p.id;
     /* wear it with: a layer for a tee, a tee for a layer */
-    var pairId = { tees: 'rest-day', 'baby-tees': 'faith-hoodie', raglans: 'long-story-short', hoodies: 'made-for-more-off-white', 'waffle-knits': 'faith-tee' }[p.type];
+    var pairId = { tees: 'rest-day', 'baby-tees': 'a-table-even-here', raglans: 'long-story-short', hoodies: 'made-for-more-off-white', 'waffle-knits': 'left-the-ninety-nine' }[p.type];
     var pr = byId[pairId] || P[0];
     var pair = q('.pair');
     pair.querySelector('.pair__img').href = '#product/' + pr.id;
     pair.querySelector('.pair__img img').src = 'img/' + pr.img + '.webp';
     pair.querySelector('.pair__info .card__title').href = '#product/' + pr.id;
     pair.querySelector('.pair__info .card__title').textContent = nm(pr);
-    pair.querySelector('.pair__info .price').innerHTML = '<span class="price__current">' + money(pr.price) + '</span><s class="price__compare">' + money(pr.compare) + '</s>';
+    pair.querySelector('.pair__info .price').innerHTML = '<span class="price__current">' + money(pr.price) + '</span>';
     pair.querySelector('input[name="pv_product"]').value = pr.id;
     var sh = q('[data-share]'); if (sh) { sh.setAttribute('data-url', 'https://sznd.example/products/' + p.id); sh.setAttribute('data-title', p.name); }
     var sb = q('.sticky-buy');
@@ -2671,7 +2878,7 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     var keep = function () {
       if (!cur) return;
       [v.querySelector('[data-price]'), v.querySelector('[data-sticky-price]')].forEach(function (el) { if (el && el.textContent !== money(cur.price)) el.textContent = money(cur.price); });
-      var c = v.querySelector('[data-compare]'); if (c && (c.hidden || c.textContent !== money(cur.compare))) { c.textContent = money(cur.compare); c.hidden = false; }
+      var c = v.querySelector('[data-compare]'); if (c && !c.hidden) c.hidden = true;
     };
     new MutationObserver(keep).observe(v.querySelector('.product__info'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
   })();
@@ -2697,7 +2904,7 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     if (scrim) scrim.hidden = true;
     document.body.classList.remove('has-overlay');
     window.scrollTo(0, 0);
-    setTimeout(function () { window.dispatchEvent(new Event('scroll')); window.dispatchEvent(new Event('resize')); }, 30);
+    setTimeout(function () { window.dispatchEvent(new Event('scroll')); window.dispatchEvent(new Event('resize')); if (name === 'home' && window.SZNDWall) window.SZNDWall.fit(); }, 30);
   }
   /* Page to page: cross-fade, and the card photo carries over to the product page. */
   function go() {
@@ -3373,7 +3580,7 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
 
   /* ---------- Hero: the photo drifts slower than the page ---------- */
   var driftHero = document.querySelector('.hero--first');
-  if (driftHero && !reduceMotion) {
+  if (driftHero && driftHero.querySelector('.hero__media') && !reduceMotion) {
     var driftMedia = driftHero.querySelector('.hero__media');
     var driftContent = driftHero.querySelector('.hero__content');
     var driftFrame = null;
@@ -3979,12 +4186,6 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     <span class="pv-look__label">look</span>
     <button type="button" data-pv-look="current">Current</button>
     <button type="button" data-pv-look="brown">New brown</button>
-  </div>
-  <div class="pv-look__row">
-    <span class="pv-look__label">photos</span>
-    <button type="button" data-pv-photos="on">On</button>
-    <button type="button" data-pv-photos="off">None yet</button>
-    <button type="button" class="pv-look__replay" data-pv-replay title="Play the opening screen again">Replay opening</button>
   </div>
 </div>
 <style>
