@@ -48,6 +48,17 @@ rep("return{gw,gh,cx:ph?W*.56:W*.665,top:ph?H*.17:H*.27}}", "return{gw:ph?Math.m
 rep("resize();onScroll();kick();", "resize();onScroll();kick();\nwindow.SZNDWall={fit(){if(stage.clientWidth&&(stage.clientWidth!==W||stage.clientHeight!==H)){resize();onScroll()}else kick()}};")
 rep("function resize(){\n", "function resize(){if(!stage.clientWidth||!stage.clientHeight)return;\n")
 rep("function draw(now){\n", "function draw(now){if(!W||!H||!plaster)return;\n")
+# ---- no drawn folds on the tee (they read as a pale V and a tab), hanger hook rests on the nail ----
+rep("const mkL=(col,lw,off,al)=>{const c=mk(w,h)", "const mkL=(col,lw,off,al)=>{al=0;const c=mk(w,h)")
+HOOK = "const hr=gw*.03,hcy=ny+hr-(3.2+Math.max(1.4,gw*.008)/2);"
+def hookpath(dx, dy):
+    X = lambda e: "(%s%s)*D" % (e, ("%+d" % dx) if dx else "")
+    Y = lambda e: "(%s%s)*D" % (e, ("%+d" % dy) if dy else "")
+    return ("x.beginPath();x.moveTo(%s,%s);x.lineTo(%s,%s);x.quadraticCurveTo(%s,%s,%s,%s);x.arc(%s,%s,hr*D,Math.PI,Math.PI*2.2);x.stroke();"
+            % (X("nx"), Y("hy"), X("nx"), Y("hcy+hr*2.4"), X("nx-hr"), Y("hcy+hr*1.6"), X("nx-hr"), Y("hcy"), X("nx"), Y("hcy")))
+rep("x.beginPath();x.moveTo((nx-4)*D,(hy+5)*D);x.lineTo((nx-4)*D,(ny+gw*.05+5)*D);x.arc((nx-4+gw*.022)*D,(ny+gw*.05+5)*D,gw*.022*D,Math.PI,Math.PI*1.9);x.stroke();", hookpath(-4, 5))
+rep("const nx=cx,ny=top-gw*.16,hy=top+gw*.03;", "const nx=cx,ny=top-gw*.16,hy=top+gw*.03;" + HOOK)
+rep("x.beginPath();x.moveTo(nx*D,(hy)*D);x.lineTo(nx*D,(ny+gw*.05)*D);x.arc((nx+gw*.022)*D,(ny+gw*.05)*D,gw*.022*D,Math.PI,Math.PI*1.9);x.stroke();", hookpath(0, 0))
 body = body.replace("{\nconst RM=", "{\nconst LW_SEASON=__SEASON__;\nconst RM=", 1)
 JS = body
 

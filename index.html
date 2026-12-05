@@ -1514,18 +1514,29 @@ html:has(.view[data-view="home"]:not([hidden])) .site-header--overlay:not(.is-so
 .announcement__item:first-child:not(.is-active) { display: none; }
 .offer-open { background: none; border: 0; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
 .offer-open span { border-bottom: 1px solid rgba(255,255,255,.45); padding-bottom: 1px; }
-.offer { background: #1E1A17; color: var(--on-brown, #F7F4EE); border-top: 1px solid rgba(255,255,255,.12); }
+.offer { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; }
 .offer[hidden] { display: none; }
-.offer__inner { position: relative; max-width: 560px; margin: 0 auto; padding: 18px 48px 20px; text-align: center; }
-.offer__line { margin: 0 0 10px; font-size: 15px; }
-.offer__form { display: flex; gap: 12px; align-items: flex-end; }
-.offer__form input[type="email"] { flex: 1; color: inherit; border-bottom-color: rgba(255,255,255,.5); padding: 9px 0; font-size: 16px; }
-.offer__form input::placeholder { color: rgba(255,255,255,.5); }
-.offer__btn { background: none; border: 1px solid rgba(255,255,255,.6); color: inherit; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; min-height: 40px; padding: 0 20px; cursor: pointer; }
-.offer__note { margin: 10px 0 0; font-size: 12px; opacity: .65; }
-.offer__close { position: absolute; top: 6px; right: 8px; width: 40px; height: 40px; background: none; border: 0; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; opacity: .7; }
-.offer.is-done .offer__form { display: none; }
-@media (prefers-reduced-motion: no-preference) { .offer:not([hidden]) .offer__inner { animation: fadeUp .45s var(--ease); } }
+.offer__scrim { position: absolute; inset: 0; background: rgba(40,28,20,.28); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.offer__card { position: relative; width: min(420px, 100%); background: #F7F4EE; color: #3b2618; padding: 40px 36px 26px; text-align: center; box-shadow: 0 24px 60px rgba(40,28,20,.22); }
+.offer__card:focus { outline: none; }
+.offer__label { margin: 0 0 14px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #6E4535; }
+.offer__title { margin: 0 0 12px; font-family: var(--font-serif); font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: -.01em; }
+.offer__title em { font-style: italic; }
+.offer__line { margin: 0 auto 22px; max-width: 30ch; font-size: 15px; line-height: 1.5; }
+.offer__form { display: grid; gap: 14px; }
+.offer__form input[type="email"] { text-align: center; font-size: 16px; padding: 10px 0; border-bottom-color: rgba(59,38,24,.45); }
+.offer__btn { background: #6E4535; color: #F7F4EE; border: 0; min-height: 48px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+.offer__note { margin: 14px 0 0; font-size: 12px; opacity: .7; }
+.offer__skip { margin-top: 14px; background: none; border: 0; padding: 6px 10px; font-size: 12px; color: inherit; opacity: .7; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.offer__close { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; background: none; border: 0; color: inherit; font-size: 24px; line-height: 1; cursor: pointer; opacity: .6; }
+.offer.is-done .offer__form, .offer.is-done .offer__skip { display: none; }
+@media (max-width: 600px) { .offer { place-items: end center; padding: 0; } .offer__card { width: 100%; padding: 34px 24px calc(22px + env(safe-area-inset-bottom)); } .offer__title { font-size: 34px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .offer:not([hidden]) .offer__scrim { animation: offerFade .5s ease both; }
+  .offer:not([hidden]) .offer__card { animation: offerRise .6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes offerFade { from { opacity: 0; } }
+  @keyframes offerRise { from { opacity: 0; transform: translateY(18px); } }
+}
 
 /* Honest-shop pass */
 .more-row { text-align: center; margin: 8px 0 0; padding: 0 var(--gutter) 8px; }
@@ -1557,16 +1568,20 @@ html:has(.view[data-view="home"]:not([hidden])) .site-header--overlay:not(.is-so
 <div class="announcement" role="region" aria-label="Announcement">
   <div class="announcement__track" data-rotator data-interval="5">
     <div class="announcement__item is-active"><a href="#preorder">Made to order. Ships across India in 1–2 weeks.</a></div>
-    <div class="announcement__item"><button type="button" class="offer-open" data-offer-open aria-expanded="false" aria-controls="offer-panel"><span data-offer-line></span></button></div>
+    <div class="announcement__item"><button type="button" class="offer-open" data-offer-open aria-haspopup="dialog"><span data-offer-line></span></button></div>
   </div>
 </div>
 
-<div class="offer" id="offer-panel" data-offer hidden>
-  <div class="offer__inner">
-    <p class="offer__line" data-offer-head></p>
-    <form class="offer__form" data-offer-form><label class="visually-hidden" for="offer-email">Email</label><input type="email" id="offer-email" placeholder="Your email" autocomplete="email" required><button type="submit" class="offer__btn">Join</button></form>
-    <p class="offer__note" data-offer-note>One letter when a new season opens. Nothing else, no noise.</p>
+<div class="offer" data-offer hidden>
+  <div class="offer__scrim" data-offer-close></div>
+  <div class="offer__card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="offer-title">
     <button type="button" class="offer__close" data-offer-close aria-label="Close">&times;</button>
+    <p class="offer__label">season 01</p>
+    <h2 class="offer__title" id="offer-title">Glad you're <em>here.</em></h2>
+    <p class="offer__line" data-offer-head></p>
+    <form class="offer__form" data-offer-form><label class="visually-hidden" for="offer-email">Email</label><input type="email" id="offer-email" placeholder="Your email" autocomplete="email" required><button type="submit" class="offer__btn">Join the list</button></form>
+    <p class="offer__note" data-offer-note>One letter when a new season opens. Nothing else, no noise.</p>
+    <button type="button" class="offer__skip" data-offer-close>Not now</button>
   </div>
 </div>
 <div class="pv-header-wrap" style="position: sticky; top: 0; z-index: 60;">
@@ -2093,7 +2108,7 @@ const shCacheG=new Map();
 // folds: soft drape shading from the hanger ends, side roll and hem, clipped to the garment
 const foldCache=new Map();
 function folds(k,im,gw,gh){const key=k+'|'+Math.round(gw);let f=foldCache.get(key);if(f)return f;const D=DPR,w=gw*D,h=gh*D;
- const mkL=(col,lw,off,al)=>{const c=mk(w,h),x=c.getContext('2d');x.filter=`blur(${gw*.035*D}px)`;x.strokeStyle=col;x.globalAlpha=al;x.lineCap='round';x.lineWidth=gw*lw*D;
+ const mkL=(col,lw,off,al)=>{al=0;const c=mk(w,h),x=c.getContext('2d');x.filter=`blur(${gw*.035*D}px)`;x.strokeStyle=col;x.globalAlpha=al;x.lineCap='round';x.lineWidth=gw*lw*D;
   x.beginPath();x.moveTo((.2+off)*w,.07*h);x.quadraticCurveTo((.3+off)*w,.3*h,(.43+off)*w,.6*h);x.stroke();
   x.beginPath();x.moveTo((.8-off)*w,.07*h);x.quadraticCurveTo((.7-off)*w,.3*h,(.57-off)*w,.6*h);x.stroke();
   x.beginPath();x.moveTo(.5*w,.14*h);x.lineTo(.5*w,.34*h);x.globalAlpha=al*.5;x.stroke();
@@ -2106,7 +2121,7 @@ function hang(light,p,k,cx,top,gw,label,ga=1,tag=null){const im=pieceImg(k);if(!
  if(cx+gw<-40||cx-gw>W+40)return;
  const sk=k+'|'+Math.round(gw);let shc=shCacheG.get(sk);if(!shc){const pad=80;shc=mk((gw+pad*2)*D,(gh+pad*2)*D);const c2=shc.getContext('2d');c2.filter=`blur(${14*D}px)`;c2.drawImage(im,pad*D,pad*D,gw*D,gh*D);c2.filter='none';c2.globalCompositeOperation='source-in';c2.fillStyle='rgb(58,40,28)';c2.fillRect(0,0,shc.width,shc.height);shc.pad=pad;shCacheG.set(sk,shc)}
  const tm=performance.now()/1000,sw=RM?0:(Math.sin(tm*.7)*.012+Math.sin(tm*1.9+1)*.004+gust*.035*Math.sin(tm*5));
- const nx=cx,ny=top-gw*.16,hy=top+gw*.03;
+ const nx=cx,ny=top-gw*.16,hy=top+gw*.03;const hr=gw*.03,hcy=ny+hr-(3.2+Math.max(1.4,gw*.008)/2);
  x.save();x.globalCompositeOperation='source-over';
  // the piece stands a few centimetres off the wall: a soft shadow, thrown away from the light
   x.globalAlpha=.5*ga;x.fillStyle='rgb(58,40,28)';x.beginPath();x.ellipse((nx-3)*D,(ny+4)*D,4*D,2.2*D,0,0,6.283);x.fill();
@@ -2114,8 +2129,8 @@ function hang(light,p,k,cx,top,gw,label,ga=1,tag=null){const im=pieceImg(k);if(!
  x.translate(nx*D,ny*D);x.rotate(sw);x.translate(-nx*D,-ny*D);
  {const k2=sk+'|c';let sh2=shCacheG.get(k2);if(!sh2){const pad=30;sh2=mk((gw+pad*2)*D,(gh+pad*2)*D);const c3=sh2.getContext('2d');c3.filter=`blur(${4*D}px)`;c3.drawImage(im,pad*D,pad*D,gw*D,gh*D);c3.filter='none';c3.globalCompositeOperation='source-in';c3.fillStyle='rgb(52,34,22)';c3.fillRect(0,0,sh2.width,sh2.height);sh2.pad=pad;shCacheG.set(k2,sh2)}
   const lx2=-(5+sunX*6),ly2=7;x.globalAlpha=.17*ga;x.drawImage(shc,(cx-gw/2-shc.pad+lx2*1.9)*D,(top-shc.pad+ly2*1.9)*D);x.globalAlpha=.4*ga;x.drawImage(sh2,(cx-gw/2-sh2.pad+lx2)*D,(top-sh2.pad+ly2)*D);
-  x.globalAlpha=.18*ga;x.strokeStyle='rgb(52,34,22)';x.lineCap='round';x.lineWidth=Math.max(1.4,gw*.008)*D;x.beginPath();x.moveTo((nx-4)*D,(hy+5)*D);x.lineTo((nx-4)*D,(ny+gw*.05+5)*D);x.arc((nx-4+gw*.022)*D,(ny+gw*.05+5)*D,gw*.022*D,Math.PI,Math.PI*1.9);x.stroke();x.globalAlpha=ga}
- x.strokeStyle='#7d756c';x.lineWidth=Math.max(1.4,gw*.008)*D;x.lineCap='round';x.beginPath();x.moveTo(nx*D,(hy)*D);x.lineTo(nx*D,(ny+gw*.05)*D);x.arc((nx+gw*.022)*D,(ny+gw*.05)*D,gw*.022*D,Math.PI,Math.PI*1.9);x.stroke();
+  x.globalAlpha=.18*ga;x.strokeStyle='rgb(52,34,22)';x.lineCap='round';x.lineWidth=Math.max(1.4,gw*.008)*D;x.beginPath();x.moveTo((nx-4)*D,(hy+5)*D);x.lineTo((nx-4)*D,(hcy+hr*2.4+5)*D);x.quadraticCurveTo((nx-hr-4)*D,(hcy+hr*1.6+5)*D,(nx-hr-4)*D,(hcy+5)*D);x.arc((nx-4)*D,(hcy+5)*D,hr*D,Math.PI,Math.PI*2.2);x.stroke();x.globalAlpha=ga}
+ x.strokeStyle='#7d756c';x.lineWidth=Math.max(1.4,gw*.008)*D;x.lineCap='round';x.beginPath();x.moveTo((nx)*D,(hy)*D);x.lineTo((nx)*D,(hcy+hr*2.4)*D);x.quadraticCurveTo((nx-hr)*D,(hcy+hr*1.6)*D,(nx-hr)*D,(hcy)*D);x.arc((nx)*D,(hcy)*D,hr*D,Math.PI,Math.PI*2.2);x.stroke();
  x.strokeStyle='#9b7653';x.lineWidth=gw*.03*D;x.beginPath();x.moveTo((cx-gw*.31)*D,(hy+gw*.06)*D);x.quadraticCurveTo(cx*D,(hy-gw*.03)*D,(cx+gw*.31)*D,(hy+gw*.06)*D);x.stroke();
  x.strokeStyle='rgba(255,240,220,.35)';x.lineWidth=gw*.006*D;x.beginPath();x.moveTo((cx-gw*.29)*D,(hy+gw*.05)*D);x.quadraticCurveTo(cx*D,(hy-gw*.04)*D,(cx+gw*.29)*D,(hy+gw*.05)*D);x.stroke();
  x.drawImage(im,(cx-gw/2)*D,top*D,gw*D,gh*D);
@@ -2220,26 +2235,42 @@ window.SZNDWall={fit(){if(stage.clientWidth&&(stage.clientWidth!==W||stage.clien
 
 /* Subscribe offer. Change the offer here: amount e.g. "10%" or "\u20b9100", code e.g. "SEASONED". Empty amount = no number shown. */
 (function () {
-  var OFFER = { amount: '', code: '' };
+  var OFFER = { amount: '', code: '', delay: 8 };
   var what = (OFFER.amount ? OFFER.amount : 'a little') + ' off your first piece';
   var line = document.querySelector('[data-offer-line]'), head = document.querySelector('[data-offer-head]');
-  var panel = document.querySelector('[data-offer]'), open = document.querySelector('[data-offer-open]');
-  if (!panel || !open) return;
+  var box = document.querySelector('[data-offer]'), open = document.querySelector('[data-offer-open]');
+  if (!box || !open) return;
   line.textContent = 'Join the list. ' + what.charAt(0).toUpperCase() + what.slice(1) + '.';
-  head.textContent = 'Leave your email for ' + what + '.';
-  var joined = false; try { joined = localStorage.getItem('szndJoined') === '1'; } catch (e) {}
-  if (joined) { open.closest('.announcement__item').remove(); return; }
-  var track = open.closest('[data-rotator]');
-  var set = function (on) { panel.hidden = !on; if (track) { if (on) track.setAttribute('data-hold', ''); else track.removeAttribute('data-hold'); } open.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) { var f = panel.querySelector('input'); if (f) f.focus(); } window.dispatchEvent(new Event('resize')); };
-  open.addEventListener('click', function () { set(panel.hidden); });
-  panel.querySelector('[data-offer-close]').addEventListener('click', function () { set(false); open.focus(); });
-  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); open.focus(); } });
-  panel.querySelector('[data-offer-form]').addEventListener('submit', function (e) {
-    e.preventDefault(); panel.classList.add('is-done');
-    head.textContent = "You're on the list.";
-    panel.querySelector('[data-offer-note]').textContent = OFFER.code ? 'Use ' + OFFER.code + ' at checkout for ' + what + '.' : 'Your code is on its way to your inbox.';
-    try { localStorage.setItem('szndJoined', '1'); } catch (err) {}
+  head.textContent = 'Leave your email and we\u2019ll take ' + what + '.';
+  var get = function (s, k) { try { return s.getItem(k); } catch (e) { return null; } };
+  var put = function (s, k) { try { s.setItem(k, '1'); } catch (e) {} };
+  if (get(localStorage, 'szndJoined') === '1') { open.closest('.announcement__item').remove(); return; }
+  var last = null;
+  var set = function (on, auto) {
+    if (on === !box.hidden) return;
+    box.hidden = !on; document.documentElement.style.overflow = on ? 'hidden' : '';
+    if (on) { last = document.activeElement; put(sessionStorage, 'szndOfferSeen'); if (!auto) { var f = box.querySelector('input'); if (f) f.focus(); } else box.querySelector('.offer__card').focus({ preventScroll: true }); }
+    else if (last && last.focus) last.focus({ preventScroll: true });
+  };
+  open.addEventListener('click', function () { set(true); });
+  box.querySelectorAll('[data-offer-close]').forEach(function (b) { b.addEventListener('click', function () { set(false); }); });
+  document.addEventListener('keydown', function (e) {
+    if (box.hidden) return;
+    if (e.key === 'Escape') set(false);
+    if (e.key === 'Tab') { var f = box.querySelectorAll('button:not([data-offer-close].offer__scrim), input'); f = Array.prototype.filter.call(f, function (n) { return n.offsetParent !== null; }); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
   });
+  box.querySelector('[data-offer-form]').addEventListener('submit', function (e) {
+    e.preventDefault(); box.classList.add('is-done');
+    document.getElementById('offer-title').innerHTML = 'You\u2019re on the <em>list.</em>';
+    head.textContent = OFFER.code ? 'Use ' + OFFER.code + ' at checkout for ' + what + '.' : 'Your code is on its way to your inbox.';
+    box.querySelector('[data-offer-note]').textContent = '';
+    put(localStorage, 'szndJoined'); var it = open.closest('.announcement__item'); if (it) it.remove();
+  });
+  /* shown once per visit, after a little while, never over the bag or the thank-you page */
+  if (get(sessionStorage, 'szndOfferSeen') !== '1') setTimeout(function tryOpen() {
+    if (/^#(bag|thanks)/.test(location.hash) || document.querySelector('.drawer.is-open, [data-drawer].is-open')) { setTimeout(tryOpen, 4000); return; }
+    if (get(sessionStorage, 'szndOfferSeen') !== '1') set(true, true);
+  }, OFFER.delay * 1000);
 })();
 </script>
 <script src="assets/sznd-polish.js"></script>
