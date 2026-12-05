@@ -3,6 +3,7 @@ sys.path.insert(0, '/tmp/rev/build')
 import hero
 import offer
 import intro
+import about
 REPO = '/home/user/sznd-preview'
 SEASON = sys.argv[1] if len(sys.argv) > 1 else '2'
 subprocess.run(['git', 'checkout', 'origin/main', '--', 'index.html'], cwd=REPO, check=True)
@@ -83,6 +84,11 @@ cut('    <div class="spread__media" data-reveal="image"', '</div>\n')
 rep('<section class="spread spread--right">', '<section class="spread spread--right spread--text">')
 cut('  <section class="statement">\n    <p class="label" data-reveal>giving back</p>', '  </section>\n')
 rep("Leave your email and we'll tell you when the drop opens. Nothing else, no noise.", "Leave your email and we'll write when the next season opens. Nothing else, no noise.", count=2)
+# the whole About view is replaced by the wall version (tools/advisor_pass_about.py)
+cut('<section class="about-hero about-hero--overlay about-hero--plain"', '</div>\n\n<!-- PRE-ORDER -->', keep_end=True, repl=about.HTML)
+# Instagram only: no WhatsApp link in the footer or the menu
+rep('<li><a href="#" data-pv-todo="Your WhatsApp link goes here (Theme settings, Social)."><span class="roll"><span class="roll__a">WhatsApp</span><span class="roll__b" aria-hidden="true">WhatsApp</span></span></a></li>', '')
+rep('<a href="#" data-pv-todo="Your WhatsApp link goes here (Theme settings, Social).">WhatsApp</a>', '')
 
 # ---- how it works (was pre-order) ----
 rep('<p class="label" data-reveal>made to order</p>', '<p class="label" data-reveal>how it works</p>')
@@ -168,7 +174,7 @@ rep("if (driftHero && !reduceMotion) {", "if (driftHero && driftHero.querySelect
 cut('  <div class="pv-look__row">\n    <span class="pv-look__label">photos</span>', '  </div>\n')
 
 # ---- styles and hero script ----
-CSS = hero.CSS + offer.CSS + intro.CSS + '''
+CSS = hero.CSS + offer.CSS + intro.CSS + about.CSS + '''
 .size-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
 .rte[data-size-chart] td, .rte[data-size-chart] th { font-variant-numeric: tabular-nums; }
 
