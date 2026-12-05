@@ -119,7 +119,8 @@ for pid in order:
     newP.append(p)
 assert 'scene' not in json.dumps(newP)
 s = s[:a] + '  var P = ' + json.dumps(newP, indent=1, ensure_ascii=False) + s[b + len('    ]'):]
-rep("/* Season 01 launch line-up (5 Dec). Photos are Unitee mockups until the Flow shoot. */", "/* Season 01 launch line-up. Photos are print mockups (back, front) until real photos of the samples. */")
+s, _n = re.subn(r"/\* Season 01 launch line-up \(5 Dec\)\.[^*]*\*/", "/* Season 01 launch line-up. Photos are print mockups (back, front) until real photos of the samples. */", s); assert _n == 1
+s, _n = re.subn(r"/\* sizes: [^*]*\*/", "/* sizes run S to XL */", s); assert _n == 1
 rep("var money = function (n) { return '₹' + n.toLocaleString('en-IN') + '.00'; };", "var money = function (n) { return '₹' + n.toLocaleString('en-IN'); };")
 rep("document.querySelectorAll('[data-cards]').forEach(function (el) { el.innerHTML = P.map(function (p, i) { return card(p, i); }).join(''); });",
     "document.querySelectorAll('[data-cards]').forEach(function (el) { var lim = +el.getAttribute('data-limit') || P.length; el.innerHTML = P.slice(0, lim).map(function (p, i) { return card(p, i); }).join(''); });")
