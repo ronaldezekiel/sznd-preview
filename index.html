@@ -452,6 +452,26 @@ body.has-overlay { overflow: hidden; }
   .hero__stack { font-size: clamp(2rem, 9.6vw, 2.8rem); }
 }
 
+
+/* Hero: product-free season fields (cream, then blue, green, rust, gold) */
+.hero--fields { transition: color 1.4s var(--ease); }
+.hero--fields.is-ink-light { color: #6E4535; }
+html:has(.hero--fields.is-ink-light) .site-header--overlay:not(.is-solid) { color: #6E4535; transition: color 1.4s var(--ease); }
+html:has(.hero--fields.is-ink-light) .site-header--overlay:not(.is-solid) .cart-count { background: #6E4535; color: #F7F4EE; }
+.hero__field { background: var(--field); overflow: hidden; }
+.hero__field .brand-mark { position: absolute; height: 135%; right: -22%; top: 50%; transform: translateY(-50%); opacity: 0.08; }
+.hero--fields .hero__field[data-ink="light"] .brand-mark { color: #6E4535; }
+.hero--fields .hero__field[data-ink="dark"] .brand-mark { color: #F7F4EE; }
+.hero__grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.hero--fields .hero__stack { text-shadow: 0 0 34px rgba(255, 250, 240, 0.35); }
+.hero--fields:not(.is-ink-light) .hero__stack { text-shadow: 0 0 34px rgba(255, 250, 240, 0.25); }
+@media (max-width: 749px) {
+  .hero__field .brand-mark { height: 70%; right: -30%; top: 8%; transform: none; }
+  .hero--slides.hero--fields .hero__content { align-self: flex-end; padding-top: 0; padding-bottom: 104px; }
+  .hero--fields .hero__nums { display: flex; }
+}
+
 /* Hero: drop countdown */
 .hero__count { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
 .hero__count-time { font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
@@ -1487,11 +1507,11 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 <main id="MainContent">
 <!-- HOME -->
 <div class="view" data-view="home">
-  <section class="hero hero--full hero--light hero--bottom-left hero--first hero--slides" data-slides>
-    <div class="hero__media"><div class="hero__wall" aria-hidden="true"><span class="brand-mark"></span></div><div class="hero__slide is-on"><img class="hero__media-el hero__media-el--mobile" src="img/hero/chair-01-mobile.webp" alt="A table, even here waffle knit, hung over a wooden chair" fetchpriority="high"><img class="hero__media-el hero__media-el--desktop" src="img/hero/chair-01-desktop.webp" alt="A table, even here waffle knit, hung over a wooden chair" fetchpriority="high"></div><span class="hero__shade" style="--shade: .5"></span></div>
+  <section class="hero hero--full hero--light hero--bottom-left hero--first hero--slides hero--fields is-ink-light" data-slides>
+    <div class="hero__media"><div class="hero__wall" aria-hidden="true"><span class="brand-mark"></span></div><div class="hero__slide hero__field is-on" data-ink="light" style="--field:#F7F4EE"><span class="brand-mark"></span></div><div class="hero__slide hero__field" data-ink="dark" style="--field:#6F86A3"><span class="brand-mark"></span></div><div class="hero__slide hero__field" data-ink="dark" style="--field:#7F9466"><span class="brand-mark"></span></div><div class="hero__slide hero__field" data-ink="dark" style="--field:#A4502F"><span class="brand-mark"></span></div><span class="hero__grain"></span></div>
     <a class="hero__cover-link" href="#shop" tabindex="-1" aria-hidden="true"></a>
     <p class="hero__live" data-live aria-hidden="true">Bengaluru</p>
-    <div class="hero__nums" hidden><button type="button" aria-current="true" aria-label="Photo 1">01</button><em>Scroll</em></div>
+    <div class="hero__nums" hidden><button type="button" aria-current="true" aria-label="Season colour 1 of 4">01</button><button type="button" aria-current="false" aria-label="Season colour 2 of 4">02</button><button type="button" aria-current="false" aria-label="Season colour 3 of 4">03</button><button type="button" aria-current="false" aria-label="Season colour 4 of 4">04</button><em>Scroll</em></div>
     <div class="hero__content">
       <h1 class="hero__stack"><a href="#shop">Shop season 01</a><span>Some seasons are long.</span></h1>
     </div>
@@ -3074,6 +3094,7 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
       cur = (n + slides.length) % slides.length;
       slides.forEach(function (sl, i) { sl.classList.toggle('is-on', i === cur); });
       nums.forEach(function (b, i) { b.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+      hero.classList.toggle('is-ink-light', slides[cur].getAttribute('data-ink') === 'light');
     };
     var start = function () { if (reduceMotion || slides.length < 2) return; clearInterval(timer); timer = setInterval(function () { show(cur + 1); }, 5000); };
     nums.forEach(function (b, i) { b.addEventListener('click', function () { show(i); start(); }); });
