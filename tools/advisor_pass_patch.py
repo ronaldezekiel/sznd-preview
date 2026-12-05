@@ -6,7 +6,7 @@ import intro
 import about
 REPO = '/home/user/sznd-preview'
 SEASON = sys.argv[1] if len(sys.argv) > 1 else '2'
-subprocess.run(['git', 'checkout', '60e1d82', '--', 'index.html']  # the page as it was before the advisor pass was merged, cwd=REPO, check=True)
+subprocess.run(['git', 'checkout', '60e1d82', '--', 'index.html'], cwd=REPO, check=True)  # the page as it was before the advisor pass was merged
 s = open(REPO + '/index.html').read()
 
 def rep(a, b, count=1):
