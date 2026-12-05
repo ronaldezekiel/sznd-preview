@@ -884,6 +884,9 @@ body.has-overlay { overflow: hidden; }
 .spread__media { position: relative; }
 .note--bar { color: var(--muted); margin: 0 auto 0 28px; max-width: 34ch; display: none; }
 @media (min-width: 750px) { .note--bar { display: flex; } }
+
+/* Launch mockups sit on a light studio background until the Flow shoot: dark notes. */
+.view[data-launch] .note--photo { color: var(--ink, #2A211C); text-shadow: none; }
 @media (min-width: 990px) { .gallery .note--photo { right: 22px; bottom: 22px; } }
 
 /* Piece numbers */
@@ -1431,8 +1434,8 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
           <li class="nav__item nav__item--parent">
             <a class="nav__link" href="#shop" aria-haspopup="true"><span class="roll"><span class="roll__a">Shop</span><span class="roll__b" aria-hidden="true">Shop</span></span></a>
             <div class="mega"><div class="mega__inner">
-              <div class="mega__col"><a class="mega__heading" href="#shop">Tops</a><ul><li><a href="#shop/tees">Tees</a></li><li><a href="#shop/hoodies">Hoodies</a></li><li><a href="#shop/waffle-knits">Waffle knits</a></li></ul></div>
-              <div class="mega__col"><a class="mega__heading" href="#shop">Bottoms</a><ul><li><a href="#shop/sweatpants">Sweatpants</a></li></ul></div>
+              <div class="mega__col"><a class="mega__heading" href="#shop">Tees</a><ul><li><a href="#shop/tees">Boxy tees</a></li><li><a href="#shop/baby-tees">Baby tees</a></li><li><a href="#shop/raglans">Raglans</a></li></ul></div>
+              <div class="mega__col"><a class="mega__heading" href="#shop">Layers</a><ul><li><a href="#shop/hoodies">Hoodies</a></li><li><a href="#shop/waffle-knits">Waffle knits</a></li></ul></div>
               <div class="mega__col"><a class="mega__heading" href="#shop">season 01</a><ul><li><a href="#shop">All pieces</a></li><li><a href="#preorder">Made to order</a></li></ul></div>
               <a class="mega__promo" href="#shop"><span style="position:relative;display:block;aspect-ratio:4/3"><img class="pv-img" src="img/hero-desktop.webp" alt="" loading="lazy" decoding="async"></span><span>season 01</span></a>
             </div></div>
@@ -1493,11 +1496,11 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
         <h1 class="collection-head__title">season 01</h1>
         <p class="collection-head__desc">Clothes for people who have been through seasons and carry them with grace. Every piece has a story behind it.</p>
         <p class="collection-head__note">Made to order. Ships in 1–2 weeks.</p>
-        <nav class="pills" aria-label="Categories"><a class="pill is-active" href="#shop" data-pill="">All</a><a class="pill" href="#shop/tees" data-pill="tees">Tees</a><a class="pill" href="#shop/hoodies" data-pill="hoodies">Hoodies</a><a class="pill" href="#shop/sweatpants" data-pill="sweatpants">Sweatpants</a><a class="pill" href="#shop/waffle-knits" data-pill="waffle-knits">Waffle knits</a></nav>
+        <nav class="pills" aria-label="Categories"><a class="pill is-active" href="#shop" data-pill="">All</a><a class="pill" href="#shop/tees" data-pill="tees">Tees</a><a class="pill" href="#shop/baby-tees" data-pill="baby-tees">Baby tees</a><a class="pill" href="#shop/raglans" data-pill="raglans">Raglans</a><a class="pill" href="#shop/hoodies" data-pill="hoodies">Hoodies</a><a class="pill" href="#shop/waffle-knits" data-pill="waffle-knits">Waffle knits</a></nav>
       </header>
       <div class="toolbar">
         <button type="button" class="toolbar__btn" data-drawer-open="FilterDrawer" aria-controls="FilterDrawer"><svg class="icon icon--filter" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg> Filter and sort</button>
-        <p class="toolbar__count">8 pieces</p>
+        <p class="toolbar__count">12 pieces</p>
         <div class="view-toggle" role="group" aria-label="Photo style"><button type="button" class="view-toggle__btn" data-photo-view="studio" aria-pressed="true">Studio</button><span class="view-toggle__sep" aria-hidden="true">/</span><button type="button" class="view-toggle__btn" data-photo-view="worn" aria-pressed="false">Worn</button><span class="view-toggle__sep" aria-hidden="true">/</span><button type="button" class="view-toggle__btn" data-photo-view="board" aria-pressed="false">Board</button></div>
         <div class="toolbar__density" role="group" aria-label="Grid size">
           <button type="button" class="icon-btn" data-density="large" aria-pressed="false"><span class="visually-hidden">Bigger cards</span><svg class="icon icon--grid2" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="16"/><rect x="13" y="4" width="7" height="16"/></svg></button>
@@ -1619,7 +1622,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
            {"id":1002,"available":true,"options":["M"],"price":"₹2,799.00","compare":"","media":0},
            {"id":1003,"available":true,"options":["L"],"price":"₹2,799.00","compare":"","media":0},
            {"id":1004,"available":true,"options":["XL"],"price":"₹2,799.00","compare":"","media":0},
-           {"id":1005,"available":false,"options":["XXL"],"price":"₹2,799.00","compare":"","media":0}]
+           {"id":1005,"available":true,"options":["XXL"],"price":"₹2,799.00","compare":"","media":0}]
         </script>
       </div>
     </div>
@@ -1817,7 +1820,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
 <footer class="site-footer site-footer--evening">
   <div class="footer__top">
     <div class="footer__brand"><p class="display footer__blurb">Quiet clothes for people with a story.</p><ul class="footer__lines"><li>Made to order</li><li>Ships across India</li><li>Secure checkout</li></ul></div>
-    <nav class="footer__col" aria-label="Shop"><p class="label">Shop</p><ul><li><a href="#shop/tees"><span class="roll"><span class="roll__a">Tees</span><span class="roll__b" aria-hidden="true">Tees</span></span></a></li><li><a href="#shop/hoodies"><span class="roll"><span class="roll__a">Hoodies</span><span class="roll__b" aria-hidden="true">Hoodies</span></span></a></li><li><a href="#shop/sweatpants"><span class="roll"><span class="roll__a">Sweatpants</span><span class="roll__b" aria-hidden="true">Sweatpants</span></span></a></li><li><a href="#shop/waffle-knits"><span class="roll"><span class="roll__a">Waffle knits</span><span class="roll__b" aria-hidden="true">Waffle knits</span></span></a></li></ul></nav>
+    <nav class="footer__col" aria-label="Shop"><p class="label">Shop</p><ul><li><a href="#shop/tees"><span class="roll"><span class="roll__a">Tees</span><span class="roll__b" aria-hidden="true">Tees</span></span></a></li><li><a href="#shop/baby-tees"><span class="roll"><span class="roll__a">Baby tees</span><span class="roll__b" aria-hidden="true">Baby tees</span></span></a></li><li><a href="#shop/raglans"><span class="roll"><span class="roll__a">Raglans</span><span class="roll__b" aria-hidden="true">Raglans</span></span></a></li><li><a href="#shop/hoodies"><span class="roll"><span class="roll__a">Hoodies</span><span class="roll__b" aria-hidden="true">Hoodies</span></span></a></li><li><a href="#shop/waffle-knits"><span class="roll"><span class="roll__a">Waffle knits</span><span class="roll__b" aria-hidden="true">Waffle knits</span></span></a></li></ul></nav>
     <nav class="footer__col" aria-label="Info"><p class="label">Info</p><ul><li><a href="#policy/shipping"><span class="roll"><span class="roll__a">Shipping</span><span class="roll__b" aria-hidden="true">Shipping</span></span></a></li><li><a href="#policy/privacy"><span class="roll"><span class="roll__a">Privacy</span><span class="roll__b" aria-hidden="true">Privacy</span></span></a></li><li><a href="#policy/terms"><span class="roll"><span class="roll__a">Terms</span><span class="roll__b" aria-hidden="true">Terms</span></span></a></li></ul></nav>
     <nav class="footer__col" aria-label="Follow"><p class="label">Follow</p><ul><li><a href="#" data-pv-todo="Your Instagram link goes here (Theme settings, Social)."><span class="roll"><span class="roll__a">Instagram</span><span class="roll__b" aria-hidden="true">Instagram</span></span></a></li><li><a href="#" data-pv-todo="Your WhatsApp link goes here (Theme settings, Social)."><span class="roll"><span class="roll__a">WhatsApp</span><span class="roll__b" aria-hidden="true">WhatsApp</span></span></a></li></ul></nav>
     <div class="footer__signup"><p class="label">Letters, now and then</p>
@@ -1836,7 +1839,7 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
       <div class="index__media" aria-hidden="true" data-pv-index-media></div>
     </div>
     <ul class="menu-drawer__list">
-      <li style="--i: 0"><details><summary>Shop</summary><ul class="menu-drawer__sub"><li><a href="#shop">View all</a></li><li><a href="#shop/tees">Tees</a></li><li><a href="#shop/hoodies">Hoodies</a></li><li><a href="#shop/sweatpants">Sweatpants</a></li><li><a href="#shop/waffle-knits">Waffle knits</a></li></ul></details></li>
+      <li style="--i: 0"><details><summary>Shop</summary><ul class="menu-drawer__sub"><li><a href="#shop">View all</a></li><li><a href="#shop/tees">Tees</a></li><li><a href="#shop/baby-tees">Baby tees</a></li><li><a href="#shop/raglans">Raglans</a></li><li><a href="#shop/hoodies">Hoodies</a></li><li><a href="#shop/waffle-knits">Waffle knits</a></li></ul></details></li>
       <li style="--i: 1"><a href="#about">About</a></li>
       <li style="--i: 2"><a href="#journal">Journal</a></li>
       <li style="--i: 3"><a href="#preorder">Made to order</a></li>
@@ -1876,26 +1879,443 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     secret: ["held, every season. | Ecclesiastes 3:1", "this season won't last forever. | Ecclesiastes 3:1", "there's a time to heal. | Ecclesiastes 3:3", "you'll laugh again. | Ecclesiastes 3:4", "it will be beautiful in time. | Ecclesiastes 3:11", "the seasons always turn. | Genesis 8:22", "winter doesn't stay. | Song of Songs 2:11", "don't give up. the harvest is coming. | Galatians 6:9", "good things grow slowly. | James 5:7", "tears for a night. joy in the morning. | Psalm 30:5", "every morning, a fresh start. | Lamentations 3:22-23", "still faithful to you. | Lamentations 3:23", "it may be slow. it will come. | Habakkuk 2:3", "you're not finished yet. | Philippians 1:6", "what he started in you, he'll finish. | Philippians 1:6", "not ruined. being remade. | Jeremiah 18:4", "made by careful hands. | Isaiah 64:8", "deep roots hold you up. | Colossians 2:7", "rooted in love. | Ephesians 3:17", "even in a dry year, still green. | Jeremiah 17:8", "still growing in grace. | 2 Peter 3:18", "cut back, to grow more. | John 15:2", "stay connected. that's where life is. | John 15:5", "small beginnings matter. | Zechariah 4:10", "a little faith can move a mountain. | Matthew 17:20", "small things grow big. | Matthew 13:31-32", "growing, even when you can't see it. | Mark 4:26-27", "planted. growing. bearing fruit. | Psalm 1:3", "tired? come rest. | Matthew 11:28", "you don't have to carry it alone. | Matthew 11:30", "rest for your soul. | Matthew 11:29", "breathe. be still. | Psalm 46:10", "quiet trust is strength. | Isaiah 30:15", "led to calm water. | Psalm 23:2", "your soul can be restored. | Psalm 23:3", "sleep. you are loved. | Psalm 127:2", "you won't walk alone. rest is coming. | Exodus 33:14", "give him your worries. he cares. | 1 Peter 5:7", "just today. tomorrow can wait. | Matthew 6:34", "if the flowers are cared for, so are you. | Matthew 6:28-30", "the birds are fed. you matter more. | Matthew 6:26", "even the storm can be stilled. | Mark 4:39", "a peace you can't explain. | Philippians 4:7", "was blind. now i see. | John 9:25", "was lost. now found. | Luke 15:24", "hurt, but not broken. | Isaiah 42:3", "pressed, but not crushed. | 2 Corinthians 4:8", "knocked down, but not out. | 2 Corinthians 4:9", "heartbroken? he's close. | Psalm 34:18", "broken hearts get healed. | Psalm 147:3", "something beautiful from the ashes. | Isaiah 61:3", "the lost years can be given back. | Joel 2:25", "the old is gone. start new. | 2 Corinthians 5:17", "everything made new. | Revelation 21:5", "one day, no more tears. | Revelation 21:4", "go in peace. be whole. | Mark 5:34", "get up. you can walk again. | John 5:8", "what felt dead can live again. | Ezekiel 37:5", "out of the pit. on solid ground. | Psalm 40:2", "a new song is coming. | Psalm 40:3", "fragile, and still carrying treasure. | 2 Corinthians 4:7", "the dark didn't win. | John 1:5", "enough light for the next step. | Psalm 119:105", "there's a future for you. | Jeremiah 29:11", "hope holds you steady. | Hebrews 6:19", "wait. your strength will come back. | Isaiah 40:31", "you'll run again. | Isaiah 40:31", "hard seasons grow hope. | Romans 5:3-4", "hope won't let you down. | Romans 5:5", "it's being worked for good. | Romans 8:28", "nothing can pull you from his love. | Romans 8:38-39", "a way through, even here. | Isaiah 43:19", "something new is starting. | Isaiah 43:19", "the desert will bloom. | Isaiah 35:1", "you'll see good days again. | Psalm 27:13", "hold on to hope. | Romans 12:12", "this won't last. what's ahead will. | 2 Corinthians 4:17-18", "grace is enough for you. | 2 Corinthians 12:9", "strength shows up when you're weak. | 2 Corinthians 12:9", "strength for whatever comes. | Philippians 4:13", "kept the faith. | 2 Timothy 4:7", "keep running. it's worth finishing. | Hebrews 12:1", "let go of what's behind. | Philippians 3:13", "be brave. you are not alone. | Joshua 1:9", "joy can be your strength. | Nehemiah 8:10", "the storm came. it still stood. | Matthew 7:25", "deep water won't take you under. | Isaiah 43:2", "through the fire. not burned. | Isaiah 43:2", "the fire refines. it doesn't ruin. | 1 Peter 1:7", "hold on. it's worth it. | James 1:12", "even in the valley, not alone. | Psalm 23:4", "never left. never forgotten. | Hebrews 13:5", "with you, always. | Matthew 28:20", "carried, even into old age. | Isaiah 46:4", "watched over, day and night. | Psalm 121:3-6", "watched over, coming and going. | Psalm 121:8", "safe under his wings. | Psalm 91:4", "a safe place to hide. | Psalm 32:7", "no place too far to be held. | Psalm 139:9-10", "even the dark isn't dark to him. | Psalm 139:12", "goodness is following you. | Psalm 23:6", "your steps are guided. | Psalm 37:23", "trust him. he'll make the path clear. | Proverbs 3:5-6", "you were loved first. | 1 John 4:19", "wonderfully made. | Psalm 139:14", "knit together, on purpose. | Psalm 139:13", "known by name. | Isaiah 43:1", "you are not forgotten. | Isaiah 49:15-16", "every hair counted. you matter. | Luke 12:7", "he'd come looking for you. | Luke 15:4", "come home. he's running to meet you. | Luke 15:20", "love never gives up. | 1 Corinthians 13:7-8", "love that carries everything. | 1 Corinthians 13:7", "worn outside. renewed inside. | 2 Corinthians 4:16", "put on kindness. | Colossians 3:12", "wear strength. smile at tomorrow. | Proverbs 31:25", "mourning, turned to dancing. | Psalm 30:11", "a lighter heart for a heavy one. | Isaiah 61:3", "do it with your whole heart. | Colossians 3:23", "help carry each other's load. | Galatians 6:2", "do good while you can. | Galatians 6:10", "be fair. be kind. walk humble. | Micah 6:8", "stronger together. | Ecclesiastes 4:12", "if you fall, someone lifts you. | Ecclesiastes 4:10", "let your light shine. | Matthew 5:16", "kindness to the overlooked counts. | Matthew 25:40", "a gentle answer calms things. | Proverbs 15:1", "guard your heart. | Proverbs 4:23", "walk by faith. | 2 Corinthians 5:7", "hope for what you can't see yet. | Hebrews 11:1"]
   };
 
-  var TYPE = { tee: 'Tee', hoodie: 'Hoodie', sweat: 'Sweatpants', waffle: 'Waffle knit' };
-  var PRICE = { tee: 1499, hoodie: 2799, sweat: 2399, waffle: 1999 };
-  var TONE = { black: 'tone-black', 'off white': 'tone-off', brown: 'tone-brown', 'acid wash': 'tone-wash' };
+  /* Season 01 launch line-up (5 Dec). Photos are Unitee mockups until the Flow shoot. */
   var P = [
-    { id: 'tee-black', img: 'card-05', alt: 'card-06', type: 'tee', color: 'black', tag: ['', ''] },
-    { id: 'hoodie-brown', img: 'card-03', alt: 'card-03-alt', type: 'hoodie', color: 'brown', tag: ['', ''] },
-    { id: 'sweat-black', img: 'card-08', alt: 'card-06', type: 'sweat', color: 'black', tag: ['', ''] },
-    { id: 'waffle-off', img: 'card-02', alt: 'card-02-alt', type: 'waffle', color: 'off white', tag: ['New', ''] },
-    { id: 'tee-off', img: 'card-07', alt: 'card-02-alt', type: 'tee', color: 'off white', tag: ['', ''] },
-    { id: 'hoodie-black', img: 'card-01', alt: 'card-01-alt', type: 'hoodie', color: 'black', tag: ['', ''] },
-    { id: 'sweat-wash', img: 'card-04', alt: 'card-04-alt', type: 'sweat', color: 'acid wash', tag: ['Limited', ''] },
-    { id: 'waffle-brown', img: 'hero-mobile', alt: 'card-03-alt', type: 'waffle', color: 'brown', tag: ['Gone for this season', 'muted'], sold: true }
-  ];
+    {
+    "id": "left-the-ninety-nine",
+    "img": "launch/01_lamb_offwhite-tee_back",
+    "alt": "launch/01_lamb_offwhite-tee_front",
+    "imgs": [
+    "launch/01_lamb_offwhite-tee_back",
+    "launch/01_lamb_offwhite-tee_front"
+    ],
+    "type": "tees",
+    "color": "off-white",
+    "name": "Left the ninety-nine",
+    "kind": "Boxy tee",
+    "price": 1099,
+    "compare": 1399,
+    "line": "he'd come looking for you.",
+    "story": "A shepherd with a hundred sheep goes back out for the one that wandered off. The back tells it with a lamb standing alone in the grass. The front keeps it short: for one.",
+    "notes": [
+    "the back. the one he went back for.",
+    "left chest: for one."
+    ],
+    "fabric": "Boxy tee, 240 gsm [TBD: fabric blend from Unitee]. DTG print, front and back.",
+    "fit": "Boxy, dropped shoulder. Unisex. [TBD: cropped or regular length, size chart]",
+    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print. [TBD: confirm with Unitee care guide]",
+    "chips": [
+    "240 gsm",
+    "boxy fit",
+    "unisex"
+    ],
+    "back": "left the ninety-nine, a lamb in the grass",
+    "front": "for one",
+    "sib": "",
+    "tag": [
+    "",
+    ""
+    ]
+    },
+    {
+    "id": "faith-tee",
+    "img": "launch/02_faith_offwhite-tee_back",
+    "alt": "launch/02_faith_offwhite-tee_front",
+    "imgs": [
+    "launch/02_faith_offwhite-tee_back",
+    "launch/02_faith_offwhite-tee_front"
+    ],
+    "type": "tees",
+    "color": "off-white",
+    "name": "FAITH tee",
+    "kind": "Boxy tee",
+    "price": 1099,
+    "compare": 1399,
+    "line": "hope for what you can't see yet.",
+    "story": "Faith is being sure of what you hope for, before you can see it. One word on the back, drawn loose and bright, with a long arm wrapped around it. The front is just a number: 11 : 1.",
+    "notes": [
+    "the back. one word, held.",
+    "the front: 11 : 1."
+    ],
+    "fabric": "Boxy tee, 240 gsm [TBD: fabric blend from Unitee]. DTG print, front and back.",
+    "fit": "Boxy, dropped shoulder. Unisex. [TBD: cropped or regular length, size chart]",
+    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print. [TBD: confirm with Unitee care guide]",
+    "chips": [
+    "240 gsm",
+    "boxy fit",
+    "unisex"
+    ],
+    "back": "FAITH in loose, bright letters, held in one long arm",
+    "front": "11 : 1",
+    "sib": "",
+    "tag": [
+    "",
+    ""
+    ]
+    },
+    {
+    "id": "faith-hoodie",
+    "img": "launch/03_faith_cream-hoodie_back",
+    "alt": "launch/03_faith_cream-hoodie_front",
+    "imgs": [
+    "launch/03_faith_cream-hoodie_back",
+    "launch/03_faith_cream-hoodie_front"
+    ],
+    "type": "hoodies",
+    "color": "cream",
+    "name": "FAITH hoodie",
+    "kind": "Hoodie",
+    "price": 1999,
+    "compare": 2499,
+    "line": "sure of what you hope for.",
+    "story": "The FAITH back on a heavy cream hoodie, for the cold mornings when believing takes a bit more effort. The front stays quiet: 11 : 1.",
+    "notes": [
+    "the back, under the hood.",
+    "the front: 11 : 1."
+    ],
+    "fabric": "Boxy hoodie [TBD: GSM and blend from Unitee]. DTG print, front and back.",
+    "fit": "Boxy, dropped shoulder, kangaroo pocket. Unisex. [TBD: size chart]",
+    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print. [TBD: confirm with Unitee care guide]",
+    "chips": [
+    "boxy fit",
+    "unisex"
+    ],
+    "back": "FAITH in loose, bright letters, held in one long arm",
+    "front": "11 : 1",
+    "sib": "",
+    "tag": [
+    "",
+    ""
+    ]
+    },
+    {
+    "id": "faith-baby-tee",
+    "img": "launch/04_faith_white-baby-tee_front",
+    "alt": "launch/04_faith_white-baby-tee_front",
+    "imgs": [
+    "launch/04_faith_white-baby-tee_front"
+    ],
+    "type": "baby-tees",
+    "color": "white",
+    "name": "FAITH baby tee",
+    "kind": "Baby tee",
+    "price": 899,
+    "compare": 1099,
+    "line": "one word, worn close.",
+    "story": "FAITH, drawn loose and bright and wrapped in one long arm, set right across the chest of a fitted white baby tee. Small mark at the back neck.",
+    "notes": [
+    "FAITH, across the chest."
+    ],
+    "fabric": "Baby tee [TBD: GSM and blend from Unitee]. DTG print, front and back.",
+    "fit": "Fitted, cropped baby tee. Women's sizing. [TBD: size chart]",
+    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print. [TBD: confirm with Unitee care guide]",
+    "chips": [
+    "fitted",
+    "women's"
+    ],
+    "back": "SZND mark at the neck",
+    "front": "FAITH across the chest, full width",
+    "sib": "",
+    "tag": [
+    "",
+    ""
+    ]
+    },
+    {
+    "id": "a-table-even-here",
+    "img": "launch/05_table_blue-ombre-waffle_back",
+    "alt": "launch/05_table_blue-ombre-waffle_front",
+    "imgs": [
+    "launch/05_table_blue-ombre-waffle_back",
+    "launch/05_table_blue-ombre-waffle_front"
+    ],
+    "type": "waffle-knits",
+    "color": "blue ombre",
+    "name": "A table, even here",
+    "kind": "Waffle knit",
+    "price": 1499,
+    "compare": 1899,
+    "line": "a seat saved for you, even here.",
+    "story": "Psalm 23 sets the table in the middle of the hard place, not after it. The back paints that table, chairs pulled out and waiting. The front is the invite: come hungry.",
+    "notes": [
+    "the back. chairs pulled out.",
+    "left chest: come hungry."
+    ],
+    "fabric": "Full-sleeve waffle knit [TBD: GSM and blend from Unitee]. DTG print, front and back.",
+    "fit": "Relaxed, full sleeve. Unisex. [TBD: size chart]",
+    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print. [TBD: confirm with Unitee care guide]",
+    "chips": [
+    "waffle knit",
+    "full sleeve",
+    "unisex"
+    ],
+    "back": "a table even here, a long painted table, 23 : 5",
+    "front": "come hungry",
+    "sib": "",
+    "tag": [
+    "",
+    ""
+    ]
+    },
+    {
+    "id": "long-story-short",
+    "img": "launch/06_long-story-short_black-tee_back",
+    "alt": "launch/06_long-story-short_black-tee_front",
+    "imgs": [
+    "launch/06_long-story-short_black-tee_back",
+    "launch/06_long-story-short_black-tee_front"
+    ],
+    "type": "tees",
+    "color": "black",
+    "name": "Long Story Short",
+    "kind": "Boxy tee",
+    "price": 1099,
+    "compare": 1399,
+    "line": "long story short: grace.",
+    "story": "Everyone has the long version. The years it took, the parts you skip at dinner. This one tells it short. Long Story Short on the back. Grace on the front.",
+    "notes": [
+    "the long version.",
+    "the short version: Grace."
+    ],
+    "fabric": "Boxy tee, 240 gsm [TBD: fabric blend from Unitee]. DTG print, front and back.",
+    "fit": "Boxy, dropped shoulder. Unisex. [TBD: cropped or regular length, size chart]",
+    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print. [TBD: confirm with Unitee care guide]",
+    "chips": [
+    "240 gsm",
+    "boxy fit",
+    "unisex"
+    ],
+    "back": "Long Story Short",
+    "front": "Grace",
+    "sib": "",
+    "tag": [
+    "",
+    ""
+    ]
+    },
+    {
+    "id": "dropped-the-ball-black",
+    "img": "launch/07_dropped-the-ball_black-raglan_back",
+    "alt": "launch/07_dropped-the-ball_black-raglan_front",
+    "imgs": [
+    "launch/07_dropped-the-ball_black-raglan_back",
+    "launch/07_dropped-the-ball_black-raglan_front"
+    ],
+    "type": "raglans",
+    "color": "black",
+    "name": "Dropped The Ball",
+    "kind": "Raglan",
+    "price": 1199,
+    "compare": 1499,
+    "line": "still on the team.",
+    "story": "Everyone fumbles. Some of us more than once. You dropped the ball, and you're still on the team. That's grace, in sports terms.",
+    "notes": [
+    "the back. it happens.",
+    "the front: still on the team."
+    ],
+    "fabric": "Full-sleeve raglan [TBD: GSM and blend from Unitee]. DTG print, front and back.",
+    "fit": "Relaxed, contrast raglan sleeves. Unisex. [TBD: size chart]",
+    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print. [TBD: confirm with Unitee care guide]",
+    "chips": [
+    "full sleeve",
+    "raglan",
+    "unisex"
+    ],
+    "back": "DROPPED THE BALL",
+    "front": "STILL ON THE TEAM",
+    "sib": "dropped-the-ball-off-white",
+    "tag": [
+    "",
+    ""
+    ]
+    },
+    {
+    "id": "dropped-the-ball-off-white",
+    "img": "launch/08_dropped-the-ball_offwhite-raglan_back",
+    "alt": "launch/08_dropped-the-ball_offwhite-raglan_front",
+    "imgs": [
+    "launch/08_dropped-the-ball_offwhite-raglan_back",
+    "launch/08_dropped-the-ball_offwhite-raglan_front"
+    ],
+    "type": "raglans",
+    "color": "off-white",
+    "name": "Dropped The Ball",
+    "kind": "Raglan",
+    "price": 1199,
+    "compare": 1499,
+    "line": "still on the team.",
+    "story": "Everyone fumbles. Some of us more than once. You dropped the ball, and you're still on the team. That's grace, in sports terms.",
+    "notes": [
+    "the back. it happens.",
+    "the front: still on the team."
+    ],
+    "fabric": "Full-sleeve raglan [TBD: GSM and blend from Unitee]. DTG print, front and back.",
+    "fit": "Relaxed, contrast raglan sleeves. Unisex. [TBD: size chart]",
+    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print. [TBD: confirm with Unitee care guide]",
+    "chips": [
+    "full sleeve",
+    "raglan",
+    "unisex"
+    ],
+    "back": "DROPPED THE BALL",
+    "front": "STILL ON THE TEAM",
+    "sib": "dropped-the-ball-black",
+    "tag": [
+    "",
+    ""
+    ]
+    },
+    {
+    "id": "second-wind",
+    "img": "launch/09_second-wind_royal-raglan_back",
+    "alt": "launch/09_second-wind_royal-raglan_front",
+    "imgs": [
+    "launch/09_second-wind_royal-raglan_back",
+    "launch/09_second-wind_royal-raglan_front"
+    ],
+    "type": "raglans",
+    "color": "royal blue",
+    "name": "Second Wind",
+    "kind": "Raglan",
+    "price": 1199,
+    "compare": 1499,
+    "line": "you'll run again.",
+    "story": "That point where you're sure you're done, and something carries you the rest of the way. Second Wind on the back. Still running on the front. Isaiah 40:31, if you know.",
+    "notes": [
+    "the back. one more lap.",
+    "the front: still running."
+    ],
+    "fabric": "Full-sleeve raglan [TBD: GSM and blend from Unitee]. DTG print, front and back.",
+    "fit": "Relaxed, contrast raglan sleeves. Unisex. [TBD: size chart]",
+    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print. [TBD: confirm with Unitee care guide]",
+    "chips": [
+    "full sleeve",
+    "raglan",
+    "unisex"
+    ],
+    "back": "SECOND WIND",
+    "front": "STILL RUNNING",
+    "sib": "",
+    "tag": [
+    "",
+    ""
+    ]
+    },
+    {
+    "id": "underdog",
+    "img": "launch/10_underdog_maroon-raglan_back",
+    "alt": "launch/10_underdog_maroon-raglan_front",
+    "imgs": [
+    "launch/10_underdog_maroon-raglan_back",
+    "launch/10_underdog_maroon-raglan_front"
+    ],
+    "type": "raglans",
+    "color": "maroon",
+    "name": "Underdog",
+    "kind": "Raglan",
+    "price": 1199,
+    "compare": 1499,
+    "line": "five stones were enough.",
+    "story": "A shepherd kid with a sling and five smooth stones. Everyone had already picked the winner. UNDERDOG across the back, 5 STONES on the chest.",
+    "notes": [
+    "the back. nobody picked him.",
+    "the front: 5 stones."
+    ],
+    "fabric": "Full-sleeve raglan [TBD: GSM and blend from Unitee]. DTG print, front and back.",
+    "fit": "Relaxed, contrast raglan sleeves. Unisex. [TBD: size chart]",
+    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print. [TBD: confirm with Unitee care guide]",
+    "chips": [
+    "full sleeve",
+    "raglan",
+    "unisex"
+    ],
+    "back": "UNDERDOG, arched like a team name",
+    "front": "5 STONES",
+    "sib": "",
+    "tag": [
+    "awaiting your OK",
+    "muted"
+    ]
+    },
+    {
+    "id": "lost-count",
+    "img": "launch/11_lost-count_black-hoodie_back",
+    "alt": "launch/11_lost-count_black-hoodie_front",
+    "imgs": [
+    "launch/11_lost-count_black-hoodie_back",
+    "launch/11_lost-count_black-hoodie_front"
+    ],
+    "type": "hoodies",
+    "color": "black",
+    "name": "Lost count",
+    "kind": "Hoodie",
+    "price": 1999,
+    "compare": 2499,
+    "line": "seventy times seven, and still counting.",
+    "story": "Peter asked how many times he had to forgive. Seven? The answer was seventy times seven, which is a kind way of saying stop counting. The back is a wall of tally marks under TIMES FORGIVEN. The front: LOST COUNT.",
+    "notes": [
+    "the back. one tally still going.",
+    "left chest: lost count."
+    ],
+    "fabric": "Boxy hoodie [TBD: GSM and blend from Unitee]. DTG print, front and back.",
+    "fit": "Boxy, dropped shoulder, kangaroo pocket. Unisex. [TBD: size chart]",
+    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print. [TBD: confirm with Unitee care guide]",
+    "chips": [
+    "boxy fit",
+    "unisex"
+    ],
+    "back": "TIMES FORGIVEN over a wall of tally marks",
+    "front": "LOST COUNT",
+    "sib": "",
+    "tag": [
+    "",
+    ""
+    ]
+    },
+    {
+    "id": "rest-day",
+    "img": "launch/12_rest-day_black-waffle_back",
+    "alt": "launch/12_rest-day_black-waffle_front",
+    "imgs": [
+    "launch/12_rest-day_black-waffle_back",
+    "launch/12_rest-day_black-waffle_front"
+    ],
+    "type": "waffle-knits",
+    "color": "black",
+    "name": "Rest Day",
+    "kind": "Waffle knit",
+    "price": 1399,
+    "compare": 1699,
+    "line": "rest was in the plan from day one.",
+    "story": "Rest isn't the reward for finishing. It was built into the week from the start. REST DAY across the back, DAY 7 small on the chest. For the days you finally stop.",
+    "notes": [
+    "the back. take it.",
+    "the front: day 7."
+    ],
+    "fabric": "Full-sleeve waffle knit [TBD: GSM and blend from Unitee]. DTG print, front and back.",
+    "fit": "Relaxed, full sleeve. Unisex. [TBD: size chart]",
+    "care": "Wash cold, inside out. Dry in shade. Don't iron on the print. [TBD: confirm with Unitee care guide]",
+    "chips": [
+    "waffle knit",
+    "full sleeve",
+    "unisex"
+    ],
+    "back": "REST DAY",
+    "front": "DAY 7",
+    "sib": "",
+    "tag": [
+    "",
+    ""
+    ]
+    }
+    ];
   var byId = {};
-  P.forEach(function (p) { p.name = TYPE[p.type] + ' [name TBD]'; p.price = PRICE[p.type]; byId[p.id] = p; });
+  P.forEach(function (p) { byId[p.id] = p; });
   var SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
   var money = function (n) { return '₹' + n.toLocaleString('en-IN') + '.00'; };
   var frame = function (p, cls, cap) {
     var alt = cls && cls.indexOf('--alt') > -1;
-    return '<img class="pv-img ' + (cls || '') + '" src="img/' + (alt ? p.alt : p.img) + '.webp" srcset="img/' + (alt ? p.alt : p.img) + '-600.webp 600w, img/' + (alt ? p.alt : p.img) + '.webp 1100w" sizes="(min-width: 990px) 26vw, (min-width: 750px) 34vw, 50vw" width="1100" height="1650" alt="" loading="lazy" decoding="async">';
+    return '<img class="pv-img ' + (cls || '') + '" src="img/' + (alt ? p.alt : p.img) + '.webp" srcset="img/' + (alt ? p.alt : p.img) + '-600.webp 600w, img/' + (alt ? p.alt : p.img) + '.webp 880w" sizes="(min-width: 990px) 26vw, (min-width: 750px) 34vw, 50vw" width="880" height="1100" alt="" loading="lazy" decoding="async">';
   };
 
   function card(p, n) {
@@ -1911,19 +2331,19 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
       '<div class="card__media"><a href="#product/' + p.id + '" class="card__link" aria-label="' + p.name + '" tabindex="-1">' +
       frame(p, 'card__img', 'model shot') + frame(p, 'card__img card__img--alt') + '</a>' + quick + '</div>' +
       '<div class="card__info"><span class="tags"><span class="tag' + (p.tag[1] ? ' tag--' + p.tag[1] : '') + '">' + p.tag[0] + '</span></span>' +
-      '<div class="card__row">' + (typeof n === 'number' ? '<span class="card__num">' + ('0' + (n + 1)).slice(-2) + '</span>' : '') + '<h3 class="card__title"><a href="#product/' + p.id + '">' + p.name + '</a></h3><div class="price"><span class="price__current">' + money(p.price) + '</span></div></div><p class="card__line">the story in one line [TBD]</p>' + (p.sold ? '<span class="card__buy card__buy--off">Gone for this season</span>' : '<button type="button" class="card__buy" data-quick-toggle aria-expanded="false" data-added="Added"><span class="card__buy-a">' + 'Add to bag' + '</span><span class="card__buy-b" aria-hidden="true">Pick your size</span></button>') + '</div></article>';
+      '<div class="card__row">' + (typeof n === 'number' ? '<span class="card__num">' + ('0' + (n + 1)).slice(-2) + '</span>' : '') + '<h3 class="card__title"><a href="#product/' + p.id + '">' + p.name + '</a></h3><div class="price"><span class="price__current">' + money(p.price) + '</span>' + (p.compare ? '<s class="price__compare">' + money(p.compare) + '</s>' : '') + '</div></div><p class="card__line">' + p.kind.toLowerCase() + ', ' + p.color + '. ' + p.line + '</p>' + (p.sold ? '<span class="card__buy card__buy--off">Gone for this season</span>' : '<button type="button" class="card__buy" data-quick-toggle aria-expanded="false" data-added="Added"><span class="card__buy-a">' + 'Add to bag' + '</span><span class="card__buy-b" aria-hidden="true">Pick your size</span></button>') + '</div></article>';
   }
 
   document.querySelectorAll('[data-cards]').forEach(function (el) { el.innerHTML = P.map(function (p, i) { return card(p, i); }).join(''); });
   var idx = document.querySelector('[data-pv-index]');
   if (idx) {
     idx.innerHTML = P.map(function (p, i) {
-      return '<li style="--i: ' + i + '"><a class="index__link" href="#product/' + p.id + '" data-index-item="' + i + '"><span class="index__num">' + ('0' + (i + 1)).slice(-2) + '</span><span class="index__name">' + p.name.replace(' [name TBD]', '') + ', ' + p.color + '</span><span class="index__price">' + money(p.price) + '</span></a></li>';
+      return '<li style="--i: ' + i + '"><a class="index__link" href="#product/' + p.id + '" data-index-item="' + i + '"><span class="index__num">' + ('0' + (i + 1)).slice(-2) + '</span><span class="index__name">' + p.name + ', ' + p.color + '</span><span class="index__price">' + money(p.price) + '</span></a></li>';
     }).join('');
     document.querySelector('[data-pv-index-media]').innerHTML = P.map(function (p, i) { return '<img class="index__img" src="img/' + p.img + '.webp" alt="" loading="lazy" data-index-media="' + i + '">'; }).join('');
   }
   document.querySelectorAll('[data-rail-cards]').forEach(function (el) {
-    el.innerHTML = P.filter(function (p) { return p.type !== 'hoodie'; }).map(function (p) { return '<li class="rail__slide">' + card(p) + '</li>'; }).join('');
+    el.innerHTML = P.filter(function (p) { return p.id !== 'dropped-the-ball-off-white'; }).map(function (p) { return '<li class="rail__slide">' + card(p) + '</li>'; }).join('');
   });
 
   /* Cart */
@@ -1975,7 +2395,7 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
       var id = String(fd.get('id'));
       var pid, size;
       if (id.indexOf('|') > -1) { pid = id.split('|')[0]; size = id.split('|')[1]; }
-      else { pid = fd.get('pv_product') || 'hoodie-brown'; size = SIZE_BY_VARIANT[id] || id; }
+      else { pid = fd.get('pv_product') || P[0].id; size = SIZE_BY_VARIANT[id] || id; }
       var line = cart.find(function (l) { return l.id === pid && l.size === size; });
       if (line) line.qty += 1; else cart.push({ id: pid, size: size, qty: 1 });
       return new Promise(function (r) { setTimeout(function () { r(reply({ sections: sections() })); }, 250); });
@@ -2002,7 +2422,7 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
 
   /* Views */
   var header = document.querySelector('[data-header]');
-  var CATS = { tees: ['tee', 'tees'], hoodies: ['hoodie', 'hoodies'], sweatpants: ['sweat', 'sweatpants'], 'waffle-knits': ['waffle', 'waffle knits'] };
+  var CATS = { tees: ['tees', 'tees'], 'baby-tees': ['baby-tees', 'baby tees'], raglans: ['raglans', 'raglans'], hoodies: ['hoodies', 'hoodies'], 'waffle-knits': ['waffle-knits', 'waffle knits'] };
   function filterShop(slug) {
     var cat = CATS[slug];
     var view = document.querySelector('.view[data-view="shop"]');
@@ -2048,27 +2468,76 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     document.querySelector('[data-pv-search-count]').textContent = t ? (n ? n + ' result' + (n === 1 ? '' : 's') + ' for "' + q + '"' : 'Nothing found for "' + q + '".') : 'Try "hoodie", "black" or "tee".';
   }
 
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  var cur = null;
   function fillProduct(id) {
-    var p = byId[id] || byId['hoodie-brown'];
+    var p = byId[id] || P[0];
+    cur = p;
     var v = document.querySelector('.view[data-view="product"]');
     var i = P.indexOf(p);
     v.setAttribute('data-color', p.color);
+    v.setAttribute('data-launch', '');
     var q = function (sel) { return v.querySelector(sel); };
     q('.product__info .label').textContent = 'season 01 · no. ' + ('0' + (i + 1)).slice(-2);
-    q('.product__title').innerHTML = TYPE[p.type] + ' <em>[name TBD]</em>';
+    var last = p.kind.toLowerCase().split(' ').pop();
+    q('.product__title').innerHTML = esc(p.name) + (p.name.toLowerCase().indexOf(last) > -1 ? '' : ' <em>' + esc(p.kind.toLowerCase()) + '</em>');
     q('[data-price]').textContent = money(p.price);
-    var c = q('.colors .option__label .muted'); if (c) c.textContent = p.color;
-    var cur = q('.colors__item.is-current img'); if (cur) cur.src = 'img/' + p.img + '.webp';
-    var g = v.querySelectorAll('.gallery__item img');
-    if (g[0]) g[0].src = 'img/' + p.img + '.webp';
-    if (g[1]) g[1].src = 'img/' + p.alt + '.webp';
-    var lb = v.querySelectorAll('.lightbox__item img');
-    if (lb[0]) lb[0].src = 'img/' + p.img + '.webp';
-    if (lb[1]) lb[1].src = 'img/' + p.alt + '.webp';
+    var cmp = q('[data-compare]'); cmp.textContent = money(p.compare); cmp.hidden = !p.compare;
+    q('[data-price-wrap]').classList.toggle('price--sale', !!p.compare);
+    q('.product__badges').innerHTML = p.tag[0] ? '<span class="tags"><span class="tag tag--muted">' + p.tag[0] + '</span></span>' : '';
+    q('.chips').innerHTML = p.chips.map(function (c) { return '<li class="chip">' + esc(c) + '</li>'; }).join('');
+    /* colours: siblings are separate products, the theme's custom.colors way */
+    var sib = p.sib && byId[p.sib];
+    var colors = q('.colors');
+    colors.querySelector('.option__label .muted').textContent = p.color;
+    colors.querySelector('.colors__list').innerHTML = '<li><span class="colors__item is-current" aria-current="true" style="position:relative"><img class="pv-img" src="img/' + p.img + '.webp" alt="" decoding="async"></span></li>' +
+      (sib ? '<li><a class="colors__item" href="#product/' + sib.id + '" title="' + sib.color + '" style="position:relative"><img class="pv-img" src="img/' + sib.img + '.webp" alt="" loading="lazy"></a></li>' : '');
+    /* gallery: back, front, then the other colour if there is one */
+    var imgs = p.imgs.slice(); var notes = p.notes.slice();
+    if (sib) { imgs = imgs.concat(sib.imgs); notes = notes.concat(['the ' + sib.color + ' one, same print.', '']); }
+    v.querySelectorAll('.gallery__item').forEach(function (it, k) {
+      it.hidden = k >= imgs.length;
+      if (k < imgs.length) { it.querySelector('img').src = 'img/' + imgs[k] + '.webp'; var n = it.querySelector('.note'); n.textContent = notes[k] || ''; n.hidden = !notes[k]; }
+    });
+    v.querySelectorAll('.lightbox__item').forEach(function (it, k) { it.hidden = k >= imgs.length; if (k < imgs.length) it.querySelector('img').src = 'img/' + imgs[k] + '.webp'; });
+    var prog = q('[data-gallery-progress]'); if (prog) prog.style.setProperty('--n', imgs.length);
+    var gal = q('[data-gallery]'); if (gal) gal.scrollLeft = 0;
+    /* story */
+    q('.story-hold__img').src = 'img/' + p.img + '.webp';
+    q('.story-hold__body').textContent = p.story;
+    q('.product__story').innerHTML = '<p>' + esc(p.story) + '</p><p class="muted small">Back: ' + esc(p.back) + '. Front: ' + esc(p.front) + '.</p>';
+    var acc = v.querySelectorAll('.accordion .rte');
+    [p.fabric, p.fit, p.care].forEach(function (t, k) { if (acc[k]) acc[k].innerHTML = '<p>' + esc(t) + '</p>'; });
+    /* sizes: the baby tee runs S to XL */
+    var xxl = q('label[for="o-0-4"]'); if (xxl) xxl.hidden = p.type === 'baby-tees';
+    var xin = q('#o-0-4'); if (xin) xin.hidden = p.type === 'baby-tees';
+    q('input[name="pv_product"]').value = p.id;
+    /* wear it with: a layer for a tee, a tee for a layer */
+    var pairId = { tees: 'rest-day', 'baby-tees': 'faith-hoodie', raglans: 'long-story-short', hoodies: 'left-the-ninety-nine', 'waffle-knits': 'faith-tee' }[p.type];
+    var pr = byId[pairId] || P[0];
+    var pair = q('.pair');
+    pair.querySelector('.pair__img').href = '#product/' + pr.id;
+    pair.querySelector('.pair__img img').src = 'img/' + pr.img + '.webp';
+    pair.querySelector('.pair__info .card__title').href = '#product/' + pr.id;
+    pair.querySelector('.pair__info .card__title').textContent = pr.name + ', ' + pr.color;
+    pair.querySelector('.pair__info .price').innerHTML = '<span class="price__current">' + money(pr.price) + '</span><s class="price__compare">' + money(pr.compare) + '</s>';
+    pair.querySelector('input[name="pv_product"]').value = pr.id;
+    var sh = q('[data-share]'); if (sh) { sh.setAttribute('data-url', 'https://sznd.example/products/' + p.id); sh.setAttribute('data-title', p.name); }
     var sb = q('.sticky-buy');
     if (sb) { sb.querySelector('img').src = 'img/' + p.img + '.webp'; sb.querySelector('.card__title').textContent = p.name; sb.querySelector('[data-sticky-price]').textContent = money(p.price); }
     document.title = p.name + ' – sznd.';
   }
+  /* Preview only: theme.js reads one product's variants at load. Keep the price on the product being shown. */
+  (function () {
+    var v = document.querySelector('.view[data-view="product"]');
+    if (!v || !window.MutationObserver) return;
+    var keep = function () {
+      if (!cur) return;
+      [v.querySelector('[data-price]'), v.querySelector('[data-sticky-price]')].forEach(function (el) { if (el && el.textContent !== money(cur.price)) el.textContent = money(cur.price); });
+      var c = v.querySelector('[data-compare]'); if (c && (c.hidden || c.textContent !== money(cur.compare))) { c.textContent = money(cur.compare); c.hidden = false; }
+    };
+    new MutationObserver(keep).observe(v.querySelector('.product__info'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+  })();
   function show() {
     var parts = (location.hash || '#home').slice(1).split('/');
     var name = parts[0] || 'home';
@@ -2076,7 +2545,7 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     if (name === 'shop') filterShop(parts[1] || '');
     if (name === 'policy') fillPolicy(parts[1] || 'shipping');
     if (name === 'bag') fillBag();
-    if (name === 'product') fillProduct(parts[1] || 'hoodie-brown');
+    if (name === 'product') fillProduct(parts[1] || P[0].id);
     if (name === 'search') runSearch(decodeURIComponent(parts[1] || ''));
     document.querySelectorAll('.view[data-view]').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
     document.body.setAttribute('data-pv', name);
