@@ -885,6 +885,9 @@ body.has-overlay { overflow: hidden; }
 .note--bar { color: var(--muted); margin: 0 auto 0 28px; max-width: 34ch; display: none; }
 @media (min-width: 750px) { .note--bar { display: flex; } }
 
+
+/* Product photos are transparent cut-outs: no frame behind them, so they sit on the page tone (it also follows the day-to-evening tint). */
+:is(.card__media, .gallery__item, .lightbox__item, .colors__item, .pair__img, .mini-line__img, .cart-line__img, .predictive__img, .added-note__img) { background: transparent; }
 /* Launch mockups sit on a light studio background until the Flow shoot: dark notes. */
 .view[data-launch] .note--photo { color: var(--ink, #2A211C); text-shadow: none; }
 @media (min-width: 990px) { .gallery .note--photo { right: 22px; bottom: 22px; } }
@@ -1883,11 +1886,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
   var P = [
     {
     "id": "left-the-ninety-nine",
-    "img": "s01/01_lamb_offwhite-tee_back",
-    "alt": "s01/01_lamb_offwhite-tee_front",
+    "img": "s01t/01_lamb_offwhite-tee_back",
+    "alt": "s01t/01_lamb_offwhite-tee_front",
     "imgs": [
-    "s01/01_lamb_offwhite-tee_back",
-    "s01/01_lamb_offwhite-tee_front"
+    "s01t/01_lamb_offwhite-tee_back",
+    "s01t/01_lamb_offwhite-tee_front"
     ],
     "type": "tees",
     "color": "off-white",
@@ -1919,11 +1922,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "faith-tee",
-    "img": "s01/02_faith_offwhite-tee_back",
-    "alt": "s01/02_faith_offwhite-tee_front",
+    "img": "s01t/02_faith_offwhite-tee_back",
+    "alt": "s01t/02_faith_offwhite-tee_front",
     "imgs": [
-    "s01/02_faith_offwhite-tee_back",
-    "s01/02_faith_offwhite-tee_front"
+    "s01t/02_faith_offwhite-tee_back",
+    "s01t/02_faith_offwhite-tee_front"
     ],
     "type": "tees",
     "color": "off-white",
@@ -1955,11 +1958,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "faith-hoodie",
-    "img": "s01/03_faith_cream-hoodie_back",
-    "alt": "s01/03_faith_cream-hoodie_front",
+    "img": "s01t/03_faith_cream-hoodie_back",
+    "alt": "s01t/03_faith_cream-hoodie_front",
     "imgs": [
-    "s01/03_faith_cream-hoodie_back",
-    "s01/03_faith_cream-hoodie_front"
+    "s01t/03_faith_cream-hoodie_back",
+    "s01t/03_faith_cream-hoodie_front"
     ],
     "type": "hoodies",
     "color": "cream",
@@ -1990,10 +1993,10 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "faith-baby-tee",
-    "img": "s01/04_faith_white-baby-tee_front",
-    "alt": "s01/04_faith_white-baby-tee_front",
+    "img": "s01t/04_faith_white-baby-tee_front",
+    "alt": "s01t/04_faith_white-baby-tee_front",
     "imgs": [
-    "s01/04_faith_white-baby-tee_front"
+    "s01t/04_faith_white-baby-tee_front"
     ],
     "type": "baby-tees",
     "color": "white",
@@ -2023,11 +2026,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "a-table-even-here",
-    "img": "s01/05_table_blue-ombre-waffle_back",
-    "alt": "s01/05_table_blue-ombre-waffle_front",
+    "img": "s01t/05_table_blue-ombre-waffle_back",
+    "alt": "s01t/05_table_blue-ombre-waffle_front",
     "imgs": [
-    "s01/05_table_blue-ombre-waffle_back",
-    "s01/05_table_blue-ombre-waffle_front"
+    "s01t/05_table_blue-ombre-waffle_back",
+    "s01t/05_table_blue-ombre-waffle_front"
     ],
     "type": "waffle-knits",
     "color": "blue ombre",
@@ -2059,11 +2062,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "long-story-short",
-    "img": "s01/06_long-story-short_black-tee_back",
-    "alt": "s01/06_long-story-short_black-tee_front",
+    "img": "s01t/06_long-story-short_black-tee_back",
+    "alt": "s01t/06_long-story-short_black-tee_front",
     "imgs": [
-    "s01/06_long-story-short_black-tee_back",
-    "s01/06_long-story-short_black-tee_front"
+    "s01t/06_long-story-short_black-tee_back",
+    "s01t/06_long-story-short_black-tee_front"
     ],
     "type": "tees",
     "color": "black",
@@ -2095,11 +2098,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "dropped-the-ball-black",
-    "img": "s01/07_dropped-the-ball_black-raglan_back",
-    "alt": "s01/07_dropped-the-ball_black-raglan_front",
+    "img": "s01t/07_dropped-the-ball_black-raglan_back",
+    "alt": "s01t/07_dropped-the-ball_black-raglan_front",
     "imgs": [
-    "s01/07_dropped-the-ball_black-raglan_back",
-    "s01/07_dropped-the-ball_black-raglan_front"
+    "s01t/07_dropped-the-ball_black-raglan_back",
+    "s01t/07_dropped-the-ball_black-raglan_front"
     ],
     "type": "raglans",
     "color": "black",
@@ -2130,11 +2133,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "dropped-the-ball-off-white",
-    "img": "s01/08_dropped-the-ball_offwhite-raglan_back",
-    "alt": "s01/08_dropped-the-ball_offwhite-raglan_front",
+    "img": "s01t/08_dropped-the-ball_offwhite-raglan_back",
+    "alt": "s01t/08_dropped-the-ball_offwhite-raglan_front",
     "imgs": [
-    "s01/08_dropped-the-ball_offwhite-raglan_back",
-    "s01/08_dropped-the-ball_offwhite-raglan_front"
+    "s01t/08_dropped-the-ball_offwhite-raglan_back",
+    "s01t/08_dropped-the-ball_offwhite-raglan_front"
     ],
     "type": "raglans",
     "color": "off-white",
@@ -2165,11 +2168,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "second-wind",
-    "img": "s01/09_second-wind_royal-raglan_back",
-    "alt": "s01/09_second-wind_royal-raglan_front",
+    "img": "s01t/09_second-wind_royal-raglan_back",
+    "alt": "s01t/09_second-wind_royal-raglan_front",
     "imgs": [
-    "s01/09_second-wind_royal-raglan_back",
-    "s01/09_second-wind_royal-raglan_front"
+    "s01t/09_second-wind_royal-raglan_back",
+    "s01t/09_second-wind_royal-raglan_front"
     ],
     "type": "raglans",
     "color": "royal blue",
@@ -2200,11 +2203,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "underdog",
-    "img": "s01/10_underdog_maroon-raglan_back",
-    "alt": "s01/10_underdog_maroon-raglan_front",
+    "img": "s01t/10_underdog_maroon-raglan_back",
+    "alt": "s01t/10_underdog_maroon-raglan_front",
     "imgs": [
-    "s01/10_underdog_maroon-raglan_back",
-    "s01/10_underdog_maroon-raglan_front"
+    "s01t/10_underdog_maroon-raglan_back",
+    "s01t/10_underdog_maroon-raglan_front"
     ],
     "type": "raglans",
     "color": "maroon",
@@ -2235,11 +2238,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "lost-count",
-    "img": "s01/11_lost-count_black-hoodie_back",
-    "alt": "s01/11_lost-count_black-hoodie_front",
+    "img": "s01t/11_lost-count_black-hoodie_back",
+    "alt": "s01t/11_lost-count_black-hoodie_front",
     "imgs": [
-    "s01/11_lost-count_black-hoodie_back",
-    "s01/11_lost-count_black-hoodie_front"
+    "s01t/11_lost-count_black-hoodie_back",
+    "s01t/11_lost-count_black-hoodie_front"
     ],
     "type": "hoodies",
     "color": "black",
@@ -2270,11 +2273,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "rest-day",
-    "img": "s01/12_rest-day_black-waffle_back",
-    "alt": "s01/12_rest-day_black-waffle_front",
+    "img": "s01t/12_rest-day_black-waffle_back",
+    "alt": "s01t/12_rest-day_black-waffle_front",
     "imgs": [
-    "s01/12_rest-day_black-waffle_back",
-    "s01/12_rest-day_black-waffle_front"
+    "s01t/12_rest-day_black-waffle_back",
+    "s01t/12_rest-day_black-waffle_front"
     ],
     "type": "waffle-knits",
     "color": "black",
@@ -2306,11 +2309,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "made-for-more-off-white",
-    "img": "s01/13_made-for-more_offwhite-tee_back",
-    "alt": "s01/13_made-for-more_offwhite-tee_front",
+    "img": "s01t/13_made-for-more_offwhite-tee_back",
+    "alt": "s01t/13_made-for-more_offwhite-tee_front",
     "imgs": [
-    "s01/13_made-for-more_offwhite-tee_back",
-    "s01/13_made-for-more_offwhite-tee_front"
+    "s01t/13_made-for-more_offwhite-tee_back",
+    "s01t/13_made-for-more_offwhite-tee_front"
     ],
     "type": "tees",
     "color": "off-white",
@@ -2342,11 +2345,11 @@ window.PV_ICONS={"plus": "<svg class=\"icon icon--plus\" viewBox=\"0 0 24 24\" w
     },
     {
     "id": "made-for-more-black",
-    "img": "s01/14_made-for-more_black-tee_back",
-    "alt": "s01/14_made-for-more_black-tee_front",
+    "img": "s01t/14_made-for-more_black-tee_back",
+    "alt": "s01t/14_made-for-more_black-tee_front",
     "imgs": [
-    "s01/14_made-for-more_black-tee_back",
-    "s01/14_made-for-more_black-tee_front"
+    "s01t/14_made-for-more_black-tee_back",
+    "s01t/14_made-for-more_black-tee_front"
     ],
     "type": "tees",
     "color": "black",
