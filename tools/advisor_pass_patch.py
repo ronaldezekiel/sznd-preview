@@ -2,6 +2,7 @@ import re, json, subprocess, sys
 sys.path.insert(0, '/tmp/rev/build')
 import hero
 import offer
+import intro
 REPO = '/home/user/sznd-preview'
 SEASON = sys.argv[1] if len(sys.argv) > 1 else '2'
 subprocess.run(['git', 'checkout', 'origin/main', '--', 'index.html'], cwd=REPO, check=True)
@@ -146,7 +147,7 @@ rep("if (driftHero && !reduceMotion) {", "if (driftHero && driftHero.querySelect
 cut('  <div class="pv-look__row">\n    <span class="pv-look__label">photos</span>', '  </div>\n')
 
 # ---- styles and hero script ----
-CSS = hero.CSS + offer.CSS + '''
+CSS = hero.CSS + offer.CSS + intro.CSS + '''
 /* Honest-shop pass */
 .more-row { text-align: center; margin: 8px 0 0; padding: 0 var(--gutter) 8px; }
 .price__compare, s.price__compare { display: none !important; }
@@ -189,5 +190,7 @@ s = re.sub(r'img/card-0\d(?:-alt)?\.webp', 'img/s01c/01_lamb_offwhite-tee_back.w
 
 for bad in ['[TBD', 'TBD]', 'opens in November', 'Example post', 'awaiting your OK', 'scene3', 'href="#journal', 'Journal<']:
     if bad in s: print('STILL PRESENT:', bad, s.count(bad), [s[m.start()-60:m.start()+40].replace('\n', ' ') for m in re.finditer(re.escape(bad), s)][:4])
+assert s.count('<body>')==1 and s.count('</head>')==1
+s = s.replace('</head>', intro.HEAD + '</head>').replace('<body>', '<body>\n' + intro.BODY)
 open(REPO + '/index.html', 'w').write(s)
 print('written', len(s))

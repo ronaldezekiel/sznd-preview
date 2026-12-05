@@ -65,17 +65,17 @@ rep("x.strokeStyle='rgba(255,240,220,.35)';x.lineWidth=gw*.006*D;x.beginPath();x
 rep("x.strokeStyle='#7d756c';x.lineWidth=Math.max(1.4,gw*.008)*D;", "x.strokeStyle='#6f675f';x.lineWidth=Math.max(1.6,gw*.01)*D;")
 rep("const nx=cx,ny=top-gw*.16,hy=top+gw*.03;", "const nx=cx,ny=top-gw*.13,hy=top+gw*.035;")
 # ---- entrance: the light comes up on the wall (about 2 s, never blocks the page, off for reduced motion) ----
-rep("function draw(now){if(!W||!H||!plaster)return;\n", "let intro0=0;const introT=n=>{if(RM)return 1;if(!intro0)intro0=n;const t=Math.min(1,Math.max(0,(n-intro0-150)/1900));return t*t*(3-2*t)};\nfunction draw(now){if(!W||!H||!plaster)return;\n")
+rep("function draw(now){if(!W||!H||!plaster)return;\n", "let intro0=0;const introT=n=>{if(RM)return 1;if(!intro0)intro0=n;const t=Math.min(1,Math.max(0,(n-intro0-150-(LW_PRE?1250:0))/1900));return t*t*(3-2*t)};\nfunction draw(now){if(!W||!H||!plaster)return;\n")
 rep("const d=+p.d.toFixed(2);", "const introK=introT(now);p.ls*=introK;const d=+p.d.toFixed(2);")
 rep("sc.globalAlpha=Math.min(.62,.34+p.ls*.33)", "sc.globalAlpha=introK*Math.min(.62,.34+p.ls*.33)")
-body = body.replace("{\nconst RM=", "{\nconst LW_SEASON=__SEASON__;\nconst RM=", 1)
+body = body.replace("{\nconst RM=", "{\nconst LW_SEASON=__SEASON__;\nconst LW_PRE=document.documentElement.classList.contains('pre-on');\nconst RM=", 1)
 JS = body
 
 HTML = '''  <section class="lw hero--first" id="lw-year" aria-label="season 01">
     <div class="lw__stage" id="lw-stage">
       <canvas id="lw-wall"></canvas>
       <div class="lw__copy">
-        <h1 class="lw__h">Some seasons are long.</h1>
+        <h1 class="lw__h">Some seasons are <em>long.</em></h1>
         <p class="lw__what">clothes for people with stories. season 01 is out now.</p>
         <a class="lw__cta" href="#shop">Shop season 01 <span aria-hidden="true">&rarr;</span></a>
       </div>
@@ -95,7 +95,8 @@ CSS = '''
 .lw__grain { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: .06; background-image: url(img/wall/noise.png); background-size: 80px 80px; }
 .lw__vig { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: radial-gradient(120% 90% at 60% 40%, transparent 55%, rgba(60,40,25,.10) 100%); }
 .lw__copy { position: absolute; z-index: 5; left: var(--gutter, 32px); bottom: calc(var(--pk) + 105px + clamp(20px, 4vh, 44px)); color: #6E4535; max-width: min(46vw, 640px); }
-.lw__h { font: 700 clamp(2.5rem, 5.2vw, 5rem)/.96 'SZND Grotesk', 'Inter', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.035em; max-width: 11ch; text-wrap: balance; margin: 0; color: inherit; }
+.lw__h em { font-style: italic; }
+.lw__h { font: 400 clamp(3.1rem, 6.6vw, 6.4rem)/.95 'Instrument Serif', 'Times New Roman', Georgia, serif; letter-spacing: -.015em; max-width: 10ch; text-wrap: balance; margin: 0; color: inherit; }
 .lw__what { margin: 14px 0 0; font: 500 clamp(.95rem, 1.1vw, 1.05rem)/1.4 var(--font-sans, 'Instrument Sans', sans-serif); color: inherit; }
 .lw__cta { display: inline-block; margin-top: 22px; font: 500 12px/1 var(--font-sans, 'Instrument Sans', sans-serif); letter-spacing: .12em; text-transform: uppercase; color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 5px; }
 .lw__cta:hover { opacity: .7; }
@@ -115,12 +116,15 @@ html:has(.view[data-view="home"]:not([hidden])) .site-header--overlay:not(.is-so
   .lw-piece img { transition: transform .6s cubic-bezier(.2,.7,.2,1); } .lw-piece:hover img { transform: rotate(-1.2deg); }
   .card__media img { transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .5s; } .card:hover .card__media img { transform: translateY(-4px) scale(1.015); }
 }
+html.pre-on #lw-wall { animation-delay: 1.25s; }
+html.pre-on .lw__copy > * { animation-delay: 1.8s; } html.pre-on .lw__copy > :nth-child(2) { animation-delay: 1.92s; } html.pre-on .lw__copy > :nth-child(3) { animation-delay: 2.04s; }
+html.pre-on .lw-piece:nth-child(1) { animation-delay: 2.2s; } html.pre-on .lw-piece:nth-child(2) { animation-delay: 2.3s; } html.pre-on .lw-piece:nth-child(3) { animation-delay: 2.4s; } html.pre-on .lw-piece:nth-child(4) { animation-delay: 2.5s; }
 @keyframes lwDawn { from { filter: brightness(.78) saturate(.8); } to { filter: none; } }
 @keyframes lwRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (max-width: 749px) {
   .lw__stage { --pk: clamp(92px, 13svh, 124px); min-height: 520px; }
   .lw__copy { left: 16px; right: 16px; max-width: none; bottom: calc(var(--pk) + 93px + 22px); }
-  .lw__h { font-size: clamp(2.3rem, 11vw, 3.3rem); }
+  .lw__h { font-size: clamp(3rem, 14vw, 4rem); }
   .lw__what { font-size: 14px; margin-top: 10px; max-width: 30ch; }
   .lw__cta { margin-top: 16px; }
   .lw__peek { left: 0; right: 0; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 0 16px; gap: 14px; bottom: 49px; }
