@@ -1,6 +1,7 @@
 import re, json, subprocess, sys
 sys.path.insert(0, '/tmp/rev/build')
 import hero
+import offer
 REPO = '/home/user/sznd-preview'
 SEASON = sys.argv[1] if len(sys.argv) > 1 else '2'
 subprocess.run(['git', 'checkout', 'origin/main', '--', 'index.html'], cwd=REPO, check=True)
@@ -23,7 +24,10 @@ cut('<div class="intro" data-intro', '\n', keep_end=True)
 
 # ---- top bar: one line ----
 rep('<div class="announcement__item is-active"><a href="#preorder">season 01 opens in November. Join the waitlist.</a></div>\n    <div class="announcement__item"><p>Made to order. Shipping across India.</p></div>',
-    '<div class="announcement__item is-active"><a href="#preorder">Made to order. Ships across India in 1–2 weeks.</a></div>')
+    '<div class="announcement__item is-active"><a href="#preorder">Made to order. Ships across India in 1–2 weeks.</a></div>\n    ' + offer.ITEM)
+rep('<div class="announcement__track" data-rotator data-interval="4">', '<div class="announcement__track" data-rotator data-interval="5">')
+rep("    setInterval(function () {\n      items[i].classList.remove('is-active');", "    setInterval(function () {\n      if (track.matches(':hover, :focus-within') || track.hasAttribute('data-hold')) return;\n      items[i].classList.remove('is-active');")
+rep('<div class="pv-header-wrap"', offer.PANEL + '<div class="pv-header-wrap"')
 
 # ---- one menu: Shop, About ----
 cut('<a class="mega__promo"', '</a>')
@@ -40,9 +44,9 @@ rep('      <li style="--i: 2"><a href="#journal">Journal</a></li>\n      <li sty
 i = s.index('  <section class="hero hero--full hero--light'); j = s.index('</section>', i) + len('</section>')
 s = s[:i] + hero.HTML.lstrip('\n') + s[j:]
 rep('<div class="bar"><h2 class="bar__title">season 01<sup class="bar__count">8</sup></h2><p class="note note--bar">everything here is made after you order.</p><a class="link-arrow" href="#shop">View all ',
-    '<div class="bar"><h2 class="bar__title">season 01<sup class="bar__count">13</sup></h2><p class="note note--bar">everything here is made after you order.</p><a class="link-arrow" href="#shop">View all 13 ', count=2)
+    '<div class="bar"><h2 class="bar__title">season 01<sup class="bar__count">14</sup></h2><p class="note note--bar">everything here is made after you order.</p><a class="link-arrow" href="#shop">View all 14 ', count=2)
 rep('<div class="grid" style="--cols-d: 4" data-cards="drop"></div>',
-    '<div class="grid" style="--cols-d: 4" data-cards="drop" data-limit="8"></div>\n    <p class="more-row"><a class="btn btn--line" href="#shop">See all 13 pieces</a></p>')
+    '<div class="grid" style="--cols-d: 4" data-cards="drop" data-limit="8"></div>\n    <p class="more-row"><a class="btn btn--line" href="#shop">See all 14 pieces</a></p>')
 
 # ---- shop: no photo-style switch, no grid toggles ----
 cut('        <div class="view-toggle" role="group"', '        </div>\n      </div>\n      <div class="board"', keep_end=False, repl='      </div>\n      <div class="board"')
@@ -99,10 +103,10 @@ rep("    dayScroll: { from: '#F7F4EE', to: '#EADFCD' },\n", "")
 # ---- products: order, single price, no scene photos ----
 a = s.index('  var P = ['); b = s.index('    ];\n  var byId = {};', a)
 P = json.loads(s[a + len('  var P = '):b + len('    ]')])
-order = ['left-the-ninety-nine', 'a-table-even-here', 'second-wind', 'rest-day', 'long-story-short', 'faith-baby-tee', 'dropped-the-ball-black', 'lost-count',
+order = ['left-the-ninety-nine', 'a-table-even-here', 'second-wind', 'rest-day', 'long-story-short', 'faith-baby-tee', 'dropped-the-ball-black', 'lost-count', 'underdog',
          'faith-tee', 'faith-hoodie', 'dropped-the-ball-off-white', 'made-for-more-off-white', 'made-for-more-black']
 by = {p['id']: p for p in P}
-assert set(order) | {'underdog'} == set(by), set(by) ^ set(order)
+assert set(order) == set(by), set(by) ^ set(order)
 newP = []
 for pid in order:
     p = by[pid]
@@ -142,7 +146,7 @@ rep("if (driftHero && !reduceMotion) {", "if (driftHero && driftHero.querySelect
 cut('  <div class="pv-look__row">\n    <span class="pv-look__label">photos</span>', '  </div>\n')
 
 # ---- styles and hero script ----
-CSS = hero.CSS + '''
+CSS = hero.CSS + offer.CSS + '''
 /* Honest-shop pass */
 .more-row { text-align: center; margin: 8px 0 0; padding: 0 var(--gutter) 8px; }
 .price__compare, s.price__compare { display: none !important; }
@@ -171,7 +175,7 @@ i = s.index('</style>\n\n<div class="announcement"') if '</style>\n\n<div class=
 # put the css right before the last </style> of the main theme block (before <body> content)
 k = s.index('<div class="announcement"'); j = s.rfind('</style>', 0, k)
 s = s[:j] + CSS + s[j:]
-JS = hero.JS.replace('__SEASON__', SEASON)
+JS = hero.JS.replace('__SEASON__', SEASON) + offer.JS
 k = s.index('<script src="assets/sznd-polish.js"></script>')
 s = s[:k] + '<script>\n/* Home hero: light on the wall. Drawn live: plaster, window light, branch shadow, one piece on a hanger. */\n' + JS + '</script>\n' + s[k:]
 
