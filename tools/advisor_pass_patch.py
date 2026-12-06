@@ -122,8 +122,9 @@ rep("    dayScroll: { from: '#F7F4EE', to: '#EADFCD' },\n", "")
 # ---- products: order, single price, no scene photos ----
 a = s.index('  var P = ['); b = s.index('    ];\n  var byId = {};', a)
 P = json.loads(s[a + len('  var P = '):b + len('    ]')])
-order = ['left-the-ninety-nine', 'a-table-even-here', 'second-wind', 'rest-day', 'long-story-short', 'faith-baby-tee', 'dropped-the-ball-black', 'lost-count', 'underdog',
-         'faith-tee', 'faith-hoodie', 'dropped-the-ball-off-white', 'made-for-more-off-white', 'made-for-more-black']
+# first row (Ron + advisor, 6 Dec): lamb, Underdog, FAITH baby tee, Made for more off-white; out-of-stock pieces last
+order = ['left-the-ninety-nine', 'underdog', 'faith-baby-tee', 'made-for-more-off-white', 'long-story-short', 'second-wind', 'rest-day',
+         'a-table-even-here', 'dropped-the-ball-off-white', 'lost-count', 'faith-tee', 'dropped-the-ball-black', 'made-for-more-black', 'faith-hoodie']
 by = {p['id']: p for p in P}
 assert set(order) == set(by), set(by) ^ set(order)
 # Underdog: approved design (5 Dec): hand with five stones on the back, ONLY NEEDED ONE on the chest
