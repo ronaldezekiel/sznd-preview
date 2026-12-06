@@ -1112,6 +1112,19 @@ html:has(.hero--fields.is-ink-light) .site-header--overlay:not(.is-solid) .cart-
 .rte a, .text-link, .u-link { text-decoration-color: var(--accent); }
 .u-hover, .link-arrow { background-image: linear-gradient(var(--accent), var(--accent)); }
 .hero .link-arrow, .hero .u-hover, .tile .u-hover, .tile .link-arrow, .site-footer--evening .link-arrow, .site-footer--evening .u-hover { background-image: linear-gradient(currentColor, currentColor); }
+
+/* Product cards, advisor spec 6 Dec: no numbers, no subtitle line, no card button; stacked name + price */
+.card .card__num, .card .card__line, .card .card__buy:not(.card__buy--off) { display: none !important; }
+.card .card__info { padding-top: 14px; }
+.card .card__info > :nth-last-child(2) { margin-bottom: 0; }
+.card .card__row, .card .card__row:has(.card__num) { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.card .card__title { font-family: var(--font-sans, inherit); font-size: 15px; font-weight: 500; line-height: 1.35; letter-spacing: 0; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card .price { font-size: 15px; font-weight: 400; color: #5C5850; }
+@media (max-width: 749px) { .card .card__title, .card .price { font-size: 14px; } }
+/* Home hero pieces: legible labels */
+.lw-piece { font-size: 13px; font-weight: 500; letter-spacing: 0; }
+.lw-piece span:last-child { opacity: .85; font-weight: 400; }
+@media (max-width: 749px) { .lw-piece { font-size: 12px; } }
 </style>
 <style>html[data-season='winter']{--season-dot:#6E7A86}html[data-season='spring']{--season-dot:#8F9A76}html[data-season='summer']{--season-dot:#C2953C}html[data-season='autumn']{--season-dot:#9A4B2A}</style>
 <script>(function(){var B=['fusion','rings','ripple','contours','none'],b='fusion';try{var q=new URLSearchParams(location.search).get('brand');if(B.indexOf(q)>-1){b=q;localStorage.setItem('pvBrand',q);}else{var v=localStorage.getItem('pvBrand');if(B.indexOf(v)>-1)b=v;}}catch(e){}document.documentElement.setAttribute('data-brand',b);window.PV_BRANDS=B;})();</script><link rel="icon" type="image/png" sizes="32x32" data-brand-icon="favicon-32"><link rel="icon" type="image/png" sizes="192x192" data-brand-icon="favicon-192"><link rel="apple-touch-icon" data-brand-icon="apple-touch-icon-180"><script>(function(){var b=document.documentElement.getAttribute('data-brand');document.querySelectorAll('[data-brand-icon]').forEach(function(l){l.href='img/brand/'+(b==='none'?'fusion':b)+'/'+l.getAttribute('data-brand-icon')+'.png';});})();</script><script>(function(){var v='on';try{var q=new URLSearchParams(location.search).get('photos');if(q==='off'||q==='on'){v=q;localStorage.setItem('pvPhotos',q);}else if(localStorage.getItem('pvPhotos')==='off')v='off';}catch(e){}document.documentElement.setAttribute('data-photos',v);})();</script><script>try{if(localStorage.getItem('pvLook')!=='current')document.documentElement.classList.add('look-brown');}catch(e){}</script><script>document.documentElement.setAttribute('data-season',['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()]);try{var h=location.hash.replace('#','');if((h===''||h==='home')&&!sessionStorage.getItem('szndIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('szndIntro','1');document.documentElement.classList.add('intro-on');}else document.documentElement.classList.add('intro-seen');}catch(e){document.documentElement.classList.add('intro-seen');}</script>
