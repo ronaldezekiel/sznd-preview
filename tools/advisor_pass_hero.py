@@ -35,10 +35,10 @@ rep("sw=RM?0:(Math.sin(tm*.7)*.005+Math.sin(tm*1.9+1)*.002+", "sw=RM?0:(Math.sin
 rep("const dt=Math.min(.05,(now-last)/1000);last=now;", "const dt=Math.min(.05,(now-last)/1000);last=now;if(!RM)sunT=Math.sin(now/1000*.11)*.1+Math.sin(now/1000*.047+1)*.06;")
 
 # garments come from files, each one links to its piece
-rep("const PIECES=__PIECES__;", "const PIECES={lamb:'img/wall/lamb.webp','second-wind':'img/wall/second-wind.webp',table:'img/wall/table.webp','rest-day':'img/wall/rest-day.webp','faith-tee':'img/wall/faith-tee.webp'};")
+rep("const PIECES=__PIECES__;", "const PIECES={lamb:'img/wall/lamb.webp','second-wind':'img/wall/second-wind.webp',table:'img/wall/table.webp','rest-day':'img/wall/rest-day.webp','faith-tee':'img/wall/faith-tee.webp','made-for-more':'img/wall/made-for-more.webp',underdog:'img/wall/underdog.webp','long-story-short':'img/wall/long-story-short.webp'};")
 rep("const FLOW=__FLOW__;", "")
 rep("const shopCards=[['lamb','Left the ninety-nine','₹1,099'],['second-wind','Second wind','₹1,199'],['table','A table, even here','₹1,499'],['rest-day','Rest day','₹1,399']].map(([k,n,pr])=>[PIECES[k],n,pr,'']);",
-    "const shopCards=[['lamb','Left the ninety-nine','₹1,099','left-the-ninety-nine'],['table','A table, even here','₹1,499','a-table-even-here'],['second-wind','Second wind','₹1,199','second-wind'],['faith-tee','FAITH tee','₹1,099','faith-tee']].map(([k,n,pr,id])=>[PIECES[k],n,pr,id]);")
+    "const shopCards=[['made-for-more','Made for more','₹1,099','made-for-more-off-white'],['underdog','Underdog','₹1,199','underdog'],['long-story-short','Long story short','₹1,099','long-story-short'],['second-wind','Second wind','₹1,199','second-wind']].map(([k,n,pr,id])=>[PIECES[k],n,pr,id]);")
 rep("pk.innerHTML=list.map(([src,n,pr,se])=>`<figure><figcaption><span>${n}</span><span>${pr}</span></figcaption><img src=\"${src}\" alt=\"\"></figure>`).join('')",
     "pk.innerHTML=list.map(([src,n,pr,id])=>`<a class=\"lw-piece\" href=\"#product/${id}\"><img src=\"${src}\" alt=\"\" width=\"340\" height=\"270\"><span>${n}</span><span>${pr}</span></a>`).join('')")
 rep("setIdea(i){IDEA=i;", "setIdea(i){return;IDEA=i;")
